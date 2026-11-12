@@ -197,6 +197,7 @@ pub fn first_time(notice: &str) -> bool {
         .unwrap_or(true)
 }
 
+#[derive(Clone)]
 pub struct AgentRunner {
     pub client: ApiClient,
     pub config: Config,

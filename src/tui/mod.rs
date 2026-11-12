@@ -16,3 +16,4 @@ mod wrap;
 pub mod latex;
 
 pub use app::run_tui;
+pub(crate) use app::{compose_turn_prompt, headless, COMMANDS};

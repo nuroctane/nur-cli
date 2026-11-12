@@ -320,6 +320,7 @@ pub(crate) fn tool_env(cmd: &mut std::process::Command) {
     crate::secrets::inject(cmd);
 }
 
+#[derive(Clone)]
 pub struct ToolHost {
     pub todos: SharedTodos,
     pub plan: SharedPlan,

@@ -9,6 +9,7 @@ mod bootstrap;
 mod cache_io;
 mod cli;
 mod config;
+mod config_document;
 mod config_dump;
 mod credential_seal;
 mod dogwood;
@@ -33,6 +34,7 @@ mod local;
 mod lsp;
 mod mcp_http;
 mod mcp_oauth;
+mod model_selection;
 mod mcp_stdio;
 mod monitors;
 mod notifications;
@@ -49,6 +51,7 @@ mod sandbox_os;
 mod sandbox_linux;
 mod sgrep;
 mod secrets;
+mod session_budget;
 mod skills_market;
 mod startup;
 mod t3code;
@@ -640,6 +643,8 @@ async fn real_main() -> Result<()> {
     // Resolve against the *active* provider so a Grok OAuth session is not
     // silently reused against OpenAI/etc. after a config switch.
     let interactive = cli.command.is_none();
+    let acp_start = matches!(cli.command, Some(Commands::Acp));
+    let mut acp_auth_failure = None;
     let api_key = if deferred_tui {
         String::new()
     } else {
@@ -659,6 +664,9 @@ async fn real_main() -> Result<()> {
                 } else if interactive {
                     // Empty key → TUI opens signed-out and auto-opens /login.
                     String::new()
+                } else if acp_start {
+                    acp_auth_failure = Some(error::NurError::NotAuthenticated.to_string());
+                    String::new()
                 } else {
                     return Err(error::NurError::NotAuthenticated);
                 }
@@ -666,7 +674,16 @@ async fn real_main() -> Result<()> {
             Err(e) => {
                 // Provider mismatch: interactive → open TUI unauthed; headless → fail.
                 let msg = e.to_string();
-                if interactive
+                if acp_start
+                    && matches!(
+                        e,
+                        error::NurError::NoSignInFor { .. }
+                            | error::NurError::SignInExpired { .. }
+                    )
+                {
+                    acp_auth_failure = Some(msg);
+                    String::new()
+                } else if interactive
                     && (msg.contains("mismatch")
                         || matches!(e, error::NurError::SignInExpired { .. }))
                 {
@@ -740,6 +757,36 @@ async fn real_main() -> Result<()> {
         ApiClient::for_provider(&cfg.base_url, &api_key, &cfg.provider)?
     }
     .with_style(style);
+
+    let start_mode = if cli.yes {
+        PermissionMode::Auto
+    } else if let Some(m) = &cli.mode {
+        PermissionMode::parse(m).ok_or_else(|| {
+            error::NurError::Config(format!("invalid --mode '{m}' - use manual, plan, or auto"))
+        })?
+    } else {
+        PermissionMode::Manual
+    };
+
+    if acp_start {
+        std::env::remove_var("NUR_SESSION_ID");
+        for (key, value) in [
+            ("NUR_STATUS_PATH", config::status_path().display().to_string()),
+            ("NUR_USAGE_LOG_PATH", config::usage_log_path().display().to_string()),
+            ("NUR_CHILD", "1".to_string()),
+            ("NUR_MODEL", cfg.model.clone()),
+            ("NUR_PROVIDER", cfg.provider.clone()),
+            ("NUR_HOME", config::nur_home().display().to_string()),
+            ("CLAUDE_FLOW_DB_PATH", ecosystem::ruflo_db_path().display().to_string()),
+            ("CLAUDE_FLOW_MEMORY_PATH", ecosystem::ruflo_home().display().to_string()),
+        ] {
+            std::env::set_var(key, value);
+        }
+        acp::serve(client, cfg, start_mode, acp_auth_failure)
+            .await
+            .map_err(|error| error::NurError::Other(error.to_string()))?;
+        return Ok(());
+    }
 
     let mut session = if let Some(id) = &cli.resume {
         theme::print_info(&format!("resuming session {id}…"));
@@ -831,17 +878,6 @@ async fn real_main() -> Result<()> {
         });
     }
 
-    let start_mode = if cli.yes {
-        PermissionMode::Auto
-    } else if let Some(m) = &cli.mode {
-        // An invalid mode used to be downgraded to Manual silently: the user asks
-        // for auto-approval, gets prompts, and has no idea why.
-        PermissionMode::parse(m).ok_or_else(|| {
-            error::NurError::Config(format!("invalid --mode '{m}' - use manual, plan, or auto"))
-        })?
-    } else {
-        PermissionMode::Manual
-    };
     let permission_mode = SharedMode::new(start_mode);
 
     match &cli.command {
@@ -945,9 +981,7 @@ async fn real_main() -> Result<()> {
             )
             .await?;
         }
-        Some(Commands::Acp) => {
-            acp::serve(client, cfg).await.map_err(|error| error::NurError::Other(error.to_string()))?;
-        }
+        Some(Commands::Acp) => unreachable!("ACP was dispatched before session startup"),
         Some(Commands::Bench { action }) => {
             bench::run_bench(action, client, cfg, cwd).await?;
         }

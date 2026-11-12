@@ -47,6 +47,7 @@ pub mod policy;
 pub mod questions;
 pub mod residence;
 pub mod route;
+pub mod slash_command;
 pub mod telemetry;
 
 use crate::config::TypesafeConfig;

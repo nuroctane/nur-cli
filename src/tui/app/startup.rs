@@ -45,6 +45,8 @@ pub(super) struct StartupState {
     account_rx: Option<mpsc::UnboundedReceiver<(u64, AccountApply)>>,
     account_epoch: u64,
     account_pending: usize,
+    /// UI completions still on their way back from `background_ui`.
+    ui_pending: usize,
     launched: bool,
     provider_ready: bool,
     skills_ready: bool,
@@ -63,6 +65,11 @@ pub(super) struct StartupState {
     skills_trust_noted: bool,
 }
 impl StartupState {
+    /// No background UI or account work is still due back.
+    pub(super) fn idle(&self) -> bool {
+        self.ui_pending == 0 && self.account_pending == 0
+    }
+
     pub(super) fn new() -> Self {
         let (ui_tx, ui_rx) = mpsc::unbounded_channel();
         Self {
@@ -73,6 +80,7 @@ impl StartupState {
             account_rx: None,
             account_epoch: 0,
             account_pending: 0,
+            ui_pending: 0,
             launched: false,
             provider_ready: false,
             skills_ready: false,
@@ -254,6 +262,7 @@ impl App {
         apply: impl FnOnce(&mut App, R) + Send + 'static,
     ) {
         let tx = self.startup.ui_tx.clone();
+        self.startup.ui_pending += 1;
         if let Err(error) = std::thread::Builder::new()
             .name("nur-ui-work".into())
             .spawn(move || {
@@ -261,6 +270,7 @@ impl App {
                 let _ = tx.send(Box::new(move |app| apply(app, result)));
             })
         {
+            self.startup.ui_pending -= 1;
             self.push_error(format!("background operation: {error}"));
         }
     }
@@ -331,6 +341,7 @@ impl App {
         let was_pending = self.startup_pending();
         let mut dirty = false;
         while let Ok(apply) = self.startup.ui_rx.try_recv() {
+            self.startup.ui_pending = self.startup.ui_pending.saturating_sub(1);
             apply(self);
             dirty = true;
         }
@@ -524,6 +535,10 @@ impl App {
     /// compaction only needs the provider, and does not discover skills.
     pub(super) fn defer_until_prepared(&mut self, text: &str, skills: bool) -> bool {
         self.transcript_revision = self.transcript_revision.wrapping_add(1);
+        // A chat server prepared both before handing the command over; a queue here never drains.
+        if self.headless {
+            return false;
+        }
         if skills && !agent::skill_cache::is_current() {
             self.refresh_skill_palette_cache();
         }

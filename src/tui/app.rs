@@ -37,6 +37,7 @@ use tokio_util::sync::CancellationToken;
 // Slash-command handlers (`run_command` + `cmd_*`) live in a child module so
 // this file stays focused on state, rendering hooks, and the event loop.
 mod commands;
+pub(crate) mod headless;
 mod recurring;
 pub mod resume;
 mod secret;
@@ -127,8 +128,9 @@ pub fn annotate_model_unavailable(err: &str, provider: &str, model: &str) -> Str
 /// or as a bare id typed via `/model <id>`. Bare Go-exclusive ids are auto-routed
 /// to the Go endpoint so they do not 404 on Zen; Zen-only ids stay on Zen; the
 /// `grok-4.5` overlap stays on Zen unless explicitly prefixed.
+#[cfg(test)]
 fn opencode_model_selection(id: &str) -> (String, &'static str) {
-    crate::providers::normalize_opencode_selection(id)
+    crate::model_selection::opencode_model_selection(id)
 }
 
 /// The `/scan` instruction template - bundled skill body that tells the agent
@@ -2497,6 +2499,9 @@ pub struct App {
 
     pub session: Option<Box<Session>>,
     pub usage: Option<Box<UsageTracker>>,
+    /// Running for a chat client: turns are handed back instead of started here.
+    headless: bool,
+    headless_turn: Option<String>,
     pub session_id: String,
     pub u_session: TokenUsage,
     pub u_last: TokenUsage,
@@ -2709,7 +2714,13 @@ fn now_stamp() -> String {
 /// above, which re-enabled any-motion tracking behind this comment's back; a
 /// browser or SSH terminal then relayed a motion event, and a repaint, for
 /// every pixel the pointer crossed.
+/// Set once a chat server runs TUI commands: stdout then carries its protocol, never escape codes.
+static HEADLESS_PROCESS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 fn enable_mouse() {
+    if HEADLESS_PROCESS.load(std::sync::atomic::Ordering::Relaxed) {
+        return;
+    }
     #[cfg(windows)]
     let _ = stdout().execute(EnableMouseCapture);
     let mut out = stdout();
@@ -2718,6 +2729,9 @@ fn enable_mouse() {
 }
 
 fn disable_mouse() {
+    if HEADLESS_PROCESS.load(std::sync::atomic::Ordering::Relaxed) {
+        return;
+    }
     let mut out = stdout();
     let _ = write!(out, "\x1b[?1003l\x1b[?1002l\x1b[?1000l\x1b[?1006l");
     let _ = out.flush();
@@ -3002,6 +3016,8 @@ pub(super) fn new_app(
         banner_on_screen: true,
         session: Some(Box::new(session)),
         usage: Some(Box::new(usage)),
+        headless: false,
+        headless_turn: None,
         session_id,
         u_session,
         u_last: TokenUsage::default(),
@@ -7433,39 +7449,13 @@ impl App {
         if id.is_empty() {
             return;
         }
-        // A chosen model is the configured one from now on, and a `/cd` into a
-        // `[[path_models]]` directory does not take it back.
-        self.cfg.scoped = None;
-        self.cfg.route_pinned = true;
-        // OpenCode's Go catalog is shown in the same picker as Zen. Its
-        // `opencode-go/` prefix selects Go's required endpoint; the API itself
-        // receives the bare model id.
-        let id = if self.cfg.provider == "opencode" {
-            let (model, base_url) = opencode_model_selection(id);
-            self.cfg.base_url = base_url.to_string();
-            model
-        } else {
-            id.to_string()
+        let id = match crate::model_selection::apply(&mut self.cfg, id) {
+            Ok(id) => id,
+            Err(error) => {
+                self.push_error(error);
+                return;
+            }
         };
-        // Anthropic: rewrite retired/short ids so a saved `claude-sonnet-4-…`
-        // does not 404 on the first-party Claude API (key or OAuth).
-        let id = if self.cfg.provider == "anthropic"
-            || self.cfg.base_url.contains("api.anthropic.com")
-        {
-            crate::api::anthropic::normalize_model_id(&id)
-        } else if !self.cfg.provider.is_empty()
-            && crate::providers::uses_catalog_host(&self.cfg.provider, &self.cfg.base_url)
-        {
-            // Same story elsewhere: xAI dropped the Grok 4 line, Google dropped
-            // `gemini-3-pro`, DeepSeek drops `deepseek-chat`. Providers without
-            // a confirmed retirement, and proxies that may still serve an id
-            // the provider withdrew, pass through untouched.
-            crate::providers::normalize_model_for(&self.cfg.provider, &id)
-        } else {
-            id
-        };
-        self.cfg.model = id.clone();
-        crate::pricing::maybe_apply_context_window(&mut self.cfg);
         let _ = crate::config::save_config(&self.cfg);
         // `/model` can move within a provider to a different inference route
         // (OpenCode Zen -> Go). Rebuild the live client as well as persisting
@@ -10445,6 +10435,11 @@ impl App {
     /// a long template the user shouldn't have to read back in their transcript.
     fn start_turn_labeled(&mut self, display: &str, model_prompt: &str) {
         self.transcript_revision = self.transcript_revision.wrapping_add(1);
+        if self.headless {
+            let _ = display;
+            self.headless_turn = Some(model_prompt.to_string());
+            return;
+        }
         if !self.authed {
             self.push_error(
                 "signed out - run /login to enter an API key before sending a message".into(),

@@ -624,73 +624,29 @@ impl App {
     /// the other judgment actions forward to the `typesafe` tool so the same
     /// typed questions are available by hand.
     fn cmd_typesafe(&mut self, arg: &str) {
-        let arg = arg.trim();
-        let lower = arg.to_ascii_lowercase();
-        if lower == "models" || lower.starts_with("models ") {
-            let query = arg.strip_prefix("models").unwrap_or("").trim();
-            self.push_info(crate::jev_catalog::list(Some(query), false));
-            return;
-        }
-        if let Some(id) = arg.strip_prefix("info ") {
-            match crate::jev_catalog::info(id.trim()) {
+        use crate::typesafe::slash_command::{self, JevSlashCommand};
+        match slash_command::parse(arg) {
+            JevSlashCommand::Status => self.push_info(slash_command::status(&self.cfg.typesafe)),
+            JevSlashCommand::SetEnabled(enabled) => {
+                if let Err(error) = slash_command::save_enabled(enabled) {
+                    self.push_error(format!("could not save Jev setting: {error}"));
+                } else {
+                    self.cfg.typesafe.enabled = enabled;
+                    self.push_info(slash_command::status(&self.cfg.typesafe));
+                }
+            }
+            JevSlashCommand::Models(query) => {
+                self.push_info(crate::jev_catalog::list(Some(&query), false))
+            }
+            JevSlashCommand::Info(id) => match crate::jev_catalog::info(&id) {
                 Ok(text) => self.push_info(text),
                 Err(error) => self.push_error(error.to_string()),
+            },
+            JevSlashCommand::Tool(arguments) => {
+                self.run_slash_tool("typesafe", &arguments.to_string())
             }
-            return;
+            JevSlashCommand::Usage => self.push_info(slash_command::USAGE.to_string()),
         }
-        if arg.is_empty()
-            || lower == "status"
-            || lower == "doctor"
-            || lower == "help"
-            || lower == "on"
-            || lower == "off"
-        {
-            if lower == "on" || lower == "off" {
-                self.cfg.typesafe.enabled = lower == "on";
-                let _ = crate::config::save_config(&self.cfg);
-            }
-            let report = crate::typesafe::doctor_report(&self.cfg.typesafe);
-            let on = self.cfg.typesafe.enabled;
-            let active = crate::typesafe::harness::available(&self.cfg.typesafe);
-            let state = match (on, active) {
-                (false, _) => "OFF (typesafe.enabled = false; /typesafe on to re-enable)",
-                (true, true) => "ON · Jev judgments active for this provider and every other",
-                (true, false) => {
-                    "judgment layer unavailable · /jev models lists engines; use a local bridge, \
-                     an engine credential, or /auth and pick `TypeSafe · Jev`"
-                }
-            };
-            self.push_info(format!("typesafe · {state}\n{report}"));
-            return;
-        }
-        // Split the *original* text: the proposition must reach the model as the
-        // user typed it (the old code judged a lowercased copy).
-        let (action, rest) = match arg.split_once(' ') {
-            Some((a, r)) => (a.to_ascii_lowercase(), r.trim()),
-            None => (String::new(), arg),
-        };
-        // `/typesafe <free text>` and `/typesafe ask <text>` are "one judgment by
-        // hand": a single yes/no judgment about what was typed. The tool's `ask`
-        // action takes a `questions=[…]` array, so pointing the slash command at it
-        // produced "ask requires questions=[...]" instead of a judgment - free text
-        // is a proposition, which is exactly what `noul` answers.
-        if matches!(action.as_str(), "" | "ask" | "noul") && rest.is_empty() {
-            self.push_info(
-                "typesafe · /typesafe ask <a proposition, e.g. \"the failing test is a \
-                 timeout\">  ·  pick <state>  ·  risk <state>  ·  status"
-                    .to_string(),
-            );
-            return;
-        }
-        let proposition =
-            |text: &str| serde_json::json!({"action": "noul", "instructions": text}).to_string();
-        let json = match action.as_str() {
-            "ask" | "noul" => proposition(rest),
-            "pick" => serde_json::json!({"action": "pick", "state": rest}).to_string(),
-            "risk" => serde_json::json!({"action": "risk", "state": rest}).to_string(),
-            _ => proposition(arg),
-        };
-        self.run_slash_tool("typesafe", &json);
     }
 
     fn cmd_ledger(&mut self, arg: &str) {
@@ -2135,16 +2091,8 @@ impl App {
                     self.push_error("usage: /budget cost <usd|unlimited|0|off>".into());
                     return;
                 };
-                if is_unlimited_token(v) {
-                    self.cfg.max_session_cost_usd = None;
-                    self.push_note(
-                        Tone::Usage,
-                        "budget cost unlimited (this process · /budget save to persist)".into(),
-                    );
-                    return;
-                }
-                match v.parse::<f64>() {
-                    Ok(n) if n.is_finite() && n > 0.0 => {
+                match crate::session_budget::cost(v) {
+                    Ok(Some(n)) => {
                         self.cfg.max_session_cost_usd = Some(n);
                         self.push_note(
                             Tone::Usage,
@@ -2153,16 +2101,14 @@ impl App {
                             ),
                         );
                     }
-                    Ok(0.0) => {
+                    Ok(None) => {
                         self.cfg.max_session_cost_usd = None;
                         self.push_note(
                             Tone::Usage,
                             "budget cost unlimited (this process · /budget save to persist)".into(),
                         );
                     }
-                    _ => {
-                        self.push_error("cost must be a positive number, or unlimited|0|off".into())
-                    }
+                    Err(error) => self.push_error(error.into()),
                 }
             }
             "tokens" => {
@@ -2170,16 +2116,8 @@ impl App {
                     self.push_error("usage: /budget tokens <n|unlimited|0|off>".into());
                     return;
                 };
-                if is_unlimited_token(v) {
-                    self.cfg.max_session_tokens = None;
-                    self.push_note(
-                        Tone::Usage,
-                        "budget tokens unlimited (this process · /budget save to persist)".into(),
-                    );
-                    return;
-                }
-                match v.parse::<u64>() {
-                    Ok(0) => {
+                match crate::session_budget::tokens(v) {
+                    Ok(None) => {
                         self.cfg.max_session_tokens = None;
                         self.push_note(
                             Tone::Usage,
@@ -2187,7 +2125,7 @@ impl App {
                                 .into(),
                         );
                     }
-                    Ok(n) => {
+                    Ok(Some(n)) => {
                         self.cfg.max_session_tokens = Some(n);
                         self.push_note(
                             Tone::Usage,
@@ -2197,8 +2135,7 @@ impl App {
                             ),
                         );
                     }
-                    _ => self
-                        .push_error("tokens must be a positive integer, or unlimited|0|off".into()),
+                    Err(error) => self.push_error(error.into()),
                 }
             }
             "turns" => {
@@ -2219,15 +2156,7 @@ impl App {
                     );
                     return;
                 };
-                if is_unlimited_token(v) {
-                    self.cfg.max_turns = 0;
-                    self.push_note(
-                        Tone::Usage,
-                        "turns unlimited (this process · /budget save to persist)".into(),
-                    );
-                    return;
-                }
-                match v.parse::<u32>() {
+                match crate::session_budget::turns(v) {
                     Ok(0) => {
                         self.cfg.max_turns = 0;
                         self.push_note(
@@ -2235,7 +2164,7 @@ impl App {
                             "turns unlimited (this process · /budget save to persist)".into(),
                         );
                     }
-                    Ok(n) if n <= 1_000_000 => {
+                    Ok(n) => {
                         self.cfg.max_turns = n;
                         self.push_note(
                             Tone::Usage,
@@ -2244,9 +2173,7 @@ impl App {
                             ),
                         );
                     }
-                    _ => self.push_error(
-                        "turns must be a positive integer ≤ 1000000, or unlimited|0|off".into(),
-                    ),
+                    Err(error) => self.push_error(error.into()),
                 }
             }
             _ => self.push_error(
@@ -3965,28 +3892,6 @@ fn open_in_browser(url: &str) -> bool {
     r.is_ok()
 }
 
-/// Values that mean "no cap" for `/budget cost|tokens|turns` and `/turns`.
-/// Accepts `unlimited`, `0`, `off`, and common synonyms (case-insensitive).
-fn is_unlimited_token(v: &str) -> bool {
-    let t = v.trim().to_ascii_lowercase();
-    matches!(
-        t.as_str(),
-        "0" | "off"
-            | "none"
-            | "null"
-            | "nil"
-            | "unlimited"
-            | "unlimit"
-            | "inf"
-            | "infinity"
-            | "infinite"
-            | "∞"
-            | "-"
-            | "clear"
-            | "reset"
-    )
-}
-
 #[cfg(test)]
 mod fusion_request_tests {
     use super::parse_fusion_request;
@@ -4055,7 +3960,7 @@ mod draw_tool_prefix_tests {
 
 #[cfg(test)]
 mod unlimited_token_tests {
-    use super::is_unlimited_token;
+    use crate::session_budget::is_unlimited_token;
 
     #[test]
     fn accepts_unlimited_and_zero() {
