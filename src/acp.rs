@@ -499,7 +499,7 @@ fn selected_skill_sections(
     if selected.is_empty() {
         return Ok(Vec::new());
     }
-    let leading = prompt.trim_start().split_whitespace().next().unwrap_or("");
+    let leading = prompt.split_whitespace().next().unwrap_or("");
     let mut sections = Vec::new();
     let mut seen = HashSet::new();
     let available = agent::skills::load_skills(&entry.cwd);

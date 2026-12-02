@@ -91,7 +91,7 @@ pub fn resolve_bin() -> Option<PathBuf> {
     if let Some(local) = dirs::data_local_dir() {
         fallbacks.push(local.join("agy").join("bin").join(names[0]));
     }
-    if let Some(home) = dirs::home_dir() {
+    if let Some(home) = crate::config::home_dir() {
         fallbacks.push(home.join(".local").join("bin").join(names[0]));
     }
     fallbacks.into_iter().find(|p| p.is_file())
