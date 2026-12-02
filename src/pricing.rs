@@ -43,6 +43,11 @@ pub struct ModelRates {
     /// tools (useless for an agent), `None` when the catalog does not say.
     #[serde(default)]
     pub tool_call: Option<bool>,
+    /// models.dev effort rungs (`reasoning_options` of type `effort`); an
+    /// empty list when the catalog says the model does not reason, `None`
+    /// when it does not say.
+    #[serde(default)]
+    pub reasoning_efforts: Option<Vec<String>>,
 }
 
 impl ModelRates {
@@ -77,7 +82,7 @@ struct CacheFile {
 }
 
 /// Bumped when [`ModelRates`] gains a field the compact cache must carry.
-const COMPACT_VERSION: u32 = 2;
+const COMPACT_VERSION: u32 = 3;
 
 #[derive(Serialize, Deserialize)]
 struct CompactCatalog {
@@ -163,6 +168,7 @@ pub fn builtin_meta_rates(model: &str) -> ModelRates {
         provider_id: "meta".into(),
         model_id: model.to_string(),
         tool_call: None,
+        reasoning_efforts: None,
     }
 }
 
@@ -178,6 +184,7 @@ fn local_free_rates(provider: &str, model: &str) -> ModelRates {
         provider_id: provider.into(),
         model_id: model.into(),
         tool_call: None,
+        reasoning_efforts: None,
     }
 }
 
@@ -269,7 +276,47 @@ fn rates_from_model_json(
         provider_id: provider_id.into(),
         model_id: model_id.into(),
         tool_call: model.get("tool_call").and_then(|v| v.as_bool()),
+        reasoning_efforts: reasoning_efforts_of(model),
     })
+}
+
+/// A models.dev entry's effort rungs: its `effort` reasoning option values,
+/// or none at all when `reasoning` is false.
+fn reasoning_efforts_of(model: &serde_json::Value) -> Option<Vec<String>> {
+    if model.get("reasoning").and_then(|v| v.as_bool()) == Some(false) {
+        return Some(Vec::new());
+    }
+    let option = model
+        .get("reasoning_options")?
+        .as_array()?
+        .iter()
+        .find(|o| o.get("type").and_then(|t| t.as_str()) == Some("effort"))?;
+    Some(
+        option
+            .get("values")?
+            .as_array()?
+            .iter()
+            .filter_map(|v| v.as_str().map(str::to_string))
+            .collect(),
+    )
+}
+
+/// The catalog's effort rungs for this exact provider and model. Unlike
+/// [`rates_for`] there is no cross-provider fallback: another route's rungs
+/// say nothing about what this one accepts.
+pub fn catalog_efforts(provider: &str, model: &str) -> Option<Vec<String>> {
+    let g = state().lock().ok()?;
+    if !g.ready {
+        return None;
+    }
+    let pkey = norm_model(models_dev_provider_key(provider.trim()));
+    let candidates = model_lookup_candidates(provider, model.trim());
+    for mid in &candidates {
+        if let Some(rates) = g.rates_by_key.get(&format!("{pkey}::{}", norm_model(mid))) {
+            return rates.reasoning_efforts.clone();
+        }
+    }
+    None
 }
 
 fn index_catalog(data: &serde_json::Value) -> HashMap<String, ModelRates> {
@@ -700,6 +747,7 @@ mod tests {
             provider_id: "openai".into(),
             model_id: String::new(),
             tool_call,
+            reasoning_efforts: None,
         };
         let table = |model: &str| match model {
             "big" => Some(rate(5.0, 20.0, Some(true))),
@@ -723,6 +771,29 @@ mod tests {
         assert_eq!(cheapest_of(&["unpriced".to_string()], table), None);
     }
 
+    /// models.dev's effort shape. Failure modes: a model that does not
+    /// reason read as "unknown" (so an effort is sent and 400s), a
+    /// non-effort reasoning option taken for rungs, a missing field taken
+    /// for "no control".
+    #[test]
+    fn catalog_effort_options_parse() {
+        let entry = |v: serde_json::Value| reasoning_efforts_of(&v);
+        assert_eq!(
+            entry(serde_json::json!({"reasoning": true, "reasoning_options": [
+                {"type": "budget", "values": ["1024"]},
+                {"type": "effort", "values": ["low", "medium", "high", "xhigh"]}
+            ]})),
+            Some(vec![
+                "low".into(),
+                "medium".into(),
+                "high".into(),
+                "xhigh".into()
+            ])
+        );
+        assert_eq!(entry(serde_json::json!({"reasoning": false})), Some(vec![]));
+        assert_eq!(entry(serde_json::json!({"reasoning": true})), None);
+    }
+
     #[test]
     fn cost_splits_cached_input() {
         let rates = ModelRates {
@@ -736,6 +807,7 @@ mod tests {
             provider_id: "openai".into(),
             model_id: "gpt".into(),
             tool_call: None,
+            reasoning_efforts: None,
         };
         let u = TokenUsage {
             input_tokens: 1_000_000,

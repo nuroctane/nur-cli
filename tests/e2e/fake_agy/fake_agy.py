@@ -17,7 +17,7 @@ if len(sys.argv) < 2 or sys.argv[1] != "acp":
     print("fake agy: only `agy acp` is scripted", file=sys.stderr)
     sys.exit(2)
 
-state = {"model": "gemini-4-hydrogen", "thought_level": "high"}
+state = {"model": "gemini-4-hydrogen", "thought_level": "high", "mode": "default"}
 pending = {}
 next_id = [1000]
 
@@ -34,6 +34,8 @@ def options():
         {"id": "thought_level", "type": "select", "category": "thought_level",
          "currentValue": state["thought_level"],
          "options": [{"value": v, "name": v} for v in ("low", "medium", "high", "xhigh")]},
+        {"id": "mode", "type": "select", "category": "mode", "currentValue": state["mode"],
+         "options": [{"value": v, "name": v} for v in ("default", "accept-edits", "plan")]},
     ]
 
 
@@ -80,7 +82,7 @@ def prompt(session, params):
     if allowed:
         key = "present" if os.environ.get("GEMINI_API_KEY") else "absent"
         with target.open("w", encoding="utf-8", newline="") as out:
-            out.write(f"model={state['model']} effort={state['thought_level']} key={key}\n")
+            out.write(f"model={state['model']} effort={state['thought_level']} mode={state['mode']} key={key}\n")
         update(session, {"sessionUpdate": "tool_call_update", **call, "status": "completed"})
     update(session, {"sessionUpdate": "agent_thought_chunk", "content": {"type": "text", "text": "thinking"}})
     reply = f"AGY_OK allowed={str(allowed).lower()} saw={text.strip()[:40]}"

@@ -289,6 +289,7 @@ impl Conn {
             .and_then(Value::as_array)
             .cloned()
             .unwrap_or_default();
+        conn.publish_efforts();
         Ok(conn)
     }
 
@@ -528,6 +529,18 @@ impl Conn {
         }
     }
 
+    /// agy's `thought_level` choices are the effort rungs for every model it
+    /// offers; record them so nur shows and sends exactly those.
+    fn publish_efforts(&self) {
+        let levels = self.option_values("thought_level");
+        if levels.is_empty() {
+            return;
+        }
+        for model in self.option_values("model") {
+            crate::providers::record_live_efforts("antigravity", &model, &levels);
+        }
+    }
+
     fn option_values(&self, id: &str) -> Vec<String> {
         self.config
             .iter()
@@ -571,6 +584,30 @@ impl Conn {
         )?;
         if let Some(options) = result.get("configOptions").and_then(Value::as_array) {
             self.config = options.clone();
+            self.publish_efforts();
+        }
+        Ok(())
+    }
+
+    /// Mirror nur's permission mode in agy's own modes, when agy offers the
+    /// match: plan plans first, auto accepts edits without asking (commands
+    /// still come to nur), manual is agy's default.
+    fn apply_mode(
+        &mut self,
+        mode: Option<crate::agent::PermissionMode>,
+        cancel: &tokio_util::sync::CancellationToken,
+    ) -> Result<()> {
+        use crate::agent::PermissionMode;
+        let Some(mode) = mode else {
+            return Ok(());
+        };
+        let wanted = match mode {
+            PermissionMode::Plan => "plan",
+            PermissionMode::Auto => "accept-edits",
+            PermissionMode::Manual => "default",
+        };
+        if self.option_values("mode").iter().any(|m| m == wanted) {
+            self.set_option("mode", wanted, cancel)?;
         }
         Ok(())
     }
@@ -818,6 +855,7 @@ pub(crate) fn complete_stream(
     mut on_event: impl FnMut(StreamEvent),
     cancel: &tokio_util::sync::CancellationToken,
     state: &Mutex<AgyState>,
+    mode: Option<crate::agent::PermissionMode>,
 ) -> Result<ApiResponse> {
     let mut state = state.lock().unwrap_or_else(|e| e.into_inner());
     let cwd = workspace();
@@ -838,6 +876,7 @@ pub(crate) fn complete_stream(
     let result = {
         let conn = state.conn.as_mut().expect("opened above");
         conn.apply_route(&req.model, effort, cancel)?;
+        conn.apply_mode(mode, cancel)?;
         let mut turn = Turn {
             on_event: &mut on_event,
             text: String::new(),

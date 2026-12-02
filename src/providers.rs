@@ -1070,12 +1070,155 @@ const EFFORT_CLAUDE: &[&str] = &["low", "medium", "high", "xhigh", "max"];
 const EFFORT_CLAUDE_NO_XHIGH: &[&str] = &["low", "medium", "high", "max"];
 const EFFORT_CLAUDE_OPUS_4_5: &[&str] = &["low", "medium", "high"];
 
-/// Rungs this route is known to accept, weakest → strongest.
+/// Rungs this route accepts for `model`, weakest to strongest, read from the
+/// provider where it publishes them and from the static table otherwise.
 ///
-/// Empty means there is no effort control at all (it budgets thinking in
-/// tokens, or does not expose reasoning controls) — callers must then omit the
-/// field rather than send a value the endpoint will reject.
+/// Sources, most specific first: what the provider itself reported (its live
+/// `/models` listing, an agent's `thought_level` options; see
+/// [`record_live_efforts`]), then the models.dev catalog nur already fetches
+/// for pricing, then [`static_effort_levels`]. Routes whose adapter rewrites
+/// effort (a binary toggle, a legacy thinking switch, a per-model 400) keep
+/// the static rule, and a gateway only offers discovered rungs its wire takes.
+///
+/// Empty means there is no effort control at all: callers omit the field
+/// rather than send a value the endpoint will reject.
 pub fn effort_levels(provider_id: &str, model: &str) -> &'static [&'static str] {
+    let fixed = static_effort_levels(provider_id, model);
+    match effort_discovery(provider_id) {
+        EffortDiscovery::Off => fixed,
+        EffortDiscovery::Direct => discovered_efforts(provider_id, model).unwrap_or(fixed),
+        EffortDiscovery::WithinStatic => match discovered_efforts(provider_id, model) {
+            Some(found) => intern_ladder(found.iter().copied().filter(|rung| fixed.contains(rung))),
+            None => fixed,
+        },
+    }
+}
+
+/// How far a route trusts discovered effort rungs.
+enum EffortDiscovery {
+    /// The adapter rewrites effort per route; keep the static rule.
+    Off,
+    /// First-party APIs that take the rung names as published.
+    Direct,
+    /// Pass-through gateways: discovered rungs, but only ones the OpenAI-shaped
+    /// field they forward accepts.
+    WithinStatic,
+}
+
+fn effort_discovery(provider_id: &str) -> EffortDiscovery {
+    match provider_id {
+        "openai" | "openai-cc" | "anthropic" | "google" | "google-oauth" | "antigravity"
+        | "xai" | "openrouter" => EffortDiscovery::Direct,
+        // No effort field at all, or an adapter that translates rungs.
+        "minimax" | "meta" | "ollama" | "llamacpp" | "lmstudio" | "github-copilot"
+        | "github-models" | "nous" | "paperinstruments" | "refuseless" | "morph" | "perplexity"
+        | "groq" | "mistral" | "together" | "fireworks" | "cohere" | "kimi" | "moonshot"
+        | "zhipu" | "deepseek" | "qwen" | "vllm" => EffortDiscovery::Off,
+        _ => EffortDiscovery::WithinStatic,
+    }
+}
+
+/// Live rungs the provider reported, else the models.dev catalog's.
+fn discovered_efforts(provider_id: &str, model: &str) -> Option<&'static [&'static str]> {
+    if let Some(live) = live_efforts()
+        .read()
+        .ok()?
+        .get(&live_key(provider_id, model))
+    {
+        return Some(live);
+    }
+    let values = crate::pricing::catalog_efforts(provider_id, model)?;
+    Some(intern_ladder(values.iter().map(String::as_str)))
+}
+
+fn live_key(provider_id: &str, model: &str) -> String {
+    format!("{provider_id}::{}", bare_model_id(model))
+}
+
+fn live_efforts(
+) -> &'static std::sync::RwLock<std::collections::HashMap<String, &'static [&'static str]>> {
+    static LIVE: std::sync::OnceLock<
+        std::sync::RwLock<std::collections::HashMap<String, &'static [&'static str]>>,
+    > = std::sync::OnceLock::new();
+    LIVE.get_or_init(Default::default)
+}
+
+/// Record the effort rungs a provider reported for `model` (its `/models`
+/// listing, an agent's options). Names nur does not know are dropped; an empty
+/// list records "no effort control".
+pub fn record_live_efforts(provider_id: &str, model: &str, values: &[String]) {
+    let ladder = intern_ladder(values.iter().map(String::as_str));
+    if let Ok(mut map) = live_efforts().write() {
+        map.insert(live_key(provider_id, model), ladder);
+    }
+}
+
+/// Pull per-model effort rungs out of a `/models` response body: OpenRouter's
+/// `reasoning.supported_efforts`, a top-level `supported_efforts` (Nous
+/// Portal), Copilot-style `capabilities.supports.reasoning_effort` arrays.
+/// Models that publish nothing are left to the other sources.
+pub fn record_efforts_from_listing(provider_id: &str, body: &str) {
+    let Ok(json) = serde_json::from_str::<serde_json::Value>(body) else {
+        return;
+    };
+    let entries = json
+        .get("data")
+        .or_else(|| json.get("models"))
+        .and_then(|v| v.as_array())
+        .or_else(|| json.as_array());
+    let Some(entries) = entries else {
+        return;
+    };
+    for entry in entries {
+        let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
+            continue;
+        };
+        let efforts = entry
+            .pointer("/reasoning/supported_efforts")
+            .or_else(|| entry.get("supported_efforts"))
+            .or_else(|| entry.pointer("/capabilities/supports/reasoning_effort"))
+            .and_then(|v| v.as_array());
+        if let Some(efforts) = efforts {
+            let values: Vec<String> = efforts
+                .iter()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect();
+            record_live_efforts(provider_id, id, &values);
+        }
+    }
+}
+
+/// A rung set as a static slice in ladder order, interned so every surface
+/// can keep returning `&'static [&'static str]`. Unknown names are dropped.
+fn intern_ladder<'a>(values: impl Iterator<Item = &'a str>) -> &'static [&'static str] {
+    let mut rungs: Vec<&'static str> = values
+        .filter_map(|v| {
+            let name = canonical_effort(v);
+            EFFORT_LADDER
+                .iter()
+                .copied()
+                .find(|rung| *rung == name && *rung != "ultracode")
+        })
+        .collect();
+    rungs.sort_by_key(|rung| EFFORT_LADDER.iter().position(|l| l == rung));
+    rungs.dedup();
+    static INTERNED: std::sync::OnceLock<std::sync::Mutex<Vec<&'static [&'static str]>>> =
+        std::sync::OnceLock::new();
+    let mut table = INTERNED
+        .get_or_init(Default::default)
+        .lock()
+        .unwrap_or_else(|e| e.into_inner());
+    if let Some(found) = table.iter().find(|ladder| **ladder == rungs.as_slice()) {
+        return found;
+    }
+    let leaked: &'static [&'static str] = Box::leak(rungs.into_boxed_slice());
+    table.push(leaked);
+    leaked
+}
+
+/// The hand-kept rung table: the fallback when no source reports rungs, and
+/// the rule for routes whose adapter rewrites effort.
+pub fn static_effort_levels(provider_id: &str, model: &str) -> &'static [&'static str] {
     match provider_id {
         // MiniMax's Anthropic-compatible route has no effort control, and Meta's
         // Model API has no verified reasoning-effort control: nothing goes on
@@ -1601,6 +1744,39 @@ pub const PROVIDERS: &[Provider] = &[
         key_optional: false,
         browser_auth: false,
     },
+    Provider {
+        id: "sakana",
+        name: "Sakana AI",
+        base_url: "https://api.sakana.ai/v1",
+        default_model: "fugu-ultra",
+        env_key: "SAKANA_API_KEY",
+        style: CC,
+        note: "Fugu",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "reflection",
+        name: "Reflection AI",
+        base_url: "https://api.reflection.ai/openai/v1",
+        default_model: "Beam-1.0-501B-A23B",
+        env_key: "REFLECTION_API_KEY",
+        style: CC,
+        note: "Beam",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "sarvam",
+        name: "Sarvam AI",
+        base_url: "https://api.sarvam.ai/v2",
+        default_model: "deepseekv4.1-flash-1017",
+        env_key: "SARVAM_API_KEY",
+        style: CC,
+        note: "India-hosted models",
+        key_optional: false,
+        browser_auth: false,
+    },
     // ── cloud / subscription SSO ─────────────────────────────────────────
     Provider {
         id: "huggingface",
@@ -1861,6 +2037,127 @@ pub const PROVIDERS: &[Provider] = &[
         key_optional: false,
         browser_auth: false,
     },
+    Provider {
+        id: "siliconflow",
+        name: "SiliconFlow",
+        base_url: "https://api.siliconflow.com/v1",
+        default_model: "zai-org/GLM-5.3",
+        env_key: "SILICONFLOW_API_KEY",
+        style: CC,
+        note: "GLM, DeepSeek, Qwen",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "byteplus",
+        name: "BytePlus ModelArk",
+        base_url: "https://ark.ap-southeast.bytepluses.com/api/v3",
+        default_model: "deepseek-v4-1-flash-261017",
+        env_key: "BYTEPLUS_API_KEY",
+        style: CC,
+        note: "Seed, DeepSeek, GLM",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "digitalocean",
+        name: "DigitalOcean Gradient",
+        base_url: "https://inference.do-ai.run/v1",
+        default_model: "openai-gpt-6.2-sol",
+        env_key: "DIGITALOCEAN_ACCESS_TOKEN",
+        style: CC,
+        note: "GPT, Claude, open models",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "ovhcloud",
+        name: "OVHcloud AI Endpoints",
+        base_url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+        default_model: "deepseek-v4.1-flash-1017",
+        env_key: "OVHCLOUD_API_KEY",
+        style: CC,
+        note: "EU-hosted open models",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "scaleway",
+        name: "Scaleway Generative APIs",
+        base_url: "https://api.scaleway.ai/v1",
+        default_model: "deepseek-v4.1-flash-1017",
+        env_key: "SCALEWAY_API_KEY",
+        style: CC,
+        note: "EU-hosted open models",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "crusoe",
+        name: "Crusoe",
+        base_url: "https://api.inference.crusoecloud.com/v1",
+        default_model: "deepseek-ai/DeepSeek-V4.1-Flash",
+        env_key: "CRUSOE_API_KEY",
+        style: CC,
+        note: "open models",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "wandb",
+        name: "W&B Inference (CoreWeave)",
+        base_url: "https://api.inference.wandb.ai/v1",
+        default_model: "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        env_key: "WANDB_API_KEY",
+        style: CC,
+        note: "open models",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "vultr",
+        name: "Vultr Serverless Inference",
+        base_url: "https://api.vultrinference.com/v1",
+        default_model: "deepseek-v4.1-flash",
+        env_key: "VULTR_API_KEY",
+        style: CC,
+        note: "open models",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "gmicloud",
+        name: "GMI Cloud",
+        base_url: "https://api.gmi-serving.com/v1",
+        default_model: "Qwen/Qwen3.8-Max",
+        env_key: "GMICLOUD_API_KEY",
+        style: CC,
+        note: "open models",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "prime",
+        name: "Prime Intellect",
+        base_url: "https://api.pinference.ai/api/v1",
+        default_model: "openai/gpt-6.2-sol",
+        env_key: "PRIME_API_KEY",
+        style: CC,
+        note: "frontier and open models",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "nearai",
+        name: "NEAR AI Cloud",
+        base_url: "https://cloud-api.near.ai/v1",
+        default_model: "openai/gpt-6.2-sol",
+        env_key: "NEARAI_API_KEY",
+        style: CC,
+        note: "private inference",
+        key_optional: false,
+        browser_auth: false,
+    },
     // ── Chinese labs ─────────────────────────────────────────────────────
     Provider {
         id: "kimi",
@@ -1942,6 +2239,28 @@ pub const PROVIDERS: &[Provider] = &[
         env_key: "BAICHUAN_API_KEY",
         style: CC,
         note: "Baichuan",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "xiaomi",
+        name: "Xiaomi MiMo",
+        base_url: "https://api.xiaomimimo.com/v1",
+        default_model: "mimo-v2.6-pro",
+        env_key: "XIAOMI_API_KEY",
+        style: CC,
+        note: "MiMo",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "longcat",
+        name: "Meituan LongCat",
+        base_url: "https://api.longcat.chat/openai/v1",
+        default_model: "LongCat-2.5",
+        env_key: "LONGCAT_API_KEY",
+        style: CC,
+        note: "LongCat",
         key_optional: false,
         browser_auth: false,
     },
@@ -2243,6 +2562,28 @@ pub const PROVIDERS: &[Provider] = &[
         env_key: "AIMLAPI_KEY",
         style: CC,
         note: "300+ models, one key",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "kilo",
+        name: "Kilo Gateway",
+        base_url: "https://api.kilo.ai/api/gateway",
+        default_model: "anthropic/claude-sonnet-5.5",
+        env_key: "KILO_API_KEY",
+        style: CC,
+        note: "Kilo Code account",
+        key_optional: false,
+        browser_auth: false,
+    },
+    Provider {
+        id: "poe",
+        name: "Poe",
+        base_url: "https://api.poe.com/v1",
+        default_model: "google/gemini-3.8-flash",
+        env_key: "POE_API_KEY",
+        style: CC,
+        note: "Poe subscription points",
         key_optional: false,
         browser_auth: false,
     },
@@ -3664,6 +4005,43 @@ mod tests {
         assert_eq!(effort_display(carbon, "ultracode"), "ultracode");
         assert_eq!(effort_menu(carbon), ["low", "medium", "high", "ultracode"]);
         assert_eq!(effort_menu(&[]), ["ultracode"]);
+        // Rungs a provider publishes win over the table: ordered on the
+        // ladder, unknown names and `ultracode` dropped, an empty list meaning
+        // no effort control. Model ids here are unique to this test because
+        // the registry is process-wide.
+        record_efforts_from_listing(
+            "openrouter",
+            r#"{"data":[
+                {"id":"zz-test/listed","reasoning":{"supported_efforts":["max","low","turbo","xhigh","high","medium","ultracode"]}},
+                {"id":"zz-test/plain","reasoning":{"supported_efforts":[]}},
+                {"id":"zz-test/silent"}
+            ]}"#,
+        );
+        assert_eq!(
+            effort_levels("openrouter", "zz-test/listed"),
+            ["low", "medium", "high", "xhigh", "max"]
+        );
+        assert!(effort_levels("openrouter", "zz-test/plain").is_empty());
+        assert_eq!(
+            effort_levels("openrouter", "zz-test/silent"),
+            static_effort_levels("openrouter", "zz-test/silent")
+        );
+        // A gateway keeps only discovered rungs its forwarded field accepts.
+        record_live_efforts(
+            "opencode",
+            "zz-gateway-model",
+            &["max".into(), "xhigh".into(), "high".into(), "low".into()],
+        );
+        assert_eq!(
+            effort_levels("opencode", "zz-gateway-model"),
+            ["low", "high", "xhigh"]
+        );
+        // A route whose adapter rewrites effort ignores discovery.
+        record_live_efforts("groq", "zz-groq-model", &["low".into(), "max".into()]);
+        assert_eq!(
+            effort_levels("groq", "zz-groq-model"),
+            static_effort_levels("groq", "zz-groq-model")
+        );
         // The Gemini API adds `xhigh` for Neon and Hydrogen only.
         assert_eq!(
             effort_levels("google", "gemini-4-hydrogen"),
@@ -3780,7 +4158,7 @@ mod tests {
         // `PROVIDER_COUNT_DOC_SITES` below too.
         assert_eq!(
             PROVIDERS.len(),
-            72,
+            90,
             "provider count changed — update the docs that quote it: {}",
             PROVIDER_COUNT_DOC_SITES.join(", ")
         );

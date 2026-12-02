@@ -1,6 +1,6 @@
 # Provider setup and conformance matrix
 
-This is the user-facing mirror of the 72-entry `PROVIDERS` catalog in
+This is the user-facing mirror of the 90-entry `PROVIDERS` catalog in
 [`src/providers.rs`](https://github.com/nuroctane/nur-cli/blob/main/src/providers.rs). The base URL, request style, default
 model, and environment variable below are the exact current catalog values, not
 recommendations inferred from a vendor's marketing page.
@@ -104,6 +104,24 @@ capability for this exact Nur route/model, so Nur must treat it as unverified.
 | `llamacpp` - llama.cpp (local) | `LLAMACPP_API_KEY` optional; `http://localhost:8080/v1`; CC; `local-model` | [llama-server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server) | Server build/model determines tools and usage; no remote billing receipt. | Start `llama-server`; Nur resolves its loaded model from `/models`. |
 | `vllm` - vLLM (local) | `VLLM_API_KEY` optional; `http://localhost:8000/v1`; CC; `local-model` | [vLLM tool calling](https://docs.vllm.ai/en/stable/features/tool_calling/) | Installed version, model, chat template, and tool parser determine agent behavior. | Start the OpenAI-compatible server; Nur resolves the served model from `/models`. Configure the model's documented tool parser for agent use. |
 | `jan` - Jan (local) | `JAN_API_KEY` optional; `http://localhost:1337/v1`; CC; `local-model` | [Jan API server](https://www.jan.ai/docs/desktop/api-server) | Local runtime/model determines tool, stream, and usage behavior. | Start Jan's API server; Nur resolves the active model from `/models`. |
+| `siliconflow` - SiliconFlow | `SILICONFLOW_API_KEY`; `https://api.siliconflow.com/v1`; CC; `zai-org/GLM-5.3` | [SiliconFlow docs](https://cloud.siliconflow.com/models) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `SILICONFLOW_API_KEY`. |
+| `byteplus` - BytePlus ModelArk | `BYTEPLUS_API_KEY`; `https://ark.ap-southeast.bytepluses.com/api/v3`; CC; `deepseek-v4-1-flash-261017` | [BytePlus ModelArk docs](https://docs.byteplus.com/en/docs/ModelArk/1529329) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `BYTEPLUS_API_KEY`. |
+| `digitalocean` - DigitalOcean Gradient | `DIGITALOCEAN_ACCESS_TOKEN`; `https://inference.do-ai.run/v1`; CC; `openai-gpt-6.2-sol` | [DigitalOcean Gradient docs](https://docs.digitalocean.com/products/gradient-ai-platform/details/models/) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `DIGITALOCEAN_ACCESS_TOKEN`. |
+| `ovhcloud` - OVHcloud AI Endpoints | `OVHCLOUD_API_KEY`; `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1`; CC; `deepseek-v4.1-flash-1017` | [OVHcloud AI Endpoints docs](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog//) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `OVHCLOUD_API_KEY`. |
+| `scaleway` - Scaleway Generative APIs | `SCALEWAY_API_KEY`; `https://api.scaleway.ai/v1`; CC; `deepseek-v4.1-flash-1017` | [Scaleway Generative APIs docs](https://www.scaleway.com/en/docs/generative-apis/) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `SCALEWAY_API_KEY`. |
+| `crusoe` - Crusoe | `CRUSOE_API_KEY`; `https://api.inference.crusoecloud.com/v1`; CC; `deepseek-ai/DeepSeek-V4.1-Flash` | [Crusoe docs](https://docs.crusoe.ai/serverless-inference/overview/index.html) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `CRUSOE_API_KEY`. |
+| `wandb` - W&B Inference (CoreWeave) | `WANDB_API_KEY`; `https://api.inference.wandb.ai/v1`; CC; `deepseek-ai/DeepSeek-V4.1-Flash-1017` | [W&B Inference (CoreWeave) docs](https://docs.coreweave.com/products/inference/serverless) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `WANDB_API_KEY`. |
+| `vultr` - Vultr Serverless Inference | `VULTR_API_KEY`; `https://api.vultrinference.com/v1`; CC; `deepseek-v4.1-flash` | [Vultr Serverless Inference docs](https://api.vultrinference.com/) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `VULTR_API_KEY`. |
+| `gmicloud` - GMI Cloud | `GMICLOUD_API_KEY`; `https://api.gmi-serving.com/v1`; CC; `Qwen/Qwen3.8-Max` | [GMI Cloud docs](https://docs.gmicloud.ai/inference-engine/api-reference/llm-api-reference) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `GMICLOUD_API_KEY`. |
+| `prime` - Prime Intellect | `PRIME_API_KEY`; `https://api.pinference.ai/api/v1`; CC; `openai/gpt-6.2-sol` | [Prime Intellect docs](https://docs.primeintellect.ai/inference/overview) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `PRIME_API_KEY`. |
+| `nearai` - NEAR AI Cloud | `NEARAI_API_KEY`; `https://cloud-api.near.ai/v1`; CC; `openai/gpt-6.2-sol` | [NEAR AI Cloud docs](https://docs.near.ai/) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `NEARAI_API_KEY`. |
+| `xiaomi` - Xiaomi MiMo | `XIAOMI_API_KEY`; `https://api.xiaomimimo.com/v1`; CC; `mimo-v2.6-pro` | [Xiaomi MiMo docs](https://platform.xiaomimimo.com/#/docs) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `XIAOMI_API_KEY`. |
+| `longcat` - Meituan LongCat | `LONGCAT_API_KEY`; `https://api.longcat.chat/openai/v1`; CC; `LongCat-2.5` | [Meituan LongCat docs](https://longcat.chat/platform/docs/) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `LONGCAT_API_KEY`. |
+| `sakana` - Sakana AI | `SAKANA_API_KEY`; `https://api.sakana.ai/v1`; CC; `fugu-ultra` | [Sakana AI docs](https://console.sakana.ai/models) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `SAKANA_API_KEY`. |
+| `reflection` - Reflection AI | `REFLECTION_API_KEY`; `https://api.reflection.ai/openai/v1`; CC; `Beam-1.0-501B-A23B` | [Reflection AI docs](https://developers.reflection.ai/models) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `REFLECTION_API_KEY`. |
+| `sarvam` - Sarvam AI | `SARVAM_API_KEY`; `https://api.sarvam.ai/v2`; CC; `deepseekv4.1-flash-1017` | [Sarvam AI docs](https://docs.sarvam.ai/api/token-factory/models) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `SARVAM_API_KEY`. |
+| `kilo` - Kilo Gateway | `KILO_API_KEY`; `https://api.kilo.ai/api/gateway`; CC; `anthropic/claude-sonnet-5.5` | [Kilo Gateway docs](https://kilo.ai) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `KILO_API_KEY`. |
+| `poe` - Poe | `POE_API_KEY`; `https://api.poe.com/v1`; CC; `google/gemini-3.8-flash` | [Poe docs](https://creator.poe.com/docs/external-applications/openai-compatible-api) | OpenAI-compatible; verify tools, streaming and usage for the selected model. | Create a key in the provider's console and set `POE_API_KEY`. |
 
 ## Prompt caching
 
@@ -144,7 +162,7 @@ asserts the stable prefix across a whole turn.
 
 ## Catalog conformance check
 
-The matrix must have exactly 72 data rows, matching `PROVIDERS.len()`. A row
+The matrix must have exactly 90 data rows, matching `PROVIDERS.len()`. A row
 is a catalog contract, not a promise that a remote model is available to every
 account. The primary expected catalog mismatches are intentional placeholders:
 

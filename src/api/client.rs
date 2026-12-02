@@ -376,6 +376,9 @@ pub struct ApiClient {
     /// The `agy acp` process and ACP session behind this conversation, for
     /// Antigravity (see [`super::agy_acp`]). Same lifetime as `cursor_chat`.
     agy: std::sync::Arc<std::sync::Mutex<super::agy_acp::AgyState>>,
+    /// The session's permission mode, for an agent CLI that has modes of its
+    /// own (agy's plan / accept-edits); set by the agent loop per request.
+    permission_mode: Option<crate::agent::SharedMode>,
     /// Stable per-conversation id, sent as whichever affinity header the route
     /// understands (`x-opencode-session`, Codex `session_id`, Fireworks
     /// `x-session-affinity`). Backends shard prompt caches per session, so an
@@ -510,6 +513,7 @@ impl ApiClient {
             style: ApiStyle::Responses,
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
             agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            permission_mode: None,
             session_affinity: std::sync::Arc::new(session_affinity_id()),
         })
     }
@@ -855,6 +859,14 @@ impl ApiClient {
     /// always take the streaming path so the cancel token reaches the child.
     pub(crate) fn uses_agent_cli(&self) -> bool {
         self.uses_cursor_cli() || self.uses_droid_cli() || self.uses_agy_acp()
+    }
+
+    /// This client with the session's permission mode attached, for agent CLIs
+    /// that mirror it in modes of their own. Clones share the agy session.
+    pub(crate) fn with_permission_mode(&self, mode: crate::agent::SharedMode) -> Self {
+        let mut client = self.clone();
+        client.permission_mode = Some(mode);
+        client
     }
 
     /// Antigravity runs through Google's `agy acp`, never Cloud Code directly
@@ -1322,6 +1334,7 @@ impl ApiClient {
         let req = req.clone();
         let cancel = cancel.clone();
         let state = self.agy.clone();
+        let mode = self.permission_mode.as_ref().map(|m| m.get());
         let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<StreamEvent>();
         let handle = tokio::task::spawn_blocking(move || {
             super::agy_acp::complete_stream(
@@ -1331,6 +1344,7 @@ impl ApiClient {
                 },
                 &cancel,
                 &state,
+                mode,
             )
         });
         let mut final_resp: Option<ApiResponse> = None;
@@ -4798,6 +4812,7 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
             session_affinity: std::sync::Arc::new("test-session".into()),
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
             agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            permission_mode: None,
         };
         let request = client
             .auth_headers(client.http.get("https://example.test"))
@@ -4849,6 +4864,7 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
             session_affinity: std::sync::Arc::new("test-session".into()),
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
             agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            permission_mode: None,
         };
         let request = client
             .auth_headers(client.http.get("https://example.test"))
@@ -4883,6 +4899,7 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
             session_affinity: std::sync::Arc::new("test-session".into()),
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
             agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            permission_mode: None,
         };
         let request = client
             .auth_headers(
@@ -4968,6 +4985,7 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
             session_affinity: std::sync::Arc::new("test-session".into()),
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
             agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            permission_mode: None,
         };
         let request = client
             .auth_headers(

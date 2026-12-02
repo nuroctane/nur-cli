@@ -1,5 +1,5 @@
 {
-  "description": "Antigravity runs through Google's agy acp (a scripted fake here): nur makes no HTTP request, agy's edit goes through nur's approval (auto mode allows it), nur's model and effort reach agy's session options, and a Gemini key in nur's environment never reaches agy.",
+  "description": "Antigravity runs through Google's agy acp (a scripted fake here): nur makes no HTTP request, agy's edit goes through nur's approval (auto mode allows it), nur's model, effort and permission mode (auto is agy's accept-edits) reach agy's session options, and a Gemini key in nur's environment never reaches agy.",
   "provider": "antigravity",
   "model": "gemini-4-hydrogen",
   "global_args": ["--effort", "xhigh"],
@@ -15,6 +15,6 @@
     "exit_code": 0,
     "requests": 0,
     "stdout_contains": ["AGY_OK allowed=true saw=Write the marker file."],
-    "files": { "agy-wrote.txt": "model=gemini-4-hydrogen effort=xhigh key=absent\n" }
+    "files": { "agy-wrote.txt": "model=gemini-4-hydrogen effort=xhigh mode=accept-edits key=absent\n" }
   }
 }

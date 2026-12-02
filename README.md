@@ -66,7 +66,7 @@ nur                 # open the TUI
 nur doctor          # health check
 ```
 
-Or run `nur` and use **`/provider`** in the TUI (`/login` remains an alias): pick any of **72 providers**
+Or run `nur` and use **`/provider`** in the TUI (`/login` remains an alias): pick any of **90 providers**
 (OpenAI, Anthropic, Gemini, xAI, Groq, OpenRouter, Refuseless, local Ollama/LM Studio, Meta Model API, and so on).
 For Refuseless, set `REFUSELESS_API_KEY` or run `nur auth login --provider refuseless`; `/model` lists its available models.
 For **OpenAI, Anthropic, xAI, Kimi Code, Google Gemini, Azure OpenAI, GitHub Models, GitHub Copilot, Cursor, Factory Droid, Cline, Muse Code, DeepSeek Harness, and ZCode (GLM)** you can **sign in with a browser or an official CLI session** (or import an existing Codex / Claude Code / Grok / Kimi / Cursor Agent / Droid / Cline / Muse / `dsh` / ZCode session) instead of pasting an API key. `nur auth login --provider muse --browser` (and the same for `deepseek` / `zcode`) is the CLI equivalent of TUI `/login`. OAuth sessions refresh before use, retry once after an authentication rejection, and `/model` detects the models available to the active credential. Cursor uses `cursor-agent login` and runs chat through the Agent CLI (no API key required); Factory Droid works the same way through `droid exec` (`NUR_DROID_BIN` when the launcher is outside `PATH`). DeepSeek's official harness is API-key only (`$DSH_HOME/.credentials.yaml`). No credential on launch and login opens automatically.
@@ -212,7 +212,7 @@ Docs: **[nuroctane.xyz/cli](https://www.nuroctane.xyz/cli)** · [docs/setup.md](
 ## Feature map
 
 ### Agent harness
-- **Multi-provider** via `/login` (72); Responses or Chat Completions adapter
+- **Multi-provider** via `/login` (90); Responses or Chat Completions adapter
 - **Rotating API keys** per provider (`nur auth pool add`, or `<ENV_KEY>S=k1,k2`): a rate-limited, empty or refused key steps aside and the next one takes the request at once
 - **Advisor** (`[advisor]`): a second model reviews each answer before the turn ends and leaves one note the agent acts on ([docs/configuration.md](docs/configuration.md#advisor))
 - **Stream rules** (`[[stream_rules]]`, `.nur/stream-rules.toml`): an answer or tool call that matches a rule's pattern is stopped mid-stream and asked again with the rule in view

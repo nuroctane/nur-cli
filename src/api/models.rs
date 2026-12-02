@@ -468,6 +468,9 @@ fn fetch_once(
 
     let mut ids = parse_model_ids(&body).map_err(ModelFetchError::request)?;
     ids.retain(|id| !id.trim().is_empty());
+    // Listings that publish per-model effort rungs (OpenRouter, Nous Portal)
+    // feed the effort ladder, so it follows the provider, not a table.
+    crate::providers::record_efforts_from_listing(provider_id, &body);
     if ids.is_empty() {
         return Err(ModelFetchError::request(
             "provider returned no models for this credential",

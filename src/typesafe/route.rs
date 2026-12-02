@@ -604,6 +604,7 @@ mod tests {
             provider_id: String::new(),
             model_id: String::new(),
             tool_call: None,
+            reasoning_efforts: None,
         }
     }
 

@@ -463,6 +463,14 @@ impl AgentRunner {
             let (watch_text, watch_hit, stop) =
                 (streamed_text.clone(), rule_hit.clone(), turn_cancel.clone());
             let (mode, grants) = (self.permission_mode.clone(), self.approved_tools.clone());
+            // An agent CLI with modes of its own (agy) mirrors the session's.
+            let moded;
+            let client = if client.uses_agy_acp() {
+                moded = client.with_permission_mode(self.permission_mode.clone());
+                &moded
+            } else {
+                client
+            };
             let request = client.create_response_stream(
                 req,
                 move |ev| match ev {
