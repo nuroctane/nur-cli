@@ -3062,7 +3062,7 @@ dependencies = [
 
 [[package]]
 name = "nur-cli"
-version = "0.70.0"
+version = "0.70.1"
 dependencies = [
  "aes-gcm",
  "agent-client-protocol",

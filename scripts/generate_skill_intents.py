@@ -283,6 +283,22 @@ def lock_entries():
     return json.loads(lock.read_text(encoding="utf-8")).get("skills", {})
 
 
+def tracked_skill_files():
+  """Tracked SKILL.md paths (resolved, casefolded), or None outside a git checkout."""
+  import subprocess
+  try:
+    out = subprocess.run(
+      ["git", "-C", str(repo_root), "ls-files", "-z", "--", "skills"],
+      capture_output=True, check=True,
+    ).stdout.decode("utf-8", errors="replace")
+  except (OSError, subprocess.CalledProcessError):
+    return None
+  return {
+    (repo_root / rel).resolve().as_posix().casefold()
+    for rel in out.split(chr(0))
+    if rel.endswith("SKILL.md")
+  }
+
 def generate(roots, locked=None):
   locked = lock_entries() if locked is None else locked
   candidates = []
@@ -295,11 +311,18 @@ def generate(roots, locked=None):
       md = repo_root / "skills" / key / resource
       from_lock.add(md.as_posix().casefold())
       candidates.append((0, md, meta["name"], meta["description"]))
+  # Inside the repository only tracked files count: the vendored mirror is
+  # gitignored, so a leftover copy on disk (a tree the lock no longer pins,
+  # a nested duplicate) would win a duplicate name locally but not in CI's
+  # fresh checkout, and `--check` would pass here and fail there.
+  tracked = tracked_skill_files()
   for group, src in enumerate(roots):
     if not src.exists():
         continue
     for md in src.rglob("SKILL.md"):
         if "references" in md.parts or md.as_posix().casefold() in from_lock:
+            continue
+        if tracked is not None and md.is_relative_to(repo_root) and md.resolve().as_posix().casefold() not in tracked:
             continue
         try:
             text = md.read_text(encoding="utf-8", errors="ignore")

@@ -28689,7 +28689,7 @@
     {
       "name": "gstack-investigate",
       "description": "Use when a test fails, code errors or output is wrong: find and prove the root cause before any fix, then fix it with a regression test. (gstack)",
-      "path": "skills/gstack/qm/sandbox/skills/gstack-investigate/SKILL.md",
+      "path": "skills/gstack-investigate/SKILL.md",
       "triggers": [
         "/gstack investigate",
         "/gstack-investigate",
@@ -28746,7 +28746,7 @@
     {
       "name": "gstack-openclaw-investigate",
       "description": "Use when asked to debug, fix a bug, investigate an error, or do root cause analysis, and when users report errors, stack traces, unexpected behavior, or say something stopped working.",
-      "path": "skills/gstack/openclaw/skills/gstack-openclaw-investigate/SKILL.md",
+      "path": "skills/gstack-openclaw-investigate/SKILL.md",
       "triggers": [
         "/gstack openclaw investigate",
         "/gstack-openclaw-investigate",
@@ -28866,26 +28866,26 @@
     },
     {
       "name": "gstack-review",
-      "description": "Use before merging a branch or PR: review the diff for bugs that pass CI but break production, fix the obvious ones and ask about the rest. (gstack)",
-      "path": "skills/gstack/qm/sandbox/skills/gstack-review/SKILL.md",
+      "description": "ALWAYS read first for any branch, diff, or PR review \u2014 read-only, git diff, or custom output format included: find real bugs, skip false alarms. (gstack)",
+      "path": "skills/gstack-review/SKILL.md",
       "triggers": [
         "/gstack review",
         "/gstack-review",
-        "merging branch",
         "gstack review",
-        "gstack-review"
+        "gstack-review",
+        "always read"
       ],
       "keywords": [
         "gstack",
         "review",
-        "merging",
+        "always",
+        "read",
+        "first",
         "branch",
         "diff",
-        "bugs",
-        "pass",
-        "break",
-        "production",
-        "obvious"
+        "custom",
+        "output",
+        "format"
       ],
       "aliases": []
     },
@@ -37472,7 +37472,7 @@
     {
       "name": "investigate",
       "description": "Use when a test fails, code errors or output is wrong: find the root cause, then fix it. (gstack)",
-      "path": "skills/gstack/investigate/SKILL.md",
+      "path": "skills/investigate/SKILL.md",
       "triggers": [
         "/investigate",
         "investigate",
@@ -55772,7 +55772,7 @@
     {
       "name": "verify",
       "description": "Use when coding: run the checks and tests /ship picks until green. (gstack)",
-      "path": "skills/gstack/verify/SKILL.md",
+      "path": "skills/verify/SKILL.md",
       "triggers": [
         "coding checks",
         "/verify",
