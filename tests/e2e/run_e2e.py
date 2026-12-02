@@ -14,6 +14,7 @@ The binary defaults to target/release/nur(.exe), then target/debug, then PATH.
 """
 
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -488,7 +489,14 @@ def remove_tree(path):
         except FileNotFoundError:
             return None
         except PermissionError as e:
+            # Windows: a process still has a file open.
             locked = e.filename
+            time.sleep(0.25)
+        except OSError as e:
+            # Unix: a process still writes into the tree (rmdir finds it refilled).
+            if e.errno != errno.ENOTEMPTY:
+                raise
+            locked = str(root)
             time.sleep(0.25)
     shutil.rmtree(root, ignore_errors=True)
     return locked
