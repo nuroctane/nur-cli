@@ -53,6 +53,36 @@ pub fn npm_spec(package: &str) -> String {
     }
 }
 
+/// Is the globally installed npm `package` older than its pin? Unknown or
+/// newer counts as current: ensure upgrades a stale install onto the pin but
+/// never downgrades a newer one or reinstalls what it cannot read.
+pub fn npm_behind(package: &str) -> bool {
+    let Some(pin) = lock().npm.get(package) else {
+        return false;
+    };
+    super::npm_installed_version(package).is_some_and(|v| version_older(&v, pin))
+}
+
+/// [`npm_behind`] for a `uv tool` install of a PyPI package.
+pub fn pypi_behind(package: &str) -> bool {
+    let Some(pin) = lock().pypi.get(package) else {
+        return false;
+    };
+    super::uv_tool_version(package).is_some_and(|v| version_older(&v, pin))
+}
+
+/// Numeric dotted comparison that also orders prerelease counters
+/// (`2.0.0-beta.39` < `2.0.0-beta.79`); non-digits only separate parts.
+pub(crate) fn version_older(installed: &str, pin: &str) -> bool {
+    let parts = |v: &str| -> Vec<u64> {
+        v.split(|c: char| !c.is_ascii_digit())
+            .filter(|p| !p.is_empty())
+            .filter_map(|p| p.parse().ok())
+            .collect()
+    };
+    parts(installed) < parts(pin)
+}
+
 /// `uv tool install` argument: `name==version` (same MISSING-PIN contract).
 pub fn pypi_spec(package: &str) -> String {
     match lock().pypi.get(package) {
@@ -132,5 +162,18 @@ mod tests {
         for (id, pin) in &lock().plugins {
             assert_eq!(pin.commit.len(), 40, "plugin {id} commit not a sha");
         }
+    }
+
+    /// Ensure upgrades an install that trails its pin. Failure modes: a
+    /// string compare that calls 0.9.73 newer than 0.9.105 (no upgrade), a
+    /// prerelease counter ignored (beta.39 never reaches beta.79), a newer
+    /// manual install downgraded, an equal one reinstalled every launch.
+    #[test]
+    fn stale_installs_are_older_than_their_pin_and_only_those() {
+        assert!(version_older("0.9.73", "0.9.105"));
+        assert!(version_older("2.0.0-beta.39", "2.0.0-beta.79"));
+        assert!(version_older("v0.20.1", "0.24.0"));
+        assert!(!version_older("3.82.0", "3.81.0"));
+        assert!(!version_older("1.5.0", "1.5.0"));
     }
 }

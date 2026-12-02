@@ -231,7 +231,7 @@ pub fn provider_mismatch(auth: &Auth, cfg_provider: &str) -> bool {
         return false;
     }
     // google / antigravity / google-oauth are the same family (Gemini via different flows).
-    const GOOGLE_FAMILY: &[&str] = &["google", "antigravity", "google-oauth"];
+    const GOOGLE_FAMILY: &[&str] = &["google", "google-oauth"];
     if GOOGLE_FAMILY.contains(&auth.provider.as_str()) && GOOGLE_FAMILY.contains(&cfg_provider) {
         return false;
     }
@@ -470,16 +470,12 @@ pub fn resolve_api_key_for(expected_provider: Option<&str>) -> Result<String> {
                         refreshed_ok = true;
                     }
                 }
-                // For google-family CLI imports (antigravity / gcloud), the access
-                // token is short-lived and the CLI itself refreshes it. If our
-                // refresh attempt failed due to missing NUR_GOOGLE_CLIENT_ID (browser
-                // flow not configured), returning NotAuthenticated leaves the user
-                // in a "signed in · no key (local) -> signed out" loop even though
-                // `agy` / `gcloud` has a valid session. Fall back to the original
-                // token even if expired — the API will either accept it or return
-                // 401, which then triggers a proper re-login prompt rather than a
-                // silent sign-out. This keeps `antigravity` working for CLI-only users.
-                let is_google_family = matches!(exp, "google" | "antigravity" | "google-oauth");
+                // For a gcloud sign-in the access token is short-lived and gcloud
+                // refreshes it. When that refresh fails, returning NotAuthenticated
+                // leaves the user in a "signed in · no key (local) -> signed out"
+                // loop. Fall back to the original token even if expired: the API
+                // accepts it or answers 401, which then prompts a proper re-login.
+                let is_google_family = matches!(exp, "google" | "google-oauth");
                 if is_google_family && !tok.is_empty() {
                     // If we attempted refresh and it failed, or token is from CLI,
                     // still return it as last resort instead of NotAuthenticated.
@@ -562,9 +558,6 @@ pub fn load_auth() -> Result<Option<Auth>> {
         return Ok(None);
     };
     normalize_legacy_omp_credential(&mut auth);
-    if auth.provider == "antigravity" {
-        auth.provider = "google".into();
-    }
     // A stored OAuth login for a provider that no longer has a login flow is a
     // leftover from an older build; treat it as signed out so `/login` asks for
     // an API key instead of sending a token the vendor will reject.
@@ -577,10 +570,11 @@ pub fn load_auth() -> Result<Option<Auth>> {
 /// Return OAuth request metadata when `access_token` belongs to a stored OAuth
 /// session for `provider_id`. API keys deliberately return `None`.
 pub fn oauth_request_context(provider_id: &str, access_token: &str) -> Option<OAuthRequestContext> {
-    // CLI session sentinels (Cursor, Factory Droid) are not Bearer tokens for
-    // HTTP headers; those providers are driven through their own CLI.
+    // CLI session sentinels (Cursor, Factory Droid, Antigravity) are not
+    // Bearer tokens for HTTP headers; those providers run through their CLI.
     if crate::api::cursor_cli::is_cli_session_token(access_token)
         || crate::api::droid_cli::is_cli_session_token(access_token)
+        || crate::api::agy_acp::is_cli_session_token(access_token)
     {
         return None;
     }
@@ -588,7 +582,7 @@ pub fn oauth_request_context(provider_id: &str, access_token: &str) -> Option<OA
     // a session saved under any of those ids must satisfy a context lookup for
     // any other, or the request goes out WITHOUT `x-goog-user-project` and the
     // generativelanguage host answers 401 UNAUTHENTICATED.
-    const GOOGLE_FAMILY: &[&str] = &["google", "antigravity", "google-oauth"];
+    const GOOGLE_FAMILY: &[&str] = &["google", "google-oauth"];
     let same_family = |a: &str, b: &str| -> bool {
         a == b || (GOOGLE_FAMILY.contains(&a) && GOOGLE_FAMILY.contains(&b))
     };
@@ -888,7 +882,9 @@ struct CredentialPolicy {
     blocked_t3: std::collections::BTreeSet<String>,
 }
 
-const GOOGLE_CREDENTIAL_FAMILY: &[&str] = &["google", "antigravity", "google-oauth"];
+/// Gemini API sign-ins shared between the catalog id and its OAuth alias.
+/// Antigravity is not in it: its sign-in is agy's own (see `api::agy_acp`).
+const GOOGLE_CREDENTIAL_FAMILY: &[&str] = &["google", "google-oauth"];
 
 fn credential_family_ids(provider_id: &str) -> Vec<&str> {
     if GOOGLE_CREDENTIAL_FAMILY.contains(&provider_id) {
@@ -1136,7 +1132,7 @@ pub fn load_provider_key(provider_id: &str) -> Option<String> {
         return Some(k);
     }
     // google family alias fallback
-    const GOOGLE_FAMILY: &[&str] = &["google", "antigravity", "google-oauth"];
+    const GOOGLE_FAMILY: &[&str] = &["google", "google-oauth"];
     if GOOGLE_FAMILY.contains(&provider_id) {
         for alias in GOOGLE_FAMILY {
             if *alias == provider_id {
@@ -1236,7 +1232,7 @@ fn forget_provider_at(keys_path: &Path, sessions_path: &Path, provider_id: &str)
     if id.is_empty() {
         return false;
     }
-    const GOOGLE_FAMILY: &[&str] = &["google", "antigravity", "google-oauth"];
+    const GOOGLE_FAMILY: &[&str] = &["google", "google-oauth"];
     let ids: Vec<&str> = if GOOGLE_FAMILY.contains(&id) {
         GOOGLE_FAMILY.to_vec()
     } else {
@@ -1400,27 +1396,10 @@ fn read_sessions_at(path: &Path) -> BTreeMap<String, Auth> {
     for auth in map.values_mut() {
         normalize_legacy_omp_credential(auth);
     }
-    // Legacy antigravity -> google migration, but keep alias for the still-existing
-    // antigravity catalog entry. Without this, a session saved as `antigravity`
-    // disappears on read and `resolve_api_key_for("antigravity")` finds nothing,
-    // leaving the user in a "signed in · no key (local) -> signed out" loop.
-    if let Some(legacy) = map.get("antigravity").cloned() {
-        let mut as_google = legacy.clone();
-        as_google.provider = "google".into();
-        map.entry("google".into()).or_insert(as_google);
-        // keep the original antigravity entry as well so both ids resolve
-    }
-    // Also ensure google-oauth alias resolves
-    if let Some(g) = map.get("google").cloned() {
-        map.entry("antigravity".into()).or_insert_with(|| {
-            let mut a = g.clone();
-            a.provider = "antigravity".into();
-            a
-        });
-        // NOTE: no `google-oauth` insert here — it is not a catalog id, so the
-        // oauth-session retain below would immediately filter it out. Family
-        // resolution handles google-oauth via the `google` entry itself.
-    }
+    // Antigravity and the Gemini API no longer share a sign-in: Antigravity
+    // runs through agy's own session, so an `antigravity` entry (an older
+    // build's copied Google token) is never offered to `google`, nor the
+    // reverse.
     map.retain(|id, auth| {
         !matches!(auth.auth_method, AuthMethod::Oauth) || oauth_session_supported(id)
     });
@@ -1591,7 +1570,7 @@ pub fn update_oauth_project_meta(
         return Ok(false);
     }
     let _guard = oauth_store_guard()?;
-    const GOOGLE_FAMILY: &[&str] = &["google", "antigravity", "google-oauth"];
+    const GOOGLE_FAMILY: &[&str] = &["google", "google-oauth"];
     let is_family = GOOGLE_FAMILY.contains(&provider_id);
 
     let patch = |auth: &mut Auth| {
@@ -1693,7 +1672,7 @@ fn load_provider_oauth_token_after(
         }
     }
     // google family alias fallback
-    const GOOGLE_FAMILY: &[&str] = &["google", "antigravity", "google-oauth"];
+    const GOOGLE_FAMILY: &[&str] = &["google", "google-oauth"];
     if GOOGLE_FAMILY.contains(&provider_id) {
         for alias in GOOGLE_FAMILY {
             if *alias == provider_id {
@@ -3335,7 +3314,7 @@ mod tests {
     }
 
     #[test]
-    fn forget_google_clears_all_family_aliases() {
+    fn forget_google_clears_its_aliases_but_not_antigravity() {
         let dir = std::env::temp_dir().join(format!("nur_forget_google_{}", now_unix()));
         std::fs::create_dir_all(&dir).unwrap();
         let keys = dir.join("provider_keys.json");
@@ -3355,10 +3334,14 @@ mod tests {
 
         assert!(forget_provider_at(&keys, &sessions, "google"));
         let remaining_keys = read_keys_at(&keys);
-        for id in ["google", "antigravity", "google-oauth"] {
+        for id in ["google", "google-oauth"] {
             assert!(!remaining_keys.contains_key(id));
             assert!(!read_sessions_at(&sessions).contains_key(id));
         }
+        // Antigravity's sign-in is agy's own: forgetting the Gemini API one
+        // leaves it alone.
+        assert!(remaining_keys.contains_key("antigravity"));
+        assert!(read_sessions_at(&sessions).contains_key("antigravity"));
         assert!(remaining_keys.contains_key("openai"));
         let _ = std::fs::remove_dir_all(&dir);
     }

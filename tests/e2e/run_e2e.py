@@ -601,6 +601,7 @@ def run_scenario(binary, scenario_path):
             .replace("{home}", Path(env["NUR_HOME"]).as_posix())
             .replace("{workspace}", workspace.as_posix())
             .replace("{python}", Path(sys.executable).as_posix())
+            .replace("{e2e}", HERE.as_posix())
             for k, v in scenario.get("env", {}).items()
         })
         if scenario.get("setup_native_scanners"):

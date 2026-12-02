@@ -438,10 +438,17 @@ impl Tool for ExecutorTool {
             "help" => Some(vec!["--help"]),
             "start" | "install" => Some(vec!["service", "start"]),
             "stop" => Some(vec!["service", "stop"]),
-            "pair" => Some(vec!["pair"]),
+            "pair" => Some(vec!["service", "pair"]),
             "upgrade" => Some(vec!["upgrade", "--yes"]),
             _ => None,
         };
+        // `pair` moved under `service` in 2.0.0-beta.44; an older beta still
+        // takes the top-level form.
+        if action == "pair" {
+            return ecosystem::run_capture(&bin, &["service", "pair"], None, 120_000)
+                .or_else(|_| ecosystem::run_capture(&bin, &["pair"], None, 120_000))
+                .map_err(NurError::Tool);
+        }
         if let Some(argv) = cli_argv {
             let out = ecosystem::run_capture(&bin, &argv, None, 120_000).map_err(NurError::Tool);
             if action == "upgrade" {

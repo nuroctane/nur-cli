@@ -109,8 +109,9 @@ pub fn cloud_code_onboard_user_agent() -> String {
 }
 pub const CLOUD_CODE_ONBOARD_API_CLIENT: &str = "gl-node/22.21.1";
 
-/// The three catalog ids that share Google's OAuth login and Cloud Code backend.
-pub const GOOGLE_FAMILY_IDS: &[&str] = &["google", "antigravity", "google-oauth"];
+/// The Gemini API's catalog id and its OAuth alias, which share one sign-in.
+/// Antigravity is separate: it runs through agy's own sign-in.
+pub const GOOGLE_FAMILY_IDS: &[&str] = &["google", "google-oauth"];
 
 /// TypeSafe System One (**Jev**) - pinned above the provider list.
 ///
@@ -214,7 +215,7 @@ pub fn sidecar_providers() -> &'static [Provider] {
     SIDECAR_PROVIDERS
 }
 
-/// Is this a Google-family provider id (google / antigravity / google-oauth)?
+/// Is this a Gemini API provider id (google / google-oauth)?
 pub fn is_google_family(provider_id: &str) -> bool {
     GOOGLE_FAMILY_IDS.contains(&provider_id)
 }
@@ -233,6 +234,41 @@ pub fn explicit_google_cloud_project_from_env() -> Option<String> {
         }
     }
     None
+}
+
+/// The Gemini Enterprise Agent Platform (Vertex AI) host: where a gcloud
+/// sign-in on `google` goes. Google's supported OAuth route for third-party
+/// tools (Cloud Code's internal API is not). `NUR_GOOGLE_VERTEX_HOST`
+/// overrides it (tests, private endpoints).
+pub const VERTEX_HOST: &str = "https://aiplatform.googleapis.com";
+
+/// Vertex's OpenAI-compatible base for `project` in `GOOGLE_CLOUD_LOCATION`
+/// (default `global`, where Gemini 4 is served); a region uses its own host.
+pub fn vertex_openai_base(project: &str) -> String {
+    let location = std::env::var("GOOGLE_CLOUD_LOCATION")
+        .ok()
+        .map(|l| l.trim().to_string())
+        .filter(|l| !l.is_empty())
+        .unwrap_or_else(|| "global".into());
+    let host = std::env::var("NUR_GOOGLE_VERTEX_HOST")
+        .ok()
+        .map(|h| h.trim().trim_end_matches('/').to_string())
+        .filter(|h| !h.is_empty())
+        .unwrap_or_else(|| {
+            if location == "global" {
+                VERTEX_HOST.to_string()
+            } else {
+                format!("https://{location}-aiplatform.googleapis.com")
+            }
+        });
+    format!("{host}/v1/projects/{project}/locations/{location}/endpoints/openapi")
+}
+
+/// Is `base_url` Vertex's OpenAI-compatible endpoint?
+pub fn is_vertex_openai(base_url: &str) -> bool {
+    base_url
+        .trim_end_matches('/')
+        .ends_with("/endpoints/openapi")
 }
 
 /// OpenAI's ChatGPT/Codex backend used by ChatGPT OAuth sessions.
@@ -352,10 +388,10 @@ pub fn normalize_xai_model_id(model: &str) -> String {
     m.to_string()
 }
 
-/// Current stable Gemini id on the first-party Gemini API (Google's
-/// recommended model for new projects; 3.7 Flash was deprecated onto it on
-/// 2026-10-08).
-pub const GOOGLE_DEFAULT_MODEL: &str = "gemini-3.8-flash";
+/// Current Gemini id on the first-party Gemini API: Google's recommended model
+/// for new projects (GA 2026-11-12, free tier included). `gemini-3.8-flash`
+/// stays served as the previous-generation Flash.
+pub const GOOGLE_DEFAULT_MODEL: &str = "gemini-4-hydrogen";
 
 /// Rewrite a retired Gemini id onto one the Gemini API still serves.
 ///
@@ -386,30 +422,35 @@ pub fn normalize_google_model_id(model: &str) -> String {
     m.to_string()
 }
 
-/// Default model for the Antigravity Cloud Code backend.
-///
-/// Cloud Code's Antigravity catalog (`agy models`, `fetchAvailableModels`)
-/// lists Gemini only as `gemini-3.8-flash-{high,medium,low}`, plus Claude and
-/// GPT-OSS tiers; `gemini-2.5-flash` is no longer served (2026-10-29). The
-/// effort lives in the id, so the default is the high variant.
-pub const ANTIGRAVITY_DEFAULT_MODEL: &str = "gemini-3.8-flash-high";
+/// Default model for Antigravity, as `agy acp` names it (its `model` session
+/// option, 2026-12-01). The thinking level is a separate option there, set
+/// from nur's reasoning effort.
+pub const ANTIGRAVITY_DEFAULT_MODEL: &str = "gemini-4-hydrogen";
 
-/// Rewrite a model id onto one the Cloud Code (`cloudcode-pa`) backend serves.
+/// Rewrite a saved Antigravity model id onto one `agy acp` offers.
 ///
-/// generativelanguage-style ids (`-preview` suffixes, bare flash ids, the
-/// retired Pro line) are not served there and fall back to
-/// [`ANTIGRAVITY_DEFAULT_MODEL`]. Cloud Code wants bare ids, not the
-/// generativelanguage resource form (`models/gemini-3.8-flash-high`).
+/// Tiered ids from the old Cloud Code route (`gemini-4-hydrogen-high`) drop
+/// the tier, which is now the effort setting. Retired Gemini ids land on the
+/// default. Other ids pass through, so a model agy adds later works and one it
+/// does not offer fails with agy's list instead of being swapped silently.
 pub fn normalize_antigravity_model_id(model: &str) -> String {
     let m = model.trim();
-    // Strip optional `models/` resource prefix (listModels / OpenAI-compat form).
     let m = m.strip_prefix("models/").unwrap_or(m).trim();
     if m.is_empty() {
         return ANTIGRAVITY_DEFAULT_MODEL.to_string();
     }
-    // generativelanguage-only or withdrawn ids Cloud Code rejects.
-    const NOT_ON_CLOUD_CODE: &[&str] = &[
+    for tier in ["-xhigh", "-high", "-medium", "-low"] {
+        if let Some(base) = m.strip_suffix(tier) {
+            if base.starts_with("gemini-4-") {
+                return base.to_string();
+            }
+        }
+    }
+    const RETIRED: &[&str] = &[
         "gemini-3.8-flash",
+        "gemini-3.8-flash-high",
+        "gemini-3.8-flash-medium",
+        "gemini-3.8-flash-low",
         "gemini-3.7-flash",
         "gemini-3.6-flash",
         "gemini-3.5-flash",
@@ -422,7 +463,7 @@ pub fn normalize_antigravity_model_id(model: &str) -> String {
         "gemini-2.5-pro-preview-05-06",
         "gemini-2.5-pro-preview-06-05",
     ];
-    if NOT_ON_CLOUD_CODE.contains(&m) {
+    if RETIRED.contains(&m) {
         return ANTIGRAVITY_DEFAULT_MODEL.to_string();
     }
     m.to_string()
@@ -907,8 +948,6 @@ pub const EFFORT_LADDER: &[&str] = &[
     "max",
     "ultracode",
 ];
-/// What `/effort` offers. `minimal` stays accepted for OpenAI-shaped routes.
-pub const EFFORT_MENU: &[&str] = &["low", "medium", "high", "xhigh", "max", "ultracode"];
 /// OpenAI-shaped `reasoning.effort` rungs, also assumed for unknown routes.
 const EFFORT_OPENAI: &[&str] = &["minimal", "low", "medium", "high", "xhigh"];
 const EFFORT_OPENAI_MAX: &[&str] = &["none", "low", "medium", "high", "xhigh", "max"];
@@ -947,7 +986,16 @@ const EFFORT_OPENROUTER: &[&str] = &["low", "medium", "high"];
 /// Gemini native `thinkingLevel` (Cloud Code path only): LOW/MEDIUM/HIGH.
 /// `MINIMAL` is deliberately absent — several Gemini models reject it, and the
 /// nearest-rung rule folds `minimal` up to `low`. `none` floors to `low`.
-const EFFORT_GEMINI: &[&str] = &["low", "medium", "high"];
+pub(crate) const EFFORT_GEMINI: &[&str] = &["low", "medium", "high"];
+/// Gemini 4 Neon and Hydrogen add `xhigh`; Carbon and Argon stop at `high`.
+const EFFORT_GEMINI_XHIGH: &[&str] = &["low", "medium", "high", "xhigh"];
+
+/// Does this Gemini id take the `xhigh` thinking level?
+pub fn gemini_takes_xhigh(model: &str) -> bool {
+    let bare = model.trim().to_ascii_lowercase();
+    let bare = bare.rsplit('/').next().unwrap_or(&bare);
+    bare.starts_with("gemini-4-hydrogen") || bare.starts_with("gemini-4-neon")
+}
 
 /// Is `model` one of Morph's DeepSeek snapshots (`morph-dsv4…`)?
 pub fn is_morph_deepseek(model: &str) -> bool {
@@ -1033,9 +1081,12 @@ pub fn effort_levels(provider_id: &str, model: &str) -> &'static [&'static str] 
         // Model API has no verified reasoning-effort control: nothing goes on
         // the wire. Local runtimes (except vLLM) likewise omit it.
         // Gemini's native Cloud Code path takes `thinkingLevel` (see
-        // `gemini_thinking_level`); its OpenAI-compat host is unverified, so
-        // the Chat adapter omits the field there (see `apply_chat_effort`).
+        // `gemini_thinking_level`); its OpenAI-compat host takes
+        // `reasoning_effort` (see `apply_chat_effort`).
         "minimax" | "meta" | "ollama" | "llamacpp" | "lmstudio" => &[],
+        "google" | "antigravity" | "google-oauth" if gemini_takes_xhigh(model) => {
+            EFFORT_GEMINI_XHIGH
+        }
         "google" | "antigravity" | "google-oauth" => EFFORT_GEMINI,
         "anthropic" => claude_effort_levels(model),
         "xai" => {
@@ -1097,8 +1148,67 @@ pub fn effort_levels(provider_id: &str, model: &str) -> &'static [&'static str] 
         "deepseek" => EFFORT_DEEPSEEK_CHAT,
         "qwen" => EFFORT_BINARY_HIGH,
         "vllm" => EFFORT_OPENAI,
-        _ => EFFORT_OPENAI,
+        _ => passthrough_effort_levels(model),
     }
+}
+
+/// Rungs for a route that forwards an OpenAI-shaped `reasoning_effort` to
+/// whatever model it hosts: the OpenAI enum, narrowed to what the model family
+/// accepts. A gateway serving Claude or Gemini must not be offered `minimal`
+/// (neither takes it) or `xhigh` on a model without it; GPT-6 rejects `minimal`.
+fn passthrough_effort_levels(model: &str) -> &'static [&'static str] {
+    const LOW_TO_HIGH: &[&str] = &["low", "medium", "high"];
+    const LOW_TO_XHIGH: &[&str] = &["low", "medium", "high", "xhigh"];
+    let bare = bare_model_id(model);
+    if bare.starts_with("claude") {
+        return match claude_effort_levels(&bare) {
+            [] => &[],
+            levels if levels.contains(&"xhigh") => LOW_TO_XHIGH,
+            _ => LOW_TO_HIGH,
+        };
+    }
+    if bare.starts_with("gemini") {
+        return if gemini_takes_xhigh(&bare) {
+            LOW_TO_XHIGH
+        } else {
+            LOW_TO_HIGH
+        };
+    }
+    if bare.starts_with("gpt-6") {
+        return LOW_TO_XHIGH;
+    }
+    if bare.starts_with("grok-3-mini") {
+        return EFFORT_LOW_HIGH;
+    }
+    EFFORT_OPENAI
+}
+
+/// The rung a route actually receives for the saved effort, or `None` when
+/// nothing goes on the wire. `levels` is the route's ladder as the client
+/// sees it (`ApiClient::effort_levels`: empty when it sends no effort field).
+/// Every surface that shows effort reads this, so what is shown is what is
+/// sent.
+pub fn effective_effort(levels: &[&'static str], saved: &str) -> Option<String> {
+    nearest_in(levels, saved)
+}
+
+/// The effort choices to offer on a route: the rungs it accepts, then
+/// `ultracode` (its strongest rung plus subagent fan-out), which works
+/// everywhere because the fan-out does not depend on the wire field.
+pub fn effort_menu(levels: &[&'static str]) -> Vec<&'static str> {
+    let mut menu = levels.to_vec();
+    menu.push("ultracode");
+    menu
+}
+
+/// Short effort tag for status lines: the rung sent, `ultracode` when that is
+/// the saved mode, or `default` when the route takes no effort field and the
+/// model's own default applies.
+pub fn effort_display(levels: &[&'static str], saved: &str) -> String {
+    if canonical_effort(saved) == "ultracode" {
+        return "ultracode".into();
+    }
+    effective_effort(levels, saved).unwrap_or_else(|| "default".into())
 }
 
 /// Claude's effort rungs for `model`, after the Messages adapter's alias
@@ -1159,8 +1269,12 @@ pub fn canonical_effort(input: &str) -> String {
 ///   quietly downgrading every session there is a worse failure than spending a
 ///   little more.
 pub fn nearest_effort(provider_id: &str, model: &str, want: &str) -> Option<String> {
+    nearest_in(effort_levels(provider_id, model), want)
+}
+
+/// [`nearest_effort`] over an explicit ladder.
+pub fn nearest_in(levels: &[&'static str], want: &str) -> Option<String> {
     let mut want = canonical_effort(want);
-    let levels = effort_levels(provider_id, model);
     if levels.is_empty() {
         return None;
     }
@@ -1211,14 +1325,6 @@ pub fn endpoint_for_credential(
 ) -> (&'static str, ApiStyle, &'static str) {
     if !is_oauth {
         return (p.base_url, p.style, p.default_model);
-    }
-    // Google-family OAuth tokens only work over Cloud Code's native protocol.
-    if is_google_family(p.id) {
-        return (
-            ANTIGRAVITY_CLOUD_CODE_BASE_URL,
-            ApiStyle::GeminiCloudCode,
-            p.default_model,
-        );
     }
     let base = oauth_base_url(p.id).unwrap_or(p.base_url);
     if p.id == "xai" {
@@ -1336,21 +1442,20 @@ pub const PROVIDERS: &[Provider] = &[
         default_model: GOOGLE_DEFAULT_MODEL,
         env_key: "GEMINI_API_KEY",
         style: CC,
-        note: "Gemini · key or gcloud SSO",
+        note: "Gemini · AI Studio key, or gcloud via Vertex AI",
         key_optional: false,
         browser_auth: true,
     },
     Provider {
         id: "antigravity",
         name: "Antigravity",
-        // agy's `ya29.` OAuth token is a Google access token, not a Gemini API
-        // key: the generativelanguage OpenAI-compat host answers 401 for it, so
-        // route it to Cloud Code's native Gemini protocol which accepts it.
+        // Served by Google's `agy acp` under agy's own sign-in (see
+        // `api::agy_acp`); nothing is sent to this host by nur.
         base_url: ANTIGRAVITY_CLOUD_CODE_BASE_URL,
         default_model: ANTIGRAVITY_DEFAULT_MODEL,
         env_key: "GEMINI_API_KEY",
         style: GCC,
-        note: "Gemini via agy CLI · OAuth + project ID · Cloud Code endpoint",
+        note: "Gemini plan via Google's agy CLI (ACP)",
         key_optional: false,
         browser_auth: true,
     },
@@ -3304,11 +3409,12 @@ mod tests {
         assert_eq!(endpoint_for_credential(zhipu, false).0, ZHIPU_BASE_URL);
         assert_eq!(endpoint_for_credential(zhipu, false).2, ZHIPU_DEFAULT_MODEL);
 
-        // Google `ya29.` tokens are 401 on generativelanguage — Cloud Code only.
+        // A Google sign-in is never routed to Cloud Code's internal API: the
+        // catalog host stays, and the client moves it to Vertex AI.
         let google = by_id("google").expect("google in catalog");
         let (base, style, _) = endpoint_for_credential(google, true);
-        assert_eq!(base, ANTIGRAVITY_CLOUD_CODE_BASE_URL);
-        assert_eq!(style, ApiStyle::GeminiCloudCode);
+        assert_eq!(base, google.base_url);
+        assert_eq!(style, google.style);
         assert_eq!(
             endpoint_for_credential(google, false).0,
             google.base_url,
@@ -3533,6 +3639,39 @@ mod tests {
         assert_eq!(
             nearest_effort("antigravity", "gemini-3.1-pro", "minimal").as_deref(),
             Some("low")
+        );
+        // A gateway forwarding OpenAI-shaped effort narrows to the family:
+        // Claude and Gemini never take `minimal`, GPT-6 rejects it too, and
+        // Haiku has no effort control at all.
+        assert_eq!(
+            effort_levels("opencode", "claude-sonnet-5-5"),
+            ["low", "medium", "high", "xhigh"]
+        );
+        assert!(effort_levels("vercel", "anthropic/claude-haiku-4-5").is_empty());
+        assert_eq!(
+            effort_levels("requesty", "google/gemini-4-carbon"),
+            ["low", "medium", "high"]
+        );
+        assert_eq!(
+            effort_levels("cline", "gpt-6.1-sol"),
+            ["low", "medium", "high", "xhigh"]
+        );
+        // Display follows the wire: a clamped level shows the rung sent, a
+        // route with no field shows `default`, the menu is the route's own.
+        let carbon = effort_levels("google", "gemini-4-carbon");
+        assert_eq!(effort_display(carbon, "max"), "high");
+        assert_eq!(effort_display(&[], "high"), "default");
+        assert_eq!(effort_display(carbon, "ultracode"), "ultracode");
+        assert_eq!(effort_menu(carbon), ["low", "medium", "high", "ultracode"]);
+        assert_eq!(effort_menu(&[]), ["ultracode"]);
+        // The Gemini API adds `xhigh` for Neon and Hydrogen only.
+        assert_eq!(
+            effort_levels("google", "gemini-4-hydrogen"),
+            ["low", "medium", "high", "xhigh"]
+        );
+        assert_eq!(
+            nearest_effort("google", "gemini-4-carbon", "xhigh").as_deref(),
+            Some("high")
         );
         // Local engines without support stay empty (except vLLM = OpenAI-shaped).
         for id in ["ollama", "llamacpp", "lmstudio", "minimax", "meta"] {
@@ -4171,10 +4310,20 @@ mod tests {
 
     #[test]
     fn antigravity_model_ids_strip_models_prefix_and_rewrite_preview() {
-        // Cloud Code wants bare ids — generativelanguage `models/` form must go.
+        // agy acp names the model bare; the tier the old Cloud Code ids
+        // carried is the effort setting now.
         assert_eq!(
-            normalize_antigravity_model_id("models/gemini-3.8-flash-low"),
-            "gemini-3.8-flash-low"
+            normalize_antigravity_model_id("models/gemini-4-hydrogen-low"),
+            "gemini-4-hydrogen"
+        );
+        assert_eq!(
+            normalize_antigravity_model_id("gemini-3.8-flash-medium"),
+            ANTIGRAVITY_DEFAULT_MODEL
+        );
+        // A Gemini 4 id agy may add later passes through untouched.
+        assert_eq!(
+            normalize_antigravity_model_id("gemini-4-neon"),
+            "gemini-4-neon"
         );
         assert_eq!(
             normalize_antigravity_model_id("claude-sonnet-4-6"),

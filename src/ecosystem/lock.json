@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "resolved_at": "2026-11-10",
+  "resolved_at": "2026-12-01",
   "npm": {
-    "skills": "1.7.6",
-    "akm-cli": "0.10.261117",
-    "executor": "2.0.0-beta.39",
+    "skills": "1.9.1",
+    "akm-cli": "0.10.261138",
+    "executor": "2.0.0-beta.79",
     "graphjin": "3.21.19",
     "@oh-my-pi/pi-coding-agent": "18.18.6",
     "@sleepinsummer/agent-browser-cli": "0.3.7",
-    "penecho": "1.4.2",
+    "penecho": "1.5.0",
     "excalidraw-cli": "0.0.2",
-    "egaki": "0.12.0",
-    "akarso": "0.3.0",
-    "@plur-ai/cli": "0.23.0",
-    "@plur-ai/mcp": "0.23.0",
-    "ruflo": "3.75.2",
-    "@ast-grep/cli": "0.51.1"
+    "egaki": "0.13.0",
+    "akarso": "0.4.0",
+    "@plur-ai/cli": "0.24.0",
+    "@plur-ai/mcp": "0.24.0",
+    "ruflo": "3.81.0",
+    "@ast-grep/cli": "0.51.3"
   },
   "pypi": {
-    "headroom-ai": "0.44.0",
+    "headroom-ai": "0.45.0",
     "plasma-fractal": "1.4.0",
-    "graphifyy": "0.9.105"
+    "graphifyy": "0.9.124"
   },
   "packs": {
     "startup-skill": {

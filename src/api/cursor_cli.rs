@@ -741,7 +741,7 @@ fn call_from_item(item: &Value) -> Option<(String, String)> {
     Some((name, args))
 }
 
-fn message_text(item: &Value) -> String {
+pub(crate) fn message_text(item: &Value) -> String {
     if let Some(s) = item.get("content").and_then(|c| c.as_str()) {
         return s.to_string();
     }

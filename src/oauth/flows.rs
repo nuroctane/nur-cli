@@ -199,16 +199,14 @@ pub fn import_existing_session(provider_id: &str) -> Result<Option<OAuthTokens>>
         "zhipu" => super::harness::zhipu::import_zcode_cli(),
         "qwen" => super::harness::qwen::import_qwen_cli(),
         "minimax" => super::harness::minimax::import_mmx_cli(),
-        // Google / Antigravity: try Antigravity CLI first (Windows credman + file),
-        // then gcloud ADC.
-        // antigravity::import_existing already ends with a google ADC probe,
-        // so one call covers the whole family - the old second
-        // google::import_existing here spawned `gcloud` twice per resolution.
-        "google" | "antigravity" | "google-oauth" => match antigravity::import_existing() {
-            Ok(Some(t)) => Ok(Some(t)),
-            Ok(None) => Ok(None),
-            Err(_) => Ok(None),
-        },
+        // Gemini API: gcloud's application-default sign-in only. agy's Google
+        // token is never read: Google suspends accounts whose Antigravity
+        // token is extracted, and the Gemini API host rejects it anyway.
+        "google" | "google-oauth" => google::import_existing(),
+        // Antigravity: a marker for the `agy acp` route, no credential copied.
+        // Never through the omp bridge either: omp's Antigravity sessions are
+        // copied Google tokens.
+        "antigravity" => return antigravity::import_existing(),
         _ => Ok(None),
     };
     match specific {
@@ -1256,6 +1254,20 @@ fn which_cli(name: &str) -> Option<PathBuf> {
 }
 
 fn gcloud_bin() -> Option<PathBuf> {
+    // `NUR_GCLOUD_BIN` names a specific gcloud (tests, side-by-side SDKs).
+    if let Some(path) = std::env::var_os("NUR_GCLOUD_BIN").map(PathBuf::from) {
+        if cfg!(windows) && path.extension().is_none() {
+            for ext in ["exe", "cmd"] {
+                let launcher = path.with_extension(ext);
+                if launcher.is_file() {
+                    return Some(launcher);
+                }
+            }
+        }
+        if path.is_file() {
+            return Some(path);
+        }
+    }
     let mut dirs = Vec::new();
     if let Some(home) = crate::config::home_dir() {
         dirs.push(home.join("google-cloud-sdk").join("bin"));
@@ -4863,7 +4875,7 @@ fn urlencoding_encode(s: &str) -> String {
     out
 }
 
-// ── Google Gemini (browser SSO via gcloud - no embedded OAuth secrets) ─────
+// ── Google Gemini (gcloud sign-in, served through Vertex AI) ───────────────
 
 pub mod google {
     use super::*;
@@ -5006,47 +5018,12 @@ pub mod google {
     }
 }
 
-/// Google Antigravity (agy CLI + Cloud Code OAuth) — browser login via
-/// Google OAuth with the Antigravity client ID, then loadCodeAssist + onboard
-/// to obtain a quota project. Also imports existing agy credentials from
-/// Windows Credential Manager (`gemini:antigravity`) and from Gemini CLI
-/// supported local credential locations.
+/// Google Antigravity. Chat goes through Google's `agy acp` (see
+/// `crate::api::agy_acp`) under agy's own sign-in. The Code Assist setup
+/// below serves only an explicit `[protocols]` Cloud Code override.
 pub mod antigravity {
     use super::*;
-    use std::path::PathBuf;
 
-    /// Google OAuth app credentials — supplied at runtime, never compiled in.
-    ///
-    /// nur-cli is a public repository, so an embedded client secret would be
-    /// published to everyone who clones it (GitHub push protection blocks it
-    /// outright). Set `NUR_GOOGLE_CLIENT_ID` + `NUR_GOOGLE_CLIENT_SECRET` (or
-    /// the `GOOGLE_*` equivalents) to enable Google browser sign-in.
-    ///
-    /// Leaving them unset costs only the browser flow: signing in by importing
-    /// an existing Antigravity or gcloud CLI session still works, as does an
-    /// API key.
-    fn client_id() -> String {
-        std::env::var("NUR_GOOGLE_CLIENT_ID")
-            .or_else(|_| std::env::var("GOOGLE_CLIENT_ID"))
-            .map(|v| v.trim().to_string())
-            .unwrap_or_default()
-    }
-
-    fn client_secret() -> String {
-        std::env::var("NUR_GOOGLE_CLIENT_SECRET")
-            .or_else(|_| std::env::var("GOOGLE_CLIENT_SECRET"))
-            .map(|v| v.trim().to_string())
-            .unwrap_or_default()
-    }
-
-    /// Whether a Google OAuth app is configured for the browser flow.
-    fn oauth_app_configured() -> bool {
-        !client_id().is_empty() && !client_secret().is_empty()
-    }
-
-    const OAUTH_APP_UNSET: &str = "Google browser sign-in needs an OAuth app: set NUR_GOOGLE_CLIENT_ID and NUR_GOOGLE_CLIENT_SECRET. Or sign in with the Antigravity/gcloud CLI and copy that session with `nur auth import --from antigravity`, or paste a Gemini API key.";
-    const AUTHORIZE_URL: &str = "https://accounts.google.com/o/oauth2/v2/auth";
-    const TOKEN_URL: &str = "https://oauth2.googleapis.com/token";
     /// Project setup runs on the same Cloud Code host as inference.
     fn load_assist_url() -> String {
         format!(
@@ -5060,25 +5037,9 @@ pub mod antigravity {
             crate::providers::ANTIGRAVITY_CLOUD_CODE_BASE_URL
         )
     }
-    const SCOPES: &[&str] = &[
-        "https://www.googleapis.com/auth/cloud-platform",
-        "https://www.googleapis.com/auth/userinfo.email",
-        "https://www.googleapis.com/auth/userinfo.profile",
-        "https://www.googleapis.com/auth/cclog",
-        "https://www.googleapis.com/auth/experimentsandconfigs",
-    ];
     /// Free-tier Code Assist uses a Google-managed project. Passing a project
     /// into `onboardUser` for free-tier causes Precondition Failed (gemini-cli).
     const FREE_TIER: &str = "free-tier";
-
-    #[derive(Deserialize)]
-    struct TokenResponse {
-        access_token: String,
-        refresh_token: Option<String>,
-        expires_in: Option<u64>,
-        error: Option<String>,
-        error_description: Option<String>,
-    }
 
     #[derive(Deserialize)]
     struct LoadAssistResponse {
@@ -5141,411 +5102,38 @@ pub mod antigravity {
         }
     }
 
-    // ── Import existing Antigravity / Gemini CLI credentials ────────────────
+    // ── Sign-in: agy's own, never a copied token ────────────────────────────
+    //
+    // Google suspends accounts whose Antigravity OAuth token is extracted or
+    // proxied, and allows third-party clients only through the unmodified
+    // binary over ACP (see `crate::api::agy_acp`). nur therefore records that
+    // agy is installed and signed in, and reads nothing from its credential
+    // store, its creds files, or Windows Credential Manager.
 
-    /// Try to import an existing Antigravity session.
-    ///
-    /// Order:
-    /// 1. Windows Credential Manager (`gemini:antigravity` / `LegacyGeneric:...`)
-    /// 2. File probes: `~/.gemini/oauth_creds.json`, `~/.config/gemini/...`, etc.
-    /// 3. gcloud ADC as final fallback (so google provider still works)
+    /// The recorded Antigravity sign-in: a marker for the `agy acp` route.
     pub fn import_existing() -> Result<Option<OAuthTokens>> {
-        // 1. Windows credential manager
-        #[cfg(windows)]
-        {
-            if let Some(t) = import_from_wincred() {
-                return Ok(Some(t));
-            }
-        }
-
-        // 2. File-based Gemini CLI oauth (common locations)
-        if let Some(t) = import_from_gemini_cli_file() {
-            return Ok(Some(t));
-        }
-
-        // 3. gcloud fallback for google alias
-        if let Ok(Some(t)) = crate::oauth::flows::google::import_existing() {
-            return Ok(Some(t));
-        }
-
-        Ok(None)
+        Ok(crate::api::agy_acp::session_tokens_from_cli())
     }
 
-    #[cfg(windows)]
-    fn import_from_wincred() -> Option<OAuthTokens> {
-        // Use powershell to read credential blob (UTF-8 JSON)
-        // This mirrors the manual extraction we validated.
-        let ps_script = r#"
-Add-Type -TypeDefinition @"
-using System;
-using System.Runtime.InteropServices;
-using System.Text;
-public class CredManager2 {
-    [DllImport("advapi32.dll", SetLastError=true, CharSet=CharSet.Unicode)]
-    public static extern bool CredRead(string target, int type, int flags, out IntPtr credential);
-    [DllImport("advapi32.dll")]
-    public static extern void CredFree(IntPtr cred);
-    [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
-    public struct CREDENTIAL {
-        public int Flags;
-        public int Type;
-        public string TargetName;
-        public string Comment;
-        public long LastWritten;
-        public int CredentialBlobSize;
-        public IntPtr CredentialBlob;
-        public int Persist;
-        public int AttributeCount;
-        public IntPtr Attributes;
-        public string TargetAlias;
-        public string UserName;
-    }
-    public static byte[] ReadBytes(string target) {
-        IntPtr credPtr;
-        if (!CredRead(target, 1, 0, out credPtr)) return null;
-        var cred = (CREDENTIAL)System.Runtime.InteropServices.Marshal.PtrToStructure(credPtr, typeof(CREDENTIAL));
-        byte[] bytes = new byte[cred.CredentialBlobSize];
-        System.Runtime.InteropServices.Marshal.Copy(cred.CredentialBlob, bytes, 0, cred.CredentialBlobSize);
-        CredFree(credPtr);
-        return bytes;
-    }
-}
-"@ -Language CSharp
-$targets = @('LegacyGeneric:target=gemini:antigravity','gemini:antigravity','LegacyGeneric:target=gemini-cli:oauth','gemini-cli:oauth')
-foreach ($t in $targets) {
-  $b = [CredManager2]::ReadBytes($t)
-  if ($b) { [Text.Encoding]::UTF8.GetString($b); break }
-}
-"#;
-        let powershell = which_cli("powershell").unwrap_or_else(|| {
-            PathBuf::from("C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe")
-        });
-        let out = Command::new(&powershell)
-            .args([
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-Command",
-                ps_script,
-            ])
-            .output()
-            .ok()?;
-        if !out.status.success() {
-            return None;
+    /// Sign in through agy itself: opening an ACP session runs agy's own
+    /// Google browser sign-in when it has none, and proves the route works.
+    pub fn login(tx: &ProgressTx, _cancel: &CancelFlag) -> Result<OAuthTokens> {
+        if crate::api::agy_acp::resolve_bin().is_none() {
+            return Err(NurError::Other(crate::api::agy_acp::INSTALL_HINT.into()));
         }
-        let text = String::from_utf8_lossy(&out.stdout).trim().to_string();
-        if text.is_empty() {
-            return None;
-        }
-        // Expect JSON like {"token":{"access_token":"ya29...","refresh_token":"...","expiry":"..."}}
-        let v: serde_json::Value = serde_json::from_str(&text).ok()?;
-        let token_obj = v.get("token")?;
-        let access = token_obj.get("access_token")?.as_str()?.trim();
-        if access.is_empty() {
-            return None;
-        }
-        let refresh = token_obj
-            .get("refresh_token")
-            .and_then(|x| x.as_str())
-            .map(|s| s.to_string());
-        let expiry_str = token_obj.get("expiry").and_then(|x| x.as_str());
-        let expires_at = expiry_str.and_then(parse_expiry_to_unix);
-
-        // Best-effort: full Code Assist setup (load + free-tier onboard when needed).
-        // Mirrors gemini-cli `setupUser` so free-tier managed projects activate.
-        // Skipped for a token we already know is dead: onboarding is a
-        // state-changing network call, and the caller rejects expired imports.
-        let mut extra = serde_json::json!({
-            "via": "antigravity-cli-wincred",
-            "auth_method": v.get("auth_method").and_then(|x| x.as_str()).unwrap_or("consumer"),
-        });
-        if !crate::auth::oauth_expired(expires_at) {
-            if let Ok(setup) = setup_code_assist(access, None) {
-                if !setup.project_id.is_empty() {
-                    extra["project_id"] = serde_json::Value::String(setup.project_id);
-                }
-                if !setup.tier_id.is_empty() {
-                    extra["tier_id"] = serde_json::Value::String(setup.tier_id);
-                }
-            }
-        }
-
-        Some(OAuthTokens {
-            access_token: access.to_string(),
-            refresh_token: refresh,
-            expires_at,
-            meta: Some(OauthMeta {
-                issuer: "https://accounts.google.com".into(),
-                client_id: client_id(),
-                extra,
-            }),
-        })
-    }
-
-    fn parse_expiry_to_unix(s: &str) -> Option<u64> {
-        // Format: 2026-07-22T13:47:44.591428-05:00 (RFC3339 with fractional)
-        if let Ok(dt) = chrono::DateTime::parse_from_rfc3339(s) {
-            return Some(dt.timestamp() as u64);
-        }
-        // Try without fractional
-        // chrono handles it anyway, but fallback: try naive
-        None
-    }
-
-    fn import_from_gemini_cli_file() -> Option<OAuthTokens> {
-        let home = crate::config::home_dir().unwrap_or_else(|| PathBuf::from("."));
-        let candidates = [
-            home.join(".gemini").join("oauth_creds.json"),
-            home.join(".config").join("gemini").join("oauth_creds.json"),
-            home.join(".config")
-                .join("gemini-cli")
-                .join("oauth_creds.json"),
-            home.join(".gemini")
-                .join("antigravity-cli")
-                .join("oauth_creds.json"),
-        ];
-        for path in candidates {
-            if !path.exists() {
-                continue;
-            }
-            let text = match std::fs::read_to_string(&path) {
-                Ok(t) => t,
-                Err(_) => continue,
-            };
-            let v: serde_json::Value = match serde_json::from_str(&text) {
-                Ok(v) => v,
-                Err(_) => continue,
-            };
-            // Try various shapes: flat {access_token, refresh_token, expiry...} or nested {token: {...}}
-            let (access, refresh, expiry) = if let Some(token) = v.get("token") {
-                (
-                    token
-                        .get("access_token")
-                        .and_then(|x| x.as_str())
-                        .unwrap_or(""),
-                    token
-                        .get("refresh_token")
-                        .and_then(|x| x.as_str())
-                        .map(|s| s.to_string()),
-                    token
-                        .get("expiry")
-                        .and_then(|x| x.as_str())
-                        .map(|s| s.to_string()),
-                )
-            } else {
-                (
-                    v.get("access_token").and_then(|x| x.as_str()).unwrap_or(""),
-                    v.get("refresh_token")
-                        .and_then(|x| x.as_str())
-                        .map(|s| s.to_string()),
-                    v.get("expiry")
-                        .or_else(|| v.get("expires_at"))
-                        .and_then(|x| x.as_str())
-                        .map(|s| s.to_string()),
-                )
-            };
-            if access.is_empty() {
-                continue;
-            }
-            let expires_at = expiry
-                .as_deref()
-                .and_then(parse_expiry_to_unix)
-                .or_else(|| {
-                    v.get("expires_in")
-                        .and_then(|x| x.as_u64())
-                        .map(|secs| crate::oauth::now_unix() + secs)
-                });
-            let mut extra = serde_json::json!({
-                "via": "gemini-cli-file",
-                "path": path.display().to_string(),
-            });
-            // Setup is a state-changing network call - skip it for a token we
-            // already know is dead; the caller rejects expired imports.
-            if !crate::auth::oauth_expired(expires_at) {
-                if let Ok(setup) = setup_code_assist(access, None) {
-                    if !setup.project_id.is_empty() {
-                        extra["project_id"] = serde_json::Value::String(setup.project_id);
-                    }
-                    if !setup.tier_id.is_empty() {
-                        extra["tier_id"] = serde_json::Value::String(setup.tier_id);
-                    }
-                }
-            }
-            return Some(OAuthTokens {
-                access_token: access.to_string(),
-                refresh_token: refresh,
-                expires_at,
-                meta: Some(OauthMeta {
-                    issuer: "https://accounts.google.com".into(),
-                    client_id: client_id(),
-                    extra,
-                }),
-            });
-        }
-        None
-    }
-
-    // ── Browser OAuth login ──────────────────────────────────────────────────
-
-    /// A fresh Google sign-in for Antigravity, always: reusing the agy CLI
-    /// session lives in `nur auth import --from antigravity`. That import
-    /// needs no OAuth app while the browser flow does, so the error below
-    /// points at it explicitly.
-    pub fn login(tx: &ProgressTx, cancel: &CancelFlag) -> Result<OAuthTokens> {
-        // Fail here with something actionable rather than after the user
-        // has already been sent through a consent screen.
-        if !oauth_app_configured() {
-            return Err(NurError::Other(OAUTH_APP_UNSET.into()));
-        }
-
-        // Loopback server
-        let listener = TcpListener::bind(("127.0.0.1", 0))
-            .map_err(|e| NurError::Other(format!("failed to bind loopback: {e}")))?;
-        let port = listener
-            .local_addr()
-            .map(|a| a.port())
-            .map_err(|e| NurError::Other(format!("loopback port: {e}")))?;
-        let redirect_uri = format!("http://localhost:{port}/callback");
-        let state = random_urlsafe(32);
-
-        let auth_url = format!(
-            "{AUTHORIZE_URL}?client_id={}&response_type=code&redirect_uri={}&scope={}&state={}&access_type=offline&prompt=consent",
-            urlencoding_encode(&client_id()),
-            urlencoding_encode(&redirect_uri),
-            urlencoding_encode(&SCOPES.join(" ")),
-            urlencoding_encode(&state),
-        );
-
-        send(tx, BrowserLoginProgress::OpenUrl(auth_url.clone()));
         send(
             tx,
             BrowserLoginProgress::Status(
-                "complete Antigravity / Google sign-in in the browser…".into(),
+                "starting agy acp - agy opens Google sign-in if it needs one".into(),
             ),
         );
-        let _ = open_browser(&auth_url);
-
-        let code =
-            wait_localhost_code_on(listener, Some(&state), cancel, Duration::from_secs(600))?;
-
+        let models = crate::api::agy_acp::list_models()?;
         send(
             tx,
-            BrowserLoginProgress::Status("exchanging Antigravity authorization code…".into()),
+            BrowserLoginProgress::Status(format!("agy is signed in ({})", models.join(", "))),
         );
-
-        let tokens = exchange_code(&code, &redirect_uri)?;
-
-        send(
-            tx,
-            BrowserLoginProgress::Status("loading Code Assist project…".into()),
-        );
-
-        send(
-            tx,
-            BrowserLoginProgress::Status(
-                "setting up Code Assist (load + onboard if needed)…".into(),
-            ),
-        );
-        let env_project = crate::providers::explicit_google_cloud_project_from_env();
-        let setup = match setup_code_assist(&tokens.access_token, env_project.as_deref()) {
-            Ok(s) => s,
-            Err(e) => {
-                send(
-                    tx,
-                    BrowserLoginProgress::Status(format!(
-                        "Code Assist setup warning: {e} – continuing with token only"
-                    )),
-                );
-                CodeAssistSetup::default()
-            }
-        };
-        if !setup.project_id.is_empty() {
-            send(
-                tx,
-                BrowserLoginProgress::Status(format!(
-                    "Code Assist project {} (tier {})",
-                    setup.project_id, setup.tier_id
-                )),
-            );
-        }
-
-        let mut extra = serde_json::json!({
-            "via": "antigravity-oauth",
-            "auth_method": "consumer",
-        });
-        if !setup.project_id.is_empty() {
-            extra["project_id"] = serde_json::Value::String(setup.project_id.clone());
-        }
-        if !setup.tier_id.is_empty() {
-            extra["tier_id"] = serde_json::Value::String(setup.tier_id.clone());
-        }
-
-        Ok(OAuthTokens {
-            access_token: tokens.access_token,
-            refresh_token: tokens.refresh_token,
-            expires_at: tokens.expires_at,
-            meta: Some(OauthMeta {
-                issuer: "https://accounts.google.com".into(),
-                client_id: client_id(),
-                extra,
-            }),
-        })
-    }
-
-    fn exchange_code(code: &str, redirect_uri: &str) -> Result<OAuthTokens> {
-        let (cid, csecret) = (client_id(), client_secret());
-        if cid.is_empty() || csecret.is_empty() {
-            return Err(NurError::Other(OAUTH_APP_UNSET.into()));
-        }
-        let form = [
-            ("grant_type", "authorization_code"),
-            ("client_id", cid.as_str()),
-            ("client_secret", csecret.as_str()),
-            ("code", code),
-            ("redirect_uri", redirect_uri),
-        ];
-        let resp = http()?
-            .post(TOKEN_URL)
-            .form(&form)
-            .send()
-            .map_err(|e| NurError::Other(format!("Antigravity token exchange failed: {e}")))?;
-
-        let status = resp.status();
-        let text = resp
-            .text()
-            .map_err(|e| NurError::Other(format!("read token response failed: {e}")))?;
-
-        if !status.is_success() {
-            return Err(NurError::Other(format!(
-                "Antigravity token exchange failed ({}): {}",
-                status,
-                oauth_error_summary(&text)
-            )));
-        }
-
-        let parsed: TokenResponse = serde_json::from_str(&text)
-            .map_err(|e| NurError::Other(format!("invalid token JSON: {e}")))?;
-
-        if let Some(err) = parsed.error {
-            return Err(NurError::Other(format!(
-                "Antigravity OAuth error: {} - {}",
-                err,
-                parsed.error_description.unwrap_or_default()
-            )));
-        }
-
-        if parsed.access_token.trim().is_empty() {
-            return Err(NurError::Other(
-                "empty access token from Antigravity".into(),
-            ));
-        }
-
-        Ok(OAuthTokens {
-            access_token: parsed.access_token,
-            refresh_token: parsed.refresh_token,
-            expires_at: expires_in_to_at(parsed.expires_in),
-            meta: None,
-        })
+        crate::api::agy_acp::session_tokens_from_cli()
+            .ok_or_else(|| NurError::Other(crate::api::agy_acp::INSTALL_HINT.into()))
     }
 
     /// Call `loadCodeAssist` the way the Antigravity Hub does (`ideType` only;
@@ -5858,100 +5446,11 @@ foreach ($t in $targets) {
         Ok(None)
     }
 
-    pub fn refresh(auth: &Auth, refresh_token: &str) -> Result<OAuthTokens> {
-        // If marker "gcloud", delegate to gcloud refresh
-        if refresh_token == "gcloud" {
-            return super::google::fetch_access_token();
-        }
-
-        // Standard Google refresh via a configured OAuth app.
-        let (cid, csecret) = (client_id(), client_secret());
-        if cid.is_empty() || csecret.is_empty() {
-            // CLI-import users (agy / Gemini CLI) have no nur-side Google OAuth
-            // app configured, so the direct refresh_token grant is unavailable.
-            // The vendor CLI, however, keeps its own auto-refreshing session and
-            // rewrites a fresh access token into Windows Credential Manager /
-            // its creds file. Re-import that instead of dead-ending on
-            // OAUTH_APP_UNSET - this is what makes `antigravity` work for
-            // CLI-only users (no NUR_GOOGLE_CLIENT_ID required).
-            if let Ok(Some(fresh)) = import_existing() {
-                if !fresh.access_token.trim().is_empty()
-                    && !crate::auth::oauth_expired(fresh.expires_at)
-                {
-                    return Ok(fresh);
-                }
-            }
-            return Err(NurError::Other(OAUTH_APP_UNSET.into()));
-        }
-        let form = [
-            ("grant_type", "refresh_token"),
-            ("refresh_token", refresh_token),
-            ("client_id", cid.as_str()),
-            ("client_secret", csecret.as_str()),
-        ];
-
-        let resp = http()?
-            .post(TOKEN_URL)
-            .form(&form)
-            .send()
-            .map_err(|e| NurError::Other(format!("Antigravity refresh failed: {e}")))?;
-
-        let status = resp.status();
-        let text = resp
-            .text()
-            .map_err(|e| NurError::Other(format!("read refresh response failed: {e}")))?;
-
-        if !status.is_success() {
-            return Err(NurError::Other(format!(
-                "Antigravity refresh failed ({}): {}",
-                status,
-                oauth_error_summary(&text)
-            )));
-        }
-
-        let parsed: TokenResponse = serde_json::from_str(&text)
-            .map_err(|e| NurError::Other(format!("invalid refresh JSON: {e}")))?;
-
-        if parsed.access_token.trim().is_empty() {
-            return Err(NurError::Other("empty access token on refresh".into()));
-        }
-
-        // Preserve existing meta; re-run setup when project is missing so free-tier
-        // managed projects stay activated after token refresh.
-        let mut extra = auth
-            .oauth_meta
-            .as_ref()
-            .map(|m| m.extra.clone())
-            .unwrap_or_else(|| serde_json::json!({}));
-
-        let needs_setup = extra
-            .get("project_id")
-            .and_then(|v| v.as_str())
-            .map(|s| s.trim().is_empty())
-            .unwrap_or(true);
-        if needs_setup {
-            if let Ok(setup) = setup_code_assist(&parsed.access_token, None) {
-                if !setup.project_id.is_empty() {
-                    extra["project_id"] = serde_json::Value::String(setup.project_id);
-                }
-                if !setup.tier_id.is_empty() {
-                    extra["tier_id"] = serde_json::Value::String(setup.tier_id);
-                }
-            }
-        }
-
-        Ok(OAuthTokens {
-            access_token: parsed.access_token,
-            refresh_token: parsed
-                .refresh_token
-                .or_else(|| Some(refresh_token.to_string())),
-            expires_at: expires_in_to_at(parsed.expires_in),
-            meta: Some(OauthMeta {
-                issuer: "https://accounts.google.com".into(),
-                client_id: client_id(),
-                extra,
-            }),
-        })
+    /// The marker never expires; agy renews its own session. An older saved
+    /// sign-in (a copied Google token) is replaced by the marker here.
+    pub fn refresh(_auth: &Auth, _refresh_token: &str) -> Result<OAuthTokens> {
+        crate::api::agy_acp::session_tokens_from_cli()
+            .ok_or_else(|| NurError::Other(crate::api::agy_acp::INSTALL_HINT.into()))
     }
 
     #[cfg(test)]

@@ -84,6 +84,10 @@ pub struct ComponentStatus {
 pub struct EcosystemStatus {
     #[serde(default)]
     pub schema: u32,
+    /// The lock (`lock.json` `resolved_at`) this marker was ensured against:
+    /// a new lock re-runs ensure, so new pins reach installed machines.
+    #[serde(default)]
+    pub lock: String,
     pub graphify: ComponentStatus,
     pub plur: ComponentStatus,
     pub ruflo: ComponentStatus,
@@ -337,6 +341,7 @@ pub fn ensure_ecosystem(force: bool) -> EcosystemStatus {
 
     let mut status = EcosystemStatus {
         schema: ECOSYSTEM_SCHEMA,
+        lock: lock::resolved_at().to_string(),
         ..Default::default()
     };
     status.ensured_at = now_secs();
@@ -506,7 +511,7 @@ fn load_marker_if_fresh() -> Option<EcosystemStatus> {
     let path = marker_path();
     let text = fs::read_to_string(path).ok()?;
     let st: EcosystemStatus = serde_json::from_str(&text).ok()?;
-    if st.schema < ECOSYSTEM_SCHEMA {
+    if st.schema < ECOSYSTEM_SCHEMA || st.lock != lock::resolved_at() {
         return None;
     }
     let age = now_secs().saturating_sub(st.ensured_at);
@@ -549,7 +554,7 @@ fn ensure_penecho(node_ok: bool) -> ComponentStatus {
         ..Default::default()
     };
     if let Some(bin) = find_bin("penecho") {
-        if !ecosystem_force() {
+        if !ecosystem_force() && !lock::npm_behind("penecho") {
             c.available = true;
             c.path = Some(bin.clone());
             c.version = cmd_version(&bin, &["--version"]);
@@ -629,7 +634,7 @@ fn ensure_excalidraw(node_ok: bool) -> ComponentStatus {
         ..Default::default()
     };
     if let Some(bin) = find_bin("excalidraw").or_else(|| find_bin("excalidraw-cli")) {
-        if !ecosystem_force() {
+        if !ecosystem_force() && !lock::npm_behind("excalidraw-cli") {
             c.available = true;
             c.path = Some(bin.clone());
             c.version = cmd_version(&bin, &["--version"]);
@@ -677,7 +682,7 @@ fn ensure_headroom() -> ComponentStatus {
     let _ = crate::headroom::ensure_helper_script();
     // Fast path: already installed - skip the uv upgrade round-trip unless --force.
     if let Some(bin) = find_bin("headroom") {
-        if !ecosystem_force() {
+        if !ecosystem_force() && !lock::pypi_behind("headroom-ai") {
             c.available = true;
             c.path = Some(bin.clone());
             c.version = cmd_version(&bin, &["--version"]);
@@ -893,6 +898,8 @@ fn ensure_ast_grep() -> ComponentStatus {
     // gets the engine: the pinned npm package ships prebuilt binaries (no
     // compile), cargo is the fallback. Attempted at most once a week.
     let bin = match crate::ast_grep::ast_grep_bin() {
+        // An npm install that trails its pin is refreshed onto it.
+        Some(b) if lock::npm_behind("@ast-grep/cli") => crate::ast_grep::install().or(Some(b)),
         Some(b) => Some(b),
         None if !crate::ast_grep::install_attempted() => crate::ast_grep::install(),
         None => None,
@@ -920,7 +927,7 @@ fn ensure_egaki(node_ok: bool) -> ComponentStatus {
     };
     // Fast path: already installed - skip the npm round-trip unless --force.
     if let Some(bin) = find_bin("egaki") {
-        if !ecosystem_force() {
+        if !ecosystem_force() && !lock::npm_behind("egaki") {
             c.available = true;
             c.path = Some(bin.clone());
             c.version = cmd_version(&bin, &["--version"]);
@@ -1027,7 +1034,7 @@ fn ensure_akarso(node_ok: bool) -> ComponentStatus {
         ..Default::default()
     };
     if let Some(bin) = find_bin("akarso") {
-        if !ecosystem_force() {
+        if !ecosystem_force() && !lock::npm_behind("akarso") {
             c.available = true;
             c.path = Some(bin.clone());
             c.version = cmd_version(&bin, &["--version"]);
@@ -1156,7 +1163,7 @@ fn ensure_graphify() -> ComponentStatus {
     // take tens of seconds and re-resolves the whole toolchain). `--force`
     // still refreshes so users can opt into an explicit upgrade.
     if let Some(bin) = find_bin("graphify") {
-        if !ecosystem_force() {
+        if !ecosystem_force() && !lock::pypi_behind("graphifyy") {
             c.available = true;
             c.path = Some(bin.clone());
             c.version = cmd_version(&bin, &["--version"]);
@@ -1194,7 +1201,7 @@ fn ensure_plur(node_ok: bool) -> ComponentStatus {
     }
     // Fast path: already installed - skip the npm round-trip unless --force.
     if let Some(bin) = find_bin("plur") {
-        if !ecosystem_force() {
+        if !ecosystem_force() && !lock::npm_behind("@plur-ai/cli") {
             c.available = true;
             c.path = Some(bin.clone());
             c.version = cmd_version(&bin, &["--version"]);
@@ -1410,6 +1417,41 @@ fn probe_dir(program: Option<String>, args: &[&str]) -> Option<PathBuf> {
     let output = run_capture_inner(&program?, args, None, 2_000, Some(&cancel), &[], CaptureMode::Probe).ok()?;
     let dir = output.lines().next()?.trim();
     (!dir.is_empty() && dir != "(no output)").then(|| PathBuf::from(dir))
+}
+
+/// Version of a globally installed npm package, read from its `package.json`
+/// under npm's global root (no npm process beyond the cached prefix probe).
+pub(crate) fn npm_installed_version(package: &str) -> Option<String> {
+    let mut roots = Vec::new();
+    #[cfg(windows)]
+    if let Some(appdata) = std::env::var_os("APPDATA") {
+        roots.push(PathBuf::from(appdata).join("npm").join("node_modules"));
+    }
+    if let Some(prefix) = npm_global_prefix() {
+        roots.push(prefix.join("node_modules"));
+        roots.push(prefix.join("lib").join("node_modules"));
+    }
+    roots.into_iter().find_map(|root| {
+        let text = fs::read_to_string(root.join(package).join("package.json")).ok()?;
+        let json: serde_json::Value = serde_json::from_str(&text).ok()?;
+        json.get("version")?.as_str().map(str::to_string)
+    })
+}
+
+/// Version of a `uv tool` install (`uv tool list` prints `name vX.Y.Z`).
+pub(crate) fn uv_tool_version(package: &str) -> Option<String> {
+    static LIST: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+    let list = LIST.get_or_init(|| {
+        let uv = resolve_where("uv").or_else(|| find_file_only("uv"))?;
+        run_capture(&uv, &["tool", "list"], None, 20_000).ok()
+    });
+    list.as_deref()?.lines().find_map(|line| {
+        let mut words = line.split_whitespace();
+        (words.next()? == package)
+            .then(|| words.next())
+            .flatten()
+            .map(|v| v.trim_start_matches('v').to_string())
+    })
 }
 
 fn npm_global_prefix() -> Option<PathBuf> {

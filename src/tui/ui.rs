@@ -7403,7 +7403,7 @@ fn draw_statusline(f: &mut Frame, app: &App, area: Rect) {
             // Reasoning effort rides with the model, violet like the thought cards.
             Span::styled(" · ".to_string(), Style::default().fg(theme::FAINT())),
             Span::styled(
-                effort_label(&app.cfg.reasoning_effort),
+                effort_label(&app.effort_tag()),
                 Style::default().fg(theme::VIOLET()),
             ),
             sep(),
@@ -7459,7 +7459,8 @@ fn draw_statusline(f: &mut Frame, app: &App, area: Rect) {
     );
 }
 
-/// Compact reasoning-effort tag for the statusline (e.g. `high` → `※high`).
+/// Compact reasoning-effort tag for the statusline (e.g. `high` → `※high`):
+/// the rung this route receives, never a saved level it would not get.
 fn effort_label(effort: &str) -> String {
     let e = effort.trim();
     if e.is_empty() {

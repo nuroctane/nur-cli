@@ -54,7 +54,10 @@ pub fn ensure_skills_cli(node_ok: bool) -> ComponentStatus {
         c.detail = "needs Node.js".into();
         return c;
     }
-    if find_bin("skills").is_none() || super::ecosystem_force_pub() {
+    if find_bin("skills").is_none()
+        || super::ecosystem_force_pub()
+        || super::lock::npm_behind("skills")
+    {
         let _guard = super::npm_lock();
         let spec = super::lock::npm_spec("skills");
         let _ = run_quiet("npm", &["install", "-g", &spec], None, 300_000);
@@ -80,7 +83,10 @@ pub fn ensure_akm(node_ok: bool) -> ComponentStatus {
         return c;
     }
     // akm-cli ships a bun wrapper on Windows; also try running via node.
-    if find_bin("akm").is_none() || super::ecosystem_force_pub() {
+    if find_bin("akm").is_none()
+        || super::ecosystem_force_pub()
+        || super::lock::npm_behind("akm-cli")
+    {
         let _guard = super::npm_lock();
         let spec = super::lock::npm_spec("akm-cli");
         let _ = run_quiet("npm", &["install", "-g", &spec], None, 300_000);
@@ -127,6 +133,14 @@ fn run_via_node_akm(args: &[&str]) -> Result<String, String> {
             .join("akm-cli")
             .join("dist")
             .join("cli.js"),
+        // 0.9+ ships its node entry as `cli-node.mjs`.
+        home.join("AppData")
+            .join("Roaming")
+            .join("npm")
+            .join("node_modules")
+            .join("akm-cli")
+            .join("dist")
+            .join("cli-node.mjs"),
         PathBuf::from("/usr/local/lib/node_modules/akm-cli/dist/cli.js"),
         home.join(".npm-global")
             .join("lib")
@@ -475,7 +489,10 @@ pub fn ensure_browser_cli(node_ok: bool) -> ComponentStatus {
     }
 
     // Fast path: already installed - skip the npm round-trip unless --force.
-    if find_bin("agent-browser-cli").is_some() && !super::ecosystem_force_pub() {
+    if find_bin("agent-browser-cli").is_some()
+        && !super::ecosystem_force_pub()
+        && !super::lock::npm_behind("@sleepinsummer/agent-browser-cli")
+    {
         if let Some(bin) = find_bin("agent-browser-cli") {
             c.available = true;
             c.path = Some(bin.clone());

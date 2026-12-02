@@ -1,5 +1,5 @@
 {
-  "description": "`nur auth login --provider opencode --browser` runs OpenCode Console's device sign-in (client opencode-cli, one pending poll, then tokens). The sign-in's token is near expiry, so the turn refreshes it at the Console first, then sends the new token as a Bearer on Zen's Claude route (/messages), with no x-api-key.",
+  "description": "`nur auth login --provider opencode --browser` runs OpenCode Console's device sign-in (client opencode-cli, one pending poll, then tokens). The sign-in's token is near expiry, so the turn refreshes it at the Console first, then sends the new token on Zen's Claude route (/messages) both as a Bearer and in x-api-key: Zen's /messages reads only x-api-key and answers \"Missing API key\" to a Bearer alone (observed live 2026-12-01).",
   "prompt": "Say hi.",
   "env": {
     "NUR_OPENCODE_CONSOLE_URL": "http://127.0.0.1:{port}/console",
@@ -31,9 +31,7 @@
     ],
     "headers": {
       "present": [
-        "authorization"
-      ],
-      "absent": [
+        "authorization",
         "x-api-key"
       ]
     },
@@ -41,7 +39,8 @@
       {
         "request": 1,
         "contains": [
-          "\"authorization\": \"Bearer console-access-2\""
+          "\"authorization\": \"Bearer console-access-2\"",
+          "\"x-api-key\": \"console-access-2\""
         ]
       }
     ]

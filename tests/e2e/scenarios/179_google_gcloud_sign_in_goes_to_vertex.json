@@ -1,0 +1,31 @@
+{
+  "description": "A gcloud sign-in on `google` (a fake gcloud here) goes to Vertex AI's OpenAI-compatible endpoint for the signed-in project, never Cloud Code: the request path names the project and the global location, the model is `google/<id>`, the token is the Bearer, and effort is capped at `high`, the most Vertex documents.",
+  "provider": "google",
+  "model": "gemini-4-hydrogen",
+  "global_args": ["--effort", "xhigh"],
+  "env": {
+    "NUR_GCLOUD_BIN": "{e2e}/fake_gcloud/gcloud",
+    "NUR_E2E_PYTHON": "{python}",
+    "NUR_GOOGLE_VERTEX_HOST": "http://127.0.0.1:{port}"
+  },
+  "setup_commands": [["auth", "import", "--from", "gcloud", "--yes", "--model", "gemini-4-hydrogen"]],
+  "prompt": "Say hi.",
+  "script": [{ "text": "hi from vertex" }],
+  "expect": {
+    "exit_code": 0,
+    "requests": 1,
+    "stdout_contains": ["hi from vertex"],
+    "request_contains": [
+      {
+        "request": 1,
+        "contains": [
+          "/v1/projects/e2e-project/locations/global/endpoints/openapi/chat/completions",
+          "\"model\": \"google/gemini-4-hydrogen\"",
+          "Bearer ya29.e2e-adc-token",
+          "\"reasoning_effort\": \"high\""
+        ],
+        "lacks": ["cloudcode", "xhigh"]
+      }
+    ]
+  }
+}

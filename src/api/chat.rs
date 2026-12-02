@@ -281,7 +281,23 @@ pub fn build_body_opts(
         &req.model,
         req.reasoning.as_ref().and_then(|r| r.effort.as_deref()),
     );
+    if crate::providers::is_vertex_openai(base_url) {
+        shape_for_vertex(&mut body);
+    }
     body
+}
+
+/// Vertex's OpenAI-compatible endpoint names Google's models `google/<id>`
+/// and documents `reasoning_effort` only up to `high`.
+fn shape_for_vertex(body: &mut Value) {
+    if let Some(model) = body.get("model").and_then(Value::as_str) {
+        if !model.contains('/') {
+            body["model"] = json!(format!("google/{model}"));
+        }
+    }
+    if body.get("reasoning_effort").and_then(Value::as_str) == Some("xhigh") {
+        body["reasoning_effort"] = json!("high");
+    }
 }
 
 /// Route the unified effort rung to this Chat Completions route's native field.
@@ -297,9 +313,17 @@ fn apply_chat_effort(body: &mut Value, provider_id: &str, model: &str, effort: O
     if effort == "ultracode" {
         return;
     }
-    // Gemini OpenAI-compat host: unverified for thinking fields (§8.3) — omit
-    // there. The native Cloud Code path sends `thinkingLevel` instead.
-    if matches!(provider_id, "google" | "antigravity" | "google-oauth") {
+    // Gemini's OpenAI-compat host maps `reasoning_effort` onto `thinking_level`
+    // (low/medium/high, plus xhigh on Neon and Hydrogen). Thinking cannot be
+    // turned off on Gemini 3 or 4, so `none` is left to the model default.
+    // The native Cloud Code path sends `thinkingLevel` instead.
+    if matches!(provider_id, "google" | "google-oauth") {
+        if effort != "none" && crate::providers::supports_effort(provider_id, model) {
+            body["reasoning_effort"] = json!(effort);
+        }
+        return;
+    }
+    if provider_id == "antigravity" {
         return;
     }
     match provider_id {
@@ -1847,6 +1871,49 @@ mod tool_choice_tests {
         request.reasoning = None;
         let body = build_body_for_provider(&request, false, "paperinstruments");
         assert!(body.get("reasoning_effort").is_none());
+    }
+
+    /// The Gemini API's OpenAI-compatible host maps `reasoning_effort` onto
+    /// Gemini's thinking level. Failure modes: effort silently dropped (the
+    /// old behavior), `none` sent to a model that cannot turn thinking off.
+    #[test]
+    fn google_sends_reasoning_effort_but_never_none() {
+        let mut request = req_with_choice(None);
+        request.model = "gemini-4-hydrogen".into();
+        request.reasoning = Some(crate::api::types::ReasoningConfig {
+            effort: Some("xhigh".into()),
+            summary: None,
+        });
+        let body = build_body_for_provider(&request, false, "google");
+        assert_eq!(body["reasoning_effort"], "xhigh");
+
+        request.reasoning = Some(crate::api::types::ReasoningConfig {
+            effort: Some("none".into()),
+            summary: None,
+        });
+        let body = build_body_for_provider(&request, false, "google");
+        assert!(body.get("reasoning_effort").is_none());
+    }
+
+    /// Vertex (a gcloud sign-in on `google`) names models `google/<id>` and
+    /// documents effort only to `high`. Failure modes: a bare id Vertex
+    /// cannot resolve, a doubled prefix, an undocumented `xhigh`.
+    #[test]
+    fn vertex_route_prefixes_the_model_and_caps_effort() {
+        let base =
+            "https://aiplatform.googleapis.com/v1/projects/p/locations/global/endpoints/openapi";
+        let mut request = req_with_choice(None);
+        request.model = "gemini-4-hydrogen".into();
+        request.reasoning = Some(crate::api::types::ReasoningConfig {
+            effort: Some("xhigh".into()),
+            summary: None,
+        });
+        let body = build_body_opts(&request, false, "google", base, false);
+        assert_eq!(body["model"], "google/gemini-4-hydrogen");
+        assert_eq!(body["reasoning_effort"], "high");
+        request.model = "google/gemini-3.8-flash".into();
+        let body = build_body_opts(&request, false, "google", base, false);
+        assert_eq!(body["model"], "google/gemini-3.8-flash");
     }
 
     /// Morph's two effort fields: the DeepSeek snapshots read the top-level

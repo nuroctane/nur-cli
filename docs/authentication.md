@@ -36,8 +36,8 @@ regression checks, and remaining vendor-specific limitations.
 | **xAI Grok** | `XAI_API_KEY` | Browser sign-in (PKCE, as Grok Build) / device code over SSH / Grok CLI session (cli-chat-proxy) |
 | **Kimi Code (kimi.com)** | `KIMI_API_KEY` | Device code / Kimi CLI session |
 | **Anthropic Claude** | `ANTHROPIC_API_KEY` | Claude browser OAuth (`claude.com/cai/…`) or import `~/.claude` |
-| **Google Gemini** | `GEMINI_API_KEY` | Google Cloud ADC via `gcloud auth login --update-adc` |
-| **Antigravity** | `GEMINI_API_KEY` (fallback) | Google Cloud ADC / Antigravity CLI session (`gcloud auth login --update-adc`) |
+| **Google Gemini** | `GEMINI_API_KEY` (an [AI Studio key](https://aistudio.google.com/apikey)) | `gcloud` sign-in, served through Vertex AI in your Cloud project |
+| **Antigravity** | None | Google's `agy` CLI signs in itself; nur runs `agy acp` |
 | **GitHub Copilot** | `COPILOT_GITHUB_TOKEN` (fine-grained PAT with Copilot Requests) | `gh auth login` (subscription token) |
 | **Cursor** | `CURSOR_API_KEY` (optional) | `cursor-agent login` → nur chat via Agent CLI (no key required) |
 | **Factory Droid** | `FACTORY_API_KEY` (optional) | `droid` sign-in → nur chat via `droid exec` (no key required; `NUR_DROID_BIN` points at a launcher outside `PATH`) |
@@ -133,8 +133,8 @@ these providers:
 | **xAI** | Browser (PKCE, loopback `127.0.0.1/callback`); device code over SSH | `$XAI_CONFIG_DIR` or `~/.grok` | `cli-chat-proxy.grok.com` (+ Grok CLI version headers) |
 | **Anthropic** | Loopback PKCE (Claude Code client) | `$CLAUDE_CONFIG_DIR` or `~/.claude` | `api.anthropic.com` (Bearer + `oauth-2025-04-20` beta) |
 | **Kimi** | Device code | `~/.kimi` | `api.kimi.com/coding/v1` |
-| **Google Gemini** | Google Cloud ADC via `gcloud` | ADC store | `generativelanguage.googleapis.com` |
-| **Antigravity** | Google Cloud ADC via `gcloud auth login --update-adc` (or the Antigravity/`agy` CLI) | Windows Credential Manager (`gemini:antigravity`) or Gemini/Antigravity CLI files, else gcloud ADC | `daily-cloudcode-pa.googleapis.com` (Cloud Code `v1internal`, Antigravity Hub client) |
+| **Google Gemini** | `gcloud auth login --update-adc` (Application Default Credentials) | ADC store, plus the project from `gcloud config get-value project` | Vertex AI's OpenAI-compatible endpoint, `aiplatform.googleapis.com/v1/projects/<project>/locations/global/endpoints/openapi` |
+| **Antigravity** | agy's own Google sign-in (`oauth-personal`), opened by `agy acp` when it has none | Kept by agy; nur stores only a marker and never reads the token | `agy acp` over stdio (Agent Client Protocol) |
 | **Azure OpenAI** | Entra device login via `az` | Azure CLI session | Configured Azure resource |
 | **GitHub Models** | GitHub login via `gh` | GitHub CLI session | `api.githubcopilot.com` (GitHub retired `models.github.ai` on 2026-07-30) |
 | **GitHub Copilot** | GitHub login via `gh` | GitHub CLI session | `api.githubcopilot.com` |
@@ -258,7 +258,7 @@ which identity before opening the browser, and the table is the contract:
 |-------|--------------------------|---------|
 | `anthropic` browser sign-in | Anthropic Messages API with the Claude Code client identity | Claude subscription |
 | `openai` browser sign-in | Responses API with the Codex client identity and ChatGPT account headers | ChatGPT subscription |
-| `google` browser sign-in | Gemini Cloud Code endpoint with the Gemini CLI client metadata | Gemini Code Assist |
+| `antigravity` | Google's own `agy acp` binary, unmodified, under agy's sign-in | Google AI plan (Antigravity quota) |
 | `opencode` / `opencode-go` | OpenCode Zen with an `x-opencode-session` session-affinity header; a Console sign-in authenticates as the OpenCode CLI's client (`opencode-cli`) while requests keep nur's own User-Agent | per token (Zen) or Go subscription |
 
 Every other route sends nur's own requests with your API key. The
@@ -298,8 +298,8 @@ lifts that again. Further turns are blocked until you `/login` again
 No key on launch → the login modal opens automatically.
 
 !!! note "Browser / SSO notes"
-    Google, Azure, and GitHub sign-in shell out to official CLIs (`gcloud`, `az`,
-    and `gh`) when installed. Set your Azure resource URL in config after login
+    Azure and GitHub sign-in shell out to official CLIs (`az` and `gh`) when
+    installed. Set your Azure resource URL in config after login
     because the catalog default is a placeholder. API keys remain available.
 
     AWS SSO credentials use SigV4 and are not bearer tokens. NurCLI's
@@ -307,9 +307,17 @@ No key on launch → the login modal opens automatically.
     `AWS_BEARER_TOKEN_BEDROCK` or a pasted gateway/API key; it does not advertise
     browser sign-in.
 
-    Google OAuth uses Application Default Credentials and sends the configured Cloud
-    project as `x-goog-user-project`. Set it with `gcloud config set project PROJECT_ID`
-    (or `GOOGLE_CLOUD_PROJECT`) before browser sign-in.
+    Google allows third-party tools to use an Antigravity plan only through the
+    unmodified `agy` binary over ACP (or `agy -p`), never by copying its OAuth token
+    or calling Cloud Code's internal API, and suspends accounts that do. So the
+    `antigravity` provider runs `agy acp`: agy signs in, runs its own tools in your
+    workspace, and asks nur before an edit or command (manual mode asks you, auto
+    approves, plan refuses). The `google` provider takes an AI Studio key, or a
+    `gcloud` sign-in, which goes to Vertex AI's OpenAI-compatible endpoint in your
+    Cloud project (`GOOGLE_CLOUD_PROJECT` or `gcloud config set project`,
+    `GOOGLE_CLOUD_LOCATION` defaults to `global`; the Vertex AI API must be enabled
+    and usage bills to that project). Vertex names models `google/<id>`, which nur
+    adds, and documents reasoning effort only up to `high`.
 
 ## Log in from the command line
 

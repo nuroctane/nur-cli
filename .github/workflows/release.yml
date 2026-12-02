@@ -95,9 +95,17 @@ jobs:
 
       - name: Install musl toolchain (Linux musl)
         if: contains(matrix.target, 'musl')
+        # A runner's DNS blip here once failed v0.69.1's build, which skipped
+        # publish and left the release with no assets; retry before failing.
         run: |
-          sudo apt-get update
-          sudo apt-get install -y musl-tools
+          for attempt in 1 2 3 4 5; do
+            if sudo apt-get update && sudo apt-get install -y -o Acquire::Retries=3 musl-tools; then
+              exit 0
+            fi
+            echo "apt attempt $attempt failed; retrying in $((attempt * 15))s"
+            sleep $((attempt * 15))
+          done
+          exit 1
 
       - name: Build release binary
         run: cargo build --release --locked --target ${{ matrix.target }}

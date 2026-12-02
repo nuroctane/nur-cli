@@ -2352,7 +2352,7 @@ impl App {
                  session  {}\n  cwd      {}\n  auth     {}\n  tokens   {} session - ctx {ctx_pct:.0}%  - ~${:.4}{bro}{sticky}",
                 env!("CARGO_PKG_VERSION"),
                 self.cfg.model,
-                self.cfg.reasoning_effort,
+                self.effort_tag(),
                 mode.label(),
                 mode.description(),
                 &self.session_id[..8.min(self.session_id.len())],
@@ -2584,7 +2584,10 @@ impl App {
     /// with a note instead of rejected: a rung a provider shipped this morning
     /// must work this morning, without waiting for a nur release.
     fn cmd_effort(&mut self, arg: &str) {
-        let changed = !arg.trim().is_empty();
+        // `default` is the status tag for a route without an effort field,
+        // not a level to save.
+        let changed =
+            !arg.trim().is_empty() && crate::providers::canonical_effort(arg) != "default";
         if changed {
             self.cfg.reasoning_effort = crate::providers::canonical_effort(arg);
             if let Err(error) = crate::config::save_config(&self.cfg) {
@@ -2599,7 +2602,7 @@ impl App {
         let name = crate::providers::by_id(&provider)
             .map(|p| p.name)
             .unwrap_or(provider.as_str());
-        let levels = crate::providers::effort_levels(&provider, &model);
+        let levels = self.client.effort_levels(&model);
         // Routes without an effort control carry nothing, so naming a rung
         // there would claim something that never goes out. sends_effort knows
         // which Chat Completions / Cloud Code routes take one.
@@ -2611,7 +2614,7 @@ impl App {
             };
             format!("{name} takes no effort field on this route, so nothing is sent; {saved}")
         } else {
-            match crate::providers::nearest_effort(&provider, &model, &current) {
+            match crate::providers::nearest_in(levels, &current) {
                 None => format!(
                     "{name} has no effort control for {model}, so nothing is sent; \
                      the level applies again on a route that takes one"
@@ -2632,10 +2635,11 @@ impl App {
                 }
             }
         };
-        let menu = crate::providers::EFFORT_MENU
+        let shown = crate::providers::effort_display(levels, &current);
+        let menu = crate::providers::effort_menu(levels)
             .iter()
             .map(|level| {
-                if *level == current {
+                if *level == shown {
                     format!("[{level}]")
                 } else {
                     (*level).to_string()
@@ -2849,7 +2853,7 @@ impl App {
             crate::config::config_path().display(),
             self.cfg.model,
             self.cfg.base_url,
-            self.cfg.reasoning_effort,
+            self.effort_with_saved(),
             turns,
             self.cfg.stream,
             fmt_num(self.cfg.context_window),

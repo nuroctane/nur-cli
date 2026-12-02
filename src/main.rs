@@ -1488,10 +1488,18 @@ fn run_doctor() -> Result<()> {
             } else {
                 cfg.max_turns.to_string()
             };
+            // The rung this route receives, not a saved level it would not get.
+            let style = providers::by_id(&cfg.provider)
+                .map(|p| p.style)
+                .unwrap_or(providers::ApiStyle::Responses);
+            let levels = ApiClient::for_provider(&cfg.base_url, "", &cfg.provider)
+                .map(|c| c.with_style(style).effort_levels(&cfg.model))
+                .unwrap_or_default();
+            let effort = providers::effort_display(levels, &cfg.reasoning_effort);
             theme::print_ok(&format!(
                 "config  model={} effort={} max_turns={} budget={}/{}  ({})",
                 cfg.model,
-                cfg.reasoning_effort,
+                effort,
                 turns,
                 cost_cap,
                 tok_cap,

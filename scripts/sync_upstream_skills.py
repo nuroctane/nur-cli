@@ -253,7 +253,14 @@ def find_skill_dirs(root: Path) -> list[Path]:
         parent = md.parent
         if parent.name in SKIP_DIR_NAMES:
             continue
-        head = md.read_text(encoding="utf-8", errors="replace")[:2000]
+        try:
+            head = md.read_text(encoding="utf-8", errors="replace")[:2000]
+        except OSError as error:
+            # Windows Defender blocks reads of files it flags (EINVAL), which
+            # offensive-security packs trip; one unreadable skill must not
+            # abort the whole refresh.
+            print(f"  [skip] unreadable {md}: {error}", file=sys.stderr)
+            continue
         if any(text in head for text in PLACEHOLDER_DESCRIPTIONS):
             continue
         # Temp clone folders look like 61-owner-repo.git — never vendor those names.

@@ -1,5 +1,5 @@
 {
-  "total_skills": 1842,
+  "total_skills": 1945,
   "note": "Comprehensive skill intent index - 700+ skills, expanded NL triggers. Must be updated when adding skills per AGENTS.md. Run: python scripts/generate_skill_intents.py",
   "skills": [
     {
@@ -31,6 +31,38 @@
         "level",
         "weave",
         "normal"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "3d-construction-sequence",
+      "description": "Animate existing Three.js architecture or equipment assembling from a structural wireframe into finished solids. Use for a replayable 3D build, fabrication sequence or staged reconstruction with rigid parts and synchronized shadows.",
+      "path": "skills/3d-construction-sequence/SKILL.md",
+      "triggers": [
+        "/3d construction sequence",
+        "/3d-construction-sequence",
+        "3d construction sequence",
+        "3d-construction-sequence",
+        "/construction sequence",
+        "/construction-sequence",
+        "construction sequence",
+        "construction-sequence",
+        "/3d construction",
+        "/3d-construction",
+        "animate existing",
+        "3d construction"
+      ],
+      "keywords": [
+        "construction",
+        "sequence",
+        "animate",
+        "existing",
+        "three",
+        "architecture",
+        "equipment",
+        "assembling",
+        "structural",
+        "wireframe"
       ],
       "aliases": []
     },
@@ -67,6 +99,38 @@
       "aliases": []
     },
     {
+      "name": "3d-feature-objects",
+      "description": "Build a responsive feature grid with individual lit 3D objects that turn on hover and ease back into their composed poses. Use for product instruments, tools, or other small interactive illustrations inside HTML cards.",
+      "path": "skills/3d-feature-objects/SKILL.md",
+      "triggers": [
+        "/3d feature objects",
+        "/3d-feature-objects",
+        "3d feature objects",
+        "3d-feature-objects",
+        "/feature objects",
+        "/feature-objects",
+        "build responsive",
+        "feature objects",
+        "feature-objects",
+        "/3d feature",
+        "/3d-feature",
+        "3d feature"
+      ],
+      "keywords": [
+        "feature",
+        "objects",
+        "build",
+        "responsive",
+        "grid",
+        "individual",
+        "turn",
+        "hover",
+        "ease",
+        "back"
+      ],
+      "aliases": []
+    },
+    {
       "name": "3d-four-seasons",
       "description": "Add coordinated spring, summer, fall, and winter states to a 3D scene, blending foliage, sunlight, sky, ground materials, snow, and particles without rebuilding the world. Use for seasonal controls, architectural walkthroughs, and outdoor scenes with four-season transitions.",
       "path": "skills/3d-four-seasons/SKILL.md",
@@ -95,6 +159,38 @@
         "states",
         "scene",
         "blending"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "3d-harbour-water",
+      "description": "Build sheltered waterfronts in Three.js with depth-aware reflections of docks and signs, rain rings, boats that ride the swell, and wakes that follow turns. Use for night harbours, canals, urban quays, or a game boat whose reflection slides away from the hull.",
+      "path": "skills/3d-harbour-water/SKILL.md",
+      "triggers": [
+        "/3d harbour water",
+        "/3d-harbour-water",
+        "3d harbour water",
+        "3d-harbour-water",
+        "build sheltered",
+        "/harbour water",
+        "/harbour-water",
+        "harbour water",
+        "harbour-water",
+        "/3d harbour",
+        "/3d-harbour",
+        "3d harbour"
+      ],
+      "keywords": [
+        "harbour",
+        "water",
+        "build",
+        "sheltered",
+        "waterfronts",
+        "three",
+        "depth",
+        "aware",
+        "reflections",
+        "docks"
       ],
       "aliases": []
     },
@@ -163,6 +259,38 @@
       "aliases": []
     },
     {
+      "name": "3d-kasumidera-ultra-realism",
+      "description": "Build or art-direct walkable Three.js environments in Kasumidera\u2019s painterly ultra-realism style. Use for warm weathered architecture, layered mountain scenery, volumetric light, and close-up materials that hold up at player height and 200% optical zoom.",
+      "path": "skills/3d-kasumidera-ultra-realism/SKILL.md",
+      "triggers": [
+        "/3d kasumidera ultra realism",
+        "/3d-kasumidera-ultra-realism",
+        "3d kasumidera ultra realism",
+        "3d-kasumidera-ultra-realism",
+        "/kasumidera ultra realism",
+        "/kasumidera-ultra-realism",
+        "kasumidera ultra realism",
+        "kasumidera-ultra-realism",
+        "/3d kasumidera ultra",
+        "/3d-kasumidera-ultra",
+        "3d kasumidera ultra",
+        "3d-kasumidera-ultra"
+      ],
+      "keywords": [
+        "kasumidera",
+        "ultra",
+        "realism",
+        "build",
+        "direct",
+        "walkable",
+        "three",
+        "environments",
+        "painterly",
+        "style"
+      ],
+      "aliases": []
+    },
+    {
       "name": "3d-metal-material",
       "description": "Build hyperrealistic PBR metal in Three.js: steel, brass, gold, copper and iron as true conductors (metalness 1, measured F0 tint, no albedo) with roughness-varied finishes (polished, brushed anisotropic, aged with patina and worn edges) lit by a dark HDR studio of real bright window cards prefilter",
       "path": "skills/3d-metal-material/SKILL.md",
@@ -191,6 +319,38 @@
         "gold",
         "copper",
         "iron"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "3d-modular-buildings",
+      "description": "Model human-scale buildings for a real-time 3D environment. Use for believable streets, waterfront districts, modular facades, entrances and rooftops that need to work from a distant approach and a walk-up camera.",
+      "path": "skills/3d-modular-buildings/SKILL.md",
+      "triggers": [
+        "/3d modular buildings",
+        "/3d-modular-buildings",
+        "3d modular buildings",
+        "3d-modular-buildings",
+        "/modular buildings",
+        "/modular-buildings",
+        "modular buildings",
+        "modular-buildings",
+        "/3d modular",
+        "/3d-modular",
+        "model human",
+        "3d modular"
+      ],
+      "keywords": [
+        "modular",
+        "buildings",
+        "model",
+        "human",
+        "scale",
+        "real",
+        "time",
+        "environment",
+        "believable",
+        "streets"
       ],
       "aliases": []
     },
@@ -345,6 +505,38 @@
         "projected",
         "position",
         "controlled"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "3d-survey-scan",
+      "description": "Add a replayable world-space survey pulse to an existing Three.js scene. Use for a cyan scanner that briefly traces mesh edges and passes over solid architecture, terrain or water while the camera and gameplay stay live.",
+      "path": "skills/3d-survey-scan/SKILL.md",
+      "triggers": [
+        "replayable world",
+        "/3d survey scan",
+        "/3d-survey-scan",
+        "3d survey scan",
+        "3d-survey-scan",
+        "/survey scan",
+        "/survey-scan",
+        "survey scan",
+        "survey-scan",
+        "/3d survey",
+        "/3d-survey",
+        "3d survey"
+      ],
+      "keywords": [
+        "survey",
+        "scan",
+        "replayable",
+        "world",
+        "space",
+        "pulse",
+        "existing",
+        "three",
+        "scene",
+        "cyan"
       ],
       "aliases": []
     },
@@ -630,6 +822,31 @@
       "aliases": []
     },
     {
+      "name": "accessibility-engineering",
+      "description": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.",
+      "path": "skills/accessibility-engineering/SKILL.md",
+      "triggers": [
+        "/accessibility engineering",
+        "/accessibility-engineering",
+        "accessibility engineering",
+        "accessibility-engineering",
+        "audits existing"
+      ],
+      "keywords": [
+        "accessibility",
+        "engineering",
+        "audits",
+        "existing",
+        "interfaces",
+        "wcag",
+        "conformance",
+        "remediates",
+        "violations",
+        "found"
+      ],
+      "aliases": []
+    },
+    {
       "name": "achieving-cmmc-level-2-compliance",
       "description": "Prepare a defense-contractor environment for CMMC Level 2 certification: scope CUI and FCI, implement the 110 NIST SP 800-171 Rev 2 security requirements across 14 families, compute the SPRS score with the DoD Assessment Methodology, manage a compliant POA&M, and ready the organization for a C3PAO a",
       "path": "skills/security/achieving-cmmc-level-2-compliance/SKILL.md",
@@ -896,6 +1113,38 @@
       "aliases": []
     },
     {
+      "name": "agent-platform-agent-registry",
+      "description": "Manages Google Cloud Agent Registry (agentregistry.googleapis.com) resources using gcloud CLI and Kubernetes manifests, including agents, MCP servers, endpoints, services, bindings, AI applications, skills and skill revisions, resource-level IAM policies, Cloud Run and GKE automatic workload registr",
+      "path": "skills/agent-platform-agent-registry/SKILL.md",
+      "triggers": [
+        "/agent platform agent registry",
+        "/agent-platform-agent-registry",
+        "agent platform agent registry",
+        "agent-platform-agent-registry",
+        "/platform agent registry",
+        "/platform-agent-registry",
+        "platform agent registry",
+        "platform-agent-registry",
+        "/agent platform agent",
+        "/agent-platform-agent",
+        "agent platform agent",
+        "agent-platform-agent"
+      ],
+      "keywords": [
+        "platform",
+        "registry",
+        "manages",
+        "google",
+        "cloud",
+        "agentregistry",
+        "googleapis",
+        "resources",
+        "gcloud",
+        "kubernetes"
+      ],
+      "aliases": []
+    },
+    {
       "name": "agent-platform-alert-configuration",
       "description": "Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files. Use when analyzing, writing, or deploying alerting policies to monitor agent latency, error rates, token usage, and quality metrics. Don't use for st",
       "path": "skills/agent-platform-alert-configuration/SKILL.md",
@@ -956,6 +1205,38 @@
         "architectures",
         "designing",
         "multi"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "agent-platform-autorater-customization",
+      "description": "Customizes an autorater (evaluation metric) for an AI agent so its grades match the user's own judgment, starting from the agent's real trajectories. Use when a user wants a metric tailored to their agent, wants to turn failing trajectories into rubrics, says an existing autorater grades their agent",
+      "path": "skills/agent-platform-autorater-customization/SKILL.md",
+      "triggers": [
+        "/agent platform autorater customization",
+        "/agent-platform-autorater-customization",
+        "agent platform autorater customization",
+        "agent-platform-autorater-customization",
+        "/platform autorater customization",
+        "/platform-autorater-customization",
+        "platform autorater customization",
+        "platform-autorater-customization",
+        "/agent platform autorater",
+        "/agent-platform-autorater",
+        "/autorater customization",
+        "/autorater-customization"
+      ],
+      "keywords": [
+        "platform",
+        "autorater",
+        "customization",
+        "customizes",
+        "evaluation",
+        "metric",
+        "grades",
+        "match",
+        "user",
+        "judgment"
       ],
       "aliases": []
     },
@@ -1672,22 +1953,22 @@
     },
     {
       "name": "an",
-      "description": "Open and operate Agent-Native workspace apps through Dispatch MCP, with inline app surfaces, browser-session authentication, and current screen state.",
+      "description": "Create and edit decks, docs, designs, email, calendar events, forms, dashboards and screen recordings in Agent-Native apps through one Dispatch connection. Use when the user asks for any of these, names an Agent-Native app or /an, or needs to sign in or reconnect.",
       "path": "skills/an/SKILL.md",
       "triggers": [
-        "open operate"
+        "create edit"
       ],
       "keywords": [
-        "open",
-        "operate",
-        "native",
-        "workspace",
-        "apps",
-        "dispatch",
-        "inline",
-        "surfaces",
-        "browser",
-        "session"
+        "create",
+        "edit",
+        "decks",
+        "docs",
+        "designs",
+        "email",
+        "calendar",
+        "events",
+        "forms",
+        "dashboards"
       ],
       "aliases": []
     },
@@ -4090,6 +4371,38 @@
       "aliases": []
     },
     {
+      "name": "animate-3d-construction",
+      "description": "Animate the assembly of placeable structures and upgrades in a 3D game. Use for construction sequences, scaffolding, staged mesh reveals and time-lapses that must finish in the exact playable model state.",
+      "path": "skills/animate-3d-construction/SKILL.md",
+      "triggers": [
+        "/animate 3d construction",
+        "/animate-3d-construction",
+        "animate 3d construction",
+        "animate-3d-construction",
+        "/3d construction",
+        "/3d-construction",
+        "animate assembly",
+        "3d construction",
+        "3d-construction",
+        "/animate 3d",
+        "/animate-3d",
+        "animate 3d"
+      ],
+      "keywords": [
+        "animate",
+        "construction",
+        "assembly",
+        "placeable",
+        "structures",
+        "upgrades",
+        "game",
+        "sequences",
+        "scaffolding",
+        "staged"
+      ],
+      "aliases": []
+    },
+    {
       "name": "animate-expo",
       "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right \u2014 should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handle",
       "path": "skills/animate-expo/SKILL.md",
@@ -4111,6 +4424,38 @@
         "decisions",
         "order",
         "determines"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "animate-procedural-birds",
+      "description": "Build and animate a small bird in Three.js with a recognizable species silhouette, folding wings, independent head and tail motion, grounded toes and a shadow that holds up in close shots. Use for perching, takeoff, flight and landing in wildlife scenes.",
+      "path": "skills/animate-procedural-birds/SKILL.md",
+      "triggers": [
+        "/animate procedural birds",
+        "/animate-procedural-birds",
+        "animate procedural birds",
+        "animate-procedural-birds",
+        "/animate procedural",
+        "/animate-procedural",
+        "animate procedural",
+        "animate-procedural",
+        "/procedural birds",
+        "/procedural-birds",
+        "procedural birds",
+        "procedural-birds"
+      ],
+      "keywords": [
+        "animate",
+        "procedural",
+        "birds",
+        "build",
+        "small",
+        "bird",
+        "three",
+        "recognizable",
+        "species",
+        "silhouette"
       ],
       "aliases": []
     },
@@ -4148,7 +4493,7 @@
     },
     {
       "name": "animation-performance",
-      "description": "Keep web animations inside the frame budget \u2014 animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Covers the layout/paint/composite pipeline, cheaper property swaps, CSS vs WAAPI vs requestAnimationFrame, Motion",
+      "description": "Keep web animations inside the frame budget \u2014 animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when ",
       "path": "skills/animation-performance/SKILL.md",
       "triggers": [
         "/animation performance",
@@ -4276,7 +4621,7 @@
     },
     {
       "name": "api-gateway-backend-security-and-rate-limiting",
-      "description": "Secures and rate limits backend services behind Google Cloud API Gateway across OpenAPI 2.0 and OpenAPI 3.0.x API configurations, including MCP-enabled gateways. Use when configuring API key or JWT authentication, locking down Cloud Run or Cloud Run functions backends with a gateway service account,",
+      "description": "Secures and rate limits backend services behind Google Cloud API Gateway across OpenAPI 2.0 and OpenAPI 3.x API configurations, including MCP-enabled gateways. Use when configuring API key or JWT authentication, locking down Cloud Run or Cloud Run functions backends with a gateway service account, r",
       "path": "skills/api-gateway-backend-security-and-rate-limiting/SKILL.md",
       "triggers": [
         "/api gateway backend security and rate limiting",
@@ -4308,7 +4653,7 @@
     },
     {
       "name": "api-gateway-mcp-server",
-      "description": "Configures Google Cloud API Gateway to act as a remote Model Context Protocol (MCP) server (Public Preview) that exposes REST APIs as agent tools over HTTP (POST /mcp). Use when migrating OpenAPI 2.0 specs to OpenAPI 3.x for MCP, annotating specs with x-google-api-management.mcp and x-google-mcp-too",
+      "description": "Configures Google Cloud API Gateway to act as a remote Model Context Protocol (MCP) server (Public Preview) that exposes REST APIs as agent tools over HTTP (POST /mcp). Use when exposing an API Gateway API as MCP tools, migrating OpenAPI 2.0 specs to OpenAPI 3.x for MCP, annotating specs with x-goog",
       "path": "skills/api-gateway-mcp-server/SKILL.md",
       "triggers": [
         "/api gateway mcp server",
@@ -4620,6 +4965,29 @@
       "aliases": []
     },
     {
+      "name": "artifacts",
+      "description": "Build, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.",
+      "path": "skills/artifacts/SKILL.md",
+      "triggers": [
+        "build debug",
+        "/artifacts",
+        "artifacts"
+      ],
+      "keywords": [
+        "artifacts",
+        "build",
+        "debug",
+        "review",
+        "code",
+        "uses",
+        "cloudflare",
+        "compatible",
+        "versioned",
+        "storage"
+      ],
+      "aliases": []
+    },
+    {
       "name": "artistic",
       "description": "High-contrast, expressive style with creative typography and bold color choices for visually striking interfaces.",
       "path": "skills/artistic/SKILL.md",
@@ -4639,6 +5007,26 @@
         "bold",
         "color",
         "choices"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "ask-emil",
+      "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+      "path": "skills/ask-emil/SKILL.md",
+      "triggers": [
+        "/ask emil",
+        "/ask-emil",
+        "ask emil",
+        "ask-emil"
+      ],
+      "keywords": [
+        "emil",
+        "flow",
+        "fits",
+        "situation",
+        "router",
+        "repo"
       ],
       "aliases": []
     },
@@ -5604,6 +5992,38 @@
       "aliases": []
     },
     {
+      "name": "author-game-foley",
+      "description": "Design and integrate short, synchronized gameplay sound effects for actions such as building, harvesting and mining. Use for cue briefs, recorded or synthesized variations, and in-engine playback and mixing.",
+      "path": "skills/author-game-foley/SKILL.md",
+      "triggers": [
+        "/author game foley",
+        "/author-game-foley",
+        "author game foley",
+        "author-game-foley",
+        "design integrate",
+        "/author game",
+        "/author-game",
+        "/game foley",
+        "/game-foley",
+        "author game",
+        "author-game",
+        "game foley"
+      ],
+      "keywords": [
+        "author",
+        "game",
+        "foley",
+        "design",
+        "integrate",
+        "short",
+        "synchronized",
+        "gameplay",
+        "sound",
+        "effects"
+      ],
+      "aliases": []
+    },
+    {
       "name": "author-game-levels",
       "description": "Author or revise readable, flat-world Three.js game levels. Use for movement and camera routes, collision and navigation, encounter zones, landmarks, objectives, pickups, motivated lighting, visibility, deterministic level data, or desktop and mobile playthrough verification.",
       "path": "skills/author-game-levels/SKILL.md",
@@ -5723,7 +6143,7 @@
     },
     {
       "name": "autoplan",
-      "description": "Auto-review pipeline \u2014 runs the CEO, design, eng (architecture, edge cases, failure modes, tests) and DX reviews (lean run: one reviewer), auto-deciding. (gstack)",
+      "description": "Auto-review pipeline \u2014 runs the CEO, design, eng and DX reviews in order (lean run: one reviewer), auto-deciding. Use for: run all reviews, automatic review pipeline. (gstack)",
       "path": "skills/autoplan/SKILL.md",
       "triggers": [
         "auto review",
@@ -5737,10 +6157,10 @@
         "pipeline",
         "runs",
         "design",
-        "architecture",
-        "edge",
-        "cases",
-        "failure"
+        "reviews",
+        "order",
+        "lean",
+        "reviewer"
       ],
       "aliases": []
     },
@@ -5778,32 +6198,32 @@
     },
     {
       "name": "axiom-alerting",
-      "description": "Create and manage Axiom monitors and notifiers via the v2 public API. Use when building alerting, routing notifications, validating monitor behavior, and maintaining alert configurations end-to-end.",
+      "description": "Design, create, tune, and troubleshoot Axiom monitors and notification routing using Axiom MCP. Use for alert setup, noisy or silent alerts, and requested changes to monitors or notifiers.",
       "path": "skills/axiom-alerting/SKILL.md",
       "triggers": [
         "/axiom alerting",
         "/axiom-alerting",
         "axiom alerting",
         "axiom-alerting",
-        "create manage"
+        "design create"
       ],
       "keywords": [
         "axiom",
         "alerting",
+        "design",
         "create",
-        "manage",
+        "tune",
+        "troubleshoot",
         "monitors",
-        "notifiers",
-        "public",
-        "building",
+        "notification",
         "routing",
-        "notifications"
+        "alert"
       ],
       "aliases": []
     },
     {
       "name": "axiom-build-dashboard",
-      "description": "Designs and builds Axiom dashboards via API. Covers chart types, APL and metrics/MPL query patterns, SmartFilters, layout, and configuration options. Use when creating dashboards, migrating from Splunk, or configuring chart options.",
+      "description": "Design, create, and edit Axiom dashboards using Axiom MCP. Use for dashboard requests, chart changes, and migrations from Grafana or Splunk, including APL and metrics/MPL charts, SmartFilters, and layout.",
       "path": "skills/axiom-build-dashboard/SKILL.md",
       "triggers": [
         "/axiom build dashboard",
@@ -5814,7 +6234,7 @@
         "/build-dashboard",
         "build dashboard",
         "build-dashboard",
-        "designs builds",
+        "design create",
         "/axiom build",
         "/axiom-build",
         "axiom build"
@@ -5823,13 +6243,13 @@
         "axiom",
         "build",
         "dashboard",
-        "designs",
-        "builds",
+        "design",
+        "create",
+        "edit",
         "dashboards",
-        "covers",
+        "requests",
         "chart",
-        "types",
-        "metrics"
+        "changes"
       ],
       "aliases": []
     },
@@ -5867,7 +6287,7 @@
     },
     {
       "name": "axiom-control-costs",
-      "description": "Analyzes Axiom query patterns to find unused data, then builds dashboards and monitors for cost optimization. Use when asked to reduce Axiom costs, find unused columns or field values, identify data waste, or track ingest spend.",
+      "description": "Analyze Axiom usage and query history to find potential waste, and build cost dashboards and monitors using Axiom MCP. Use for reducing Axiom costs, reviewing rarely queried data, tracking ingest usage, or setting up cost controls.",
       "path": "skills/axiom-control-costs/SKILL.md",
       "triggers": [
         "/axiom control costs",
@@ -5878,7 +6298,7 @@
         "/axiom-control",
         "/control costs",
         "/control-costs",
-        "analyzes axiom",
+        "analyze axiom",
         "axiom control",
         "axiom-control",
         "control costs"
@@ -5887,13 +6307,13 @@
         "axiom",
         "control",
         "costs",
-        "analyzes",
+        "analyze",
+        "usage",
         "query",
-        "patterns",
+        "history",
         "find",
-        "unused",
-        "data",
-        "builds"
+        "potential",
+        "waste"
       ],
       "aliases": []
     },
@@ -6400,7 +6820,7 @@
     },
     {
       "name": "benchmark",
-      "description": "Web performance regression detection. (gstack)",
+      "description": "Web performance regression detection. Use for: web performance benchmark, check page speed. (gstack)",
       "path": "skills/benchmark/SKILL.md",
       "triggers": [
         "performance regression",
@@ -6412,6 +6832,9 @@
         "performance",
         "regression",
         "detection",
+        "check",
+        "page",
+        "speed",
         "gstack"
       ],
       "aliases": []
@@ -6468,7 +6891,7 @@
     },
     {
       "name": "benchmark-models",
-      "description": "Cross-model benchmark for gstack skills. (gstack)",
+      "description": "Cross-model benchmark for gstack skills. Use for: cross model benchmark, compare claude gpt gemini. (gstack)",
       "path": "skills/benchmark-models/SKILL.md",
       "triggers": [
         "/benchmark models",
@@ -6482,7 +6905,10 @@
         "models",
         "cross",
         "model",
-        "gstack"
+        "gstack",
+        "compare",
+        "claude",
+        "gemini"
       ],
       "aliases": []
     },
@@ -6691,6 +7117,102 @@
       "aliases": []
     },
     {
+      "name": "bigquery-migration-data-exporter",
+      "description": "Generates type-safe, schema-aligned database data export SQL files (.sql) for Snowflake, Databricks, Teradata, Oracle, and PostgreSQL directly from BigQuery Migration Service (BQMS) translation_output/metadata configs, exporting into target file formats (such as Parquet). Use when generating source ",
+      "path": "skills/bigquery-migration-data-exporter/SKILL.md",
+      "triggers": [
+        "/bigquery migration data exporter",
+        "/bigquery-migration-data-exporter",
+        "bigquery migration data exporter",
+        "bigquery-migration-data-exporter",
+        "/bigquery migration data",
+        "/bigquery-migration-data",
+        "/migration data exporter",
+        "/migration-data-exporter",
+        "bigquery migration data",
+        "bigquery-migration-data",
+        "migration data exporter",
+        "migration-data-exporter"
+      ],
+      "keywords": [
+        "bigquery",
+        "migration",
+        "data",
+        "exporter",
+        "generates",
+        "type",
+        "safe",
+        "schema",
+        "aligned",
+        "database"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "bigquery-migration-data-loader",
+      "description": "Provisions BigQuery datasets, ingests staged Parquet files directly into native BigQuery tables by using bq load, and deploys already-translated views from local or Cloud Storage BigQuery Migration Service (BQMS) translation outputs. Use when provisioning target BigQuery datasets for warehouse migra",
+      "path": "skills/bigquery-migration-data-loader/SKILL.md",
+      "triggers": [
+        "/bigquery migration data loader",
+        "/bigquery-migration-data-loader",
+        "bigquery migration data loader",
+        "bigquery-migration-data-loader",
+        "/bigquery migration data",
+        "/bigquery-migration-data",
+        "bigquery migration data",
+        "bigquery-migration-data",
+        "/migration data loader",
+        "/migration-data-loader",
+        "migration data loader",
+        "migration-data-loader"
+      ],
+      "keywords": [
+        "bigquery",
+        "migration",
+        "data",
+        "loader",
+        "provisions",
+        "datasets",
+        "ingests",
+        "staged",
+        "parquet",
+        "files"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "bigquery-migration-metadata-extractor",
+      "description": "Extracts database catalog metadata and query logs from data warehouses by running the DWH migration extractor locally or on a temporary Google Cloud VM through the BigQuery Migration Cloud Extractor (credentials held in Secret Manager), and inspects extracted `.zip` archives to report object and vol",
+      "path": "skills/bigquery-migration-metadata-extractor/SKILL.md",
+      "triggers": [
+        "/bigquery migration metadata extractor",
+        "/bigquery-migration-metadata-extractor",
+        "bigquery migration metadata extractor",
+        "bigquery-migration-metadata-extractor",
+        "/migration metadata extractor",
+        "/migration-metadata-extractor",
+        "/bigquery migration metadata",
+        "/bigquery-migration-metadata",
+        "migration metadata extractor",
+        "migration-metadata-extractor",
+        "bigquery migration metadata",
+        "bigquery-migration-metadata"
+      ],
+      "keywords": [
+        "bigquery",
+        "migration",
+        "metadata",
+        "extractor",
+        "extracts",
+        "database",
+        "catalog",
+        "query",
+        "logs",
+        "data"
+      ],
+      "aliases": []
+    },
+    {
       "name": "bigquery-migration-sql-translator",
       "description": "Translates SQL queries, DDL schemas, and stored procedures from legacy database dialects (Teradata, Oracle, Redshift, Snowflake, SparkSQL, HiveQL) to BigQuery GoogleSQL using the BigQuery Migration Service (BQMS) MCP server. Use when translating legacy SQL queries, migrating schemas or metadata zip ",
       "path": "skills/bigquery-migration-sql-translator/SKILL.md",
@@ -6719,6 +7241,38 @@
         "procedures",
         "legacy",
         "database"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "bigquery-migration-validator",
+      "description": "Validates that tables migrated to BigQuery match their source (Teradata, Snowflake, Oracle, Redshift, Databricks, PostgreSQL, SQL Server, MySQL, MariaDB, Hive, Impala, Vertica) with the BigQuery Migration Service (BQMS) validation tool: schema and data type comparison, column aggregate comparison, a",
+      "path": "skills/bigquery-migration-validator/SKILL.md",
+      "triggers": [
+        "/bigquery migration validator",
+        "/bigquery-migration-validator",
+        "bigquery migration validator",
+        "bigquery-migration-validator",
+        "/migration validator",
+        "/migration-validator",
+        "/bigquery migration",
+        "/bigquery-migration",
+        "migration validator",
+        "migration-validator",
+        "bigquery migration",
+        "bigquery-migration"
+      ],
+      "keywords": [
+        "bigquery",
+        "migration",
+        "validator",
+        "validates",
+        "tables",
+        "migrated",
+        "match",
+        "source",
+        "teradata",
+        "snowflake"
       ],
       "aliases": []
     },
@@ -7067,6 +7621,29 @@
       "aliases": []
     },
     {
+      "name": "botid",
+      "description": "Protect specific routes and server actions from bots in code with Vercel BotID (`botid` npm package). Use when installing BotID, calling `initBotId()` or `checkBotId()`, mounting `<BotIdClient />`, gating signup, login, checkout or AI inference endpoints, allowing verified bots such as ChatGPT agent",
+      "path": "skills/botid/SKILL.md",
+      "triggers": [
+        "protect specific",
+        "/botid",
+        "botid"
+      ],
+      "keywords": [
+        "botid",
+        "protect",
+        "specific",
+        "routes",
+        "server",
+        "actions",
+        "bots",
+        "code",
+        "vercel",
+        "package"
+      ],
+      "aliases": []
+    },
+    {
       "name": "brainstorming",
       "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
       "path": "skills/brainstorming/SKILL.md",
@@ -7260,7 +7837,7 @@
     },
     {
       "name": "browse",
-      "description": "Drive a real browser through Aside: open a page, read it, click through a flow, take screenshots, check console errors. (gstack)",
+      "description": "Drive a real browser through Aside: open a page, read it, click through a flow, take screenshots, check console errors. Use for: browse a page, open this url, take page screenshot. (gstack)",
       "path": "skills/browse/SKILL.md",
       "triggers": [
         "drive real",
@@ -7369,6 +7946,38 @@
       "aliases": []
     },
     {
+      "name": "build-3d-character-selector",
+      "description": "Make an original 3D cast from identity and full-body references, prepare textured GLBs for the browser, and build a full-body character selection screen with rotation, material lighting and animated swaps. Use for character generation, a casting room, a wardrobe or a playable roster.",
+      "path": "skills/build-3d-character-selector/SKILL.md",
+      "triggers": [
+        "/build 3d character selector",
+        "/build-3d-character-selector",
+        "build 3d character selector",
+        "build-3d-character-selector",
+        "/3d character selector",
+        "/3d-character-selector",
+        "3d character selector",
+        "3d-character-selector",
+        "/build 3d character",
+        "/build-3d-character",
+        "/character selector",
+        "/character-selector"
+      ],
+      "keywords": [
+        "build",
+        "character",
+        "selector",
+        "original",
+        "cast",
+        "identity",
+        "full",
+        "body",
+        "references",
+        "prepare"
+      ],
+      "aliases": []
+    },
+    {
       "name": "build-agents",
       "description": "Default guidance for building AI agents. Use for generic requests to build, create, scaffold, design, architect, or implement an AI agent, agent app, tool-calling agent, durable agent, multi-agent system, or scheduled agent.",
       "path": "skills/build-agents/SKILL.md",
@@ -7422,6 +8031,31 @@
         "motion",
         "rich",
         "marketing"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "build-check",
+      "description": "Use when coding: run the checks and tests /gstack-ship picks until green. Use for: run the checks, make the tests pass, make it green. (gstack)",
+      "path": "skills/build-check/SKILL.md",
+      "triggers": [
+        "coding checks",
+        "/build check",
+        "/build-check",
+        "build check",
+        "build-check"
+      ],
+      "keywords": [
+        "build",
+        "check",
+        "coding",
+        "checks",
+        "tests",
+        "gstack",
+        "ship",
+        "picks",
+        "until",
+        "green"
       ],
       "aliases": []
     },
@@ -7746,6 +8380,38 @@
       "aliases": []
     },
     {
+      "name": "build-lens-raindrops",
+      "description": "Add camera-space water drops, rain on glass and windshield beads that bend the live scene. Use for a rain-soaked driving camera, a wet intro lens, speed-responsive runoff or a performant WebGL refraction pass.",
+      "path": "skills/build-lens-raindrops/SKILL.md",
+      "triggers": [
+        "/build lens raindrops",
+        "/build-lens-raindrops",
+        "build lens raindrops",
+        "build-lens-raindrops",
+        "/lens raindrops",
+        "/lens-raindrops",
+        "lens raindrops",
+        "lens-raindrops",
+        "camera space",
+        "/build lens",
+        "/build-lens",
+        "build lens"
+      ],
+      "keywords": [
+        "build",
+        "lens",
+        "raindrops",
+        "camera",
+        "space",
+        "water",
+        "drops",
+        "rain",
+        "glass",
+        "windshield"
+      ],
+      "aliases": []
+    },
+    {
       "name": "build-mobile-threejs-games",
       "description": "Build, tune, or test a Three.js game for mobile web. Use for touch movement, action controls, target selection, touch inventory, safe areas, portrait/landscape layouts, responsive HUD, battery/performance budgets, and real mobile browser QA.",
       "path": "skills/build-mobile-threejs-games/SKILL.md",
@@ -7774,6 +8440,70 @@
         "game",
         "touch",
         "movement"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "build-point-cloud-scan",
+      "description": "Build animated 3D scans from actual mesh topology in Three.js or WebGL. Use for a city survey pulse, a staged construction reveal, or a character swap where dots and wireframe travel across the surface before it resolves.",
+      "path": "skills/build-point-cloud-scan/SKILL.md",
+      "triggers": [
+        "/build point cloud scan",
+        "/build-point-cloud-scan",
+        "build point cloud scan",
+        "build-point-cloud-scan",
+        "/build point cloud",
+        "/build-point-cloud",
+        "/point cloud scan",
+        "/point-cloud-scan",
+        "build point cloud",
+        "build-point-cloud",
+        "point cloud scan",
+        "point-cloud-scan"
+      ],
+      "keywords": [
+        "build",
+        "point",
+        "cloud",
+        "scan",
+        "animated",
+        "scans",
+        "actual",
+        "mesh",
+        "topology",
+        "three"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "build-retrofuturistic-3d-worlds",
+      "description": "Build a realistic retrofuturistic Three.js district from code, from reference and road layout to period architecture, wet materials, lighting, cockpit presentation and repeatable gameplay review.",
+      "path": "skills/build-retrofuturistic-3d-worlds/SKILL.md",
+      "triggers": [
+        "/build retrofuturistic 3d worlds",
+        "/build-retrofuturistic-3d-worlds",
+        "build retrofuturistic 3d worlds",
+        "build-retrofuturistic-3d-worlds",
+        "/retrofuturistic 3d worlds",
+        "/retrofuturistic-3d-worlds",
+        "/build retrofuturistic 3d",
+        "/build-retrofuturistic-3d",
+        "retrofuturistic 3d worlds",
+        "retrofuturistic-3d-worlds",
+        "build retrofuturistic 3d",
+        "build-retrofuturistic-3d"
+      ],
+      "keywords": [
+        "build",
+        "retrofuturistic",
+        "worlds",
+        "realistic",
+        "three",
+        "district",
+        "code",
+        "reference",
+        "road",
+        "layout"
       ],
       "aliases": []
     },
@@ -7870,6 +8600,38 @@
         "time",
         "three",
         "experiences"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "build-ultra-realistic-game-interiors",
+      "description": "Build or refine photoreal, walkable first-person interiors in Three.js. Use for the worn cyberpunk look of Nocturne Hotel, for rooms that lose realism when the camera moves, or for a reference-matched 9/10 pass on room lighting, materials and in-game interactions.",
+      "path": "skills/build-ultra-realistic-game-interiors/SKILL.md",
+      "triggers": [
+        "/build ultra realistic game interiors",
+        "/build-ultra-realistic-game-interiors",
+        "build ultra realistic game interiors",
+        "build-ultra-realistic-game-interiors",
+        "/realistic game interiors",
+        "/realistic-game-interiors",
+        "realistic game interiors",
+        "realistic-game-interiors",
+        "/build ultra realistic",
+        "/build-ultra-realistic",
+        "/ultra realistic game",
+        "/ultra-realistic-game"
+      ],
+      "keywords": [
+        "build",
+        "ultra",
+        "realistic",
+        "game",
+        "interiors",
+        "refine",
+        "photoreal",
+        "walkable",
+        "first",
+        "person"
       ],
       "aliases": []
     },
@@ -9128,22 +9890,22 @@
     },
     {
       "name": "cad",
-      "description": "Creates and edits parametric CAD parts, assemblies and 2D profiles as Python build123d models that text-to-cad's server builds and the CAD Viewer shows live; exports STEP, STL, 3MF, GLB, DXF and xbf files on request; resolves prompt references, measures geometry, checks whether a part can be machine",
+      "description": "Designs and edits 3D CAD - parametric parts, assemblies, mechanisms and 2D cut profiles, written as build123d Python and shown live in the text-to-cad viewer. Use for any request to model, change, measure, inspect, animate, export or convert a part or a CAD file (STEP, STL, 3MF, GLB, DXF, xbf), for ",
       "path": "skills/cad/SKILL.md",
       "triggers": [
-        "creates edits"
+        "designs edits"
       ],
       "keywords": [
-        "creates",
+        "designs",
         "edits",
         "parametric",
         "parts",
         "assemblies",
+        "mechanisms",
         "profiles",
-        "python",
+        "written",
         "build123d",
-        "models",
-        "text"
+        "python"
       ],
       "aliases": []
     },
@@ -9195,7 +9957,7 @@
     },
     {
       "name": "canary",
-      "description": "Post-deploy canary monitoring. (gstack)",
+      "description": "Post-deploy canary monitoring. Use for: monitor after deploy, canary check. (gstack)",
       "path": "skills/canary/SKILL.md",
       "triggers": [
         "post deploy",
@@ -9207,6 +9969,8 @@
         "post",
         "deploy",
         "monitoring",
+        "monitor",
+        "check",
         "gstack"
       ],
       "aliases": []
@@ -9238,7 +10002,7 @@
     },
     {
       "name": "captain",
-      "description": "Run a crew of coding agents from one controller (also /crew): lanes send READY blocks and never merge; the controller merges through trains, keeps the digest, relays approvals, fixes flakes daily. (gstack)",
+      "description": "Run a crew of coding agents from one controller (also /crew): lanes send READY blocks and never merge; the controller merges through trains, keeps the digest, relays approvals, fixes flakes daily. Use for: captain, crew. (gstack)",
       "path": "skills/captain/SKILL.md",
       "triggers": [
         "crew coding",
@@ -9261,7 +10025,7 @@
     },
     {
       "name": "careful",
-      "description": "Safety guardrails for destructive commands. (gstack)",
+      "description": "Safety guardrails for destructive commands. Use for: be careful, warn before destructive, safety mode. (gstack)",
       "path": "skills/careful/SKILL.md",
       "triggers": [
         "safety guardrails",
@@ -9274,6 +10038,8 @@
         "guardrails",
         "destructive",
         "commands",
+        "warn",
+        "mode",
         "gstack"
       ],
       "aliases": []
@@ -9476,7 +10242,7 @@
     },
     {
       "name": "ce-compound",
-      "description": "Capture a solved problem's lesson in its cheapest durable form, a test or lint rule, a coding standard, or a repo learning, or refresh existing learnings against the codebase. Use when verified work produced non-obvious reasoning absent from its final code, tests, or existing docs, or when auditing ",
+      "description": "Capture a solved problem's lesson in its cheapest durable form, a test or lint rule, a coding standard, or a repo learning, or refresh existing learnings against the codebase. Use when verified work corrected a wrong belief about how something behaves, such as a failed approach, a real defect a revi",
       "path": "skills/ce-compound/SKILL.md",
       "triggers": [
         "capture solved",
@@ -9968,6 +10734,30 @@
       "aliases": []
     },
     {
+      "name": "ce-retro",
+      "description": "Look back over an agent session in this repo, the current one by default or any scope the user names across harnesses, and find what in the repo's environment keeps costing agents effort or leading them into mistakes, keeping only fixes the evidence shows are worth it. Lands the approved environment",
+      "path": "skills/ce-retro/SKILL.md",
+      "triggers": [
+        "/ce retro",
+        "/ce-retro",
+        "ce retro",
+        "ce-retro"
+      ],
+      "keywords": [
+        "retro",
+        "look",
+        "back",
+        "session",
+        "repo",
+        "current",
+        "default",
+        "scope",
+        "user",
+        "names"
+      ],
+      "aliases": []
+    },
+    {
       "name": "ce-retune",
       "description": "Retune a skill corpus for a new model, measurement-first: mine the run archive for a baseline, establish a noise floor, audit the corpus adversarially, then cut in measured passes until a pre-registered bar clears. Requires a benchmark harness that can A/B two builds of the corpus; refuses without o",
       "path": "skills/ce-retune/SKILL.md",
@@ -10300,6 +11090,38 @@
       "aliases": []
     },
     {
+      "name": "character-turnaround-sheet",
+      "description": "Design an original game or web character and make the pictures a 3D model is built from - a written brief, a mood board made from words, a few concepts, a clean turnaround sheet (front, three-quarter, side, back in one A-pose) and the single front and back views that image-to-3D tools such as Tripo,",
+      "path": "skills/character-turnaround-sheet/SKILL.md",
+      "triggers": [
+        "/character turnaround sheet",
+        "/character-turnaround-sheet",
+        "character turnaround sheet",
+        "character-turnaround-sheet",
+        "/character turnaround",
+        "/character-turnaround",
+        "character turnaround",
+        "character-turnaround",
+        "/turnaround sheet",
+        "/turnaround-sheet",
+        "turnaround sheet",
+        "turnaround-sheet"
+      ],
+      "keywords": [
+        "character",
+        "turnaround",
+        "sheet",
+        "design",
+        "original",
+        "game",
+        "pictures",
+        "model",
+        "built",
+        "written"
+      ],
+      "aliases": []
+    },
+    {
       "name": "chat-sdk",
       "description": "Vercel Chat SDK expert guidance. Use when building multi-platform chat bots \u2014 Slack, Telegram, Microsoft Teams, Discord, Google Chat, GitHub, Linear \u2014 with a single codebase. Covers the Chat class, adapters, threads, messages, cards, modals, streaming, state management, and webhook setup.",
       "path": "skills/chat-sdk/SKILL.md",
@@ -10326,14 +11148,14 @@
     },
     {
       "name": "chief-of-staff",
-      "description": "Pursue a long-running goal in a single session by co-ordinating subagents.",
+      "description": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
       "path": "skills/chief-of-staff/SKILL.md",
       "triggers": [
         "/chief of staff",
         "/chief-of-staff",
         "chief of staff",
         "chief-of-staff",
-        "pursue long",
+        "delegate fresh",
         "/chief of",
         "/chief-of",
         "/of staff",
@@ -10345,14 +11167,14 @@
       "keywords": [
         "chief",
         "staff",
-        "pursue",
-        "long",
-        "running",
-        "goal",
-        "single",
-        "session",
-        "ordinating",
-        "subagents"
+        "delegate",
+        "fresh",
+        "subagents",
+        "remember",
+        "taught",
+        "dated",
+        "wiki",
+        "next"
       ],
       "aliases": []
     },
@@ -10670,6 +11492,38 @@
         "node",
         "execution",
         "consensus"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "client-side-security",
+      "description": "Protect what runs in your users' browsers on Vercel with a Content-Security-Policy header and Page Integrity script monitoring. Use when adding or debugging a CSP, choosing where to set it (Next.js proxy.ts or next.config.js, vercel.json, Project Routes), allowing Vercel Toolbar under CSP, monitorin",
+      "path": "skills/client-side-security/SKILL.md",
+      "triggers": [
+        "/client side security",
+        "/client-side-security",
+        "client side security",
+        "client-side-security",
+        "/side security",
+        "/side-security",
+        "side security",
+        "side-security",
+        "/client side",
+        "/client-side",
+        "protect runs",
+        "client side"
+      ],
+      "keywords": [
+        "client",
+        "side",
+        "security",
+        "protect",
+        "runs",
+        "users",
+        "browsers",
+        "vercel",
+        "content",
+        "policy"
       ],
       "aliases": []
     },
@@ -11148,7 +12002,7 @@
     },
     {
       "name": "cloud-network-insights",
-      "description": "Guides and automates setup, onboarding, and synthetic monitoring operations for Cloud Network Insights in Google Cloud and Broadcom AppNeta. Use when enabling Cloud Network Insights, deploying or troubleshooting Monitoring Points across cloud and on-premises environments, configuring Network or Web ",
+      "description": "Guides and automates setup, onboarding, synthetic monitoring operations, and cleanup for Cloud Network Insights in Google Cloud and Broadcom AppNeta. Use when enabling Cloud Network Insights, deploying or troubleshooting Monitoring Points across cloud and on-premises environments, configuring Networ",
       "path": "skills/cloud-network-insights/SKILL.md",
       "triggers": [
         "/cloud network insights",
@@ -11180,7 +12034,7 @@
     },
     {
       "name": "cloud-operator",
-      "description": "Google Cloud (GCP) assistant and operator via the autocloud MCP server. Use for any GCP request: how-to, resources, Terraform/Kubernetes/Helm, rollouts, incidents, costs. Invoke it before answering a GCP question from your own knowledge or documentation search, and before proposing an architecture o",
+      "description": "Google Cloud (GCP) assistant and operator via the `google-cloud-operator` MCP server. Use for any GCP request: how-to, resources, Terraform/Kubernetes/Helm, rollouts, incidents, costs. Invoke it before answering a GCP question from your own knowledge or documentation search, and before proposing an ",
       "path": "skills/cloud-operator/SKILL.md",
       "triggers": [
         "/cloud operator",
@@ -11194,12 +12048,108 @@
         "operator",
         "google",
         "assistant",
-        "autocloud",
         "server",
         "request",
         "resources",
         "terraform",
-        "kubernetes"
+        "kubernetes",
+        "helm"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cloud-operator-admin-setup",
+      "description": "Sets up and manages the organization-wide settings of the Cloud Operator Agent (\"Gemini for Google Cloud operations\" in the console): turning it on or off for the organization, its settings, and user access. Use when an organization administrator wants to set it up for the whole organization or chan",
+      "path": "skills/cloud-operator-admin-setup/SKILL.md",
+      "triggers": [
+        "/cloud operator admin setup",
+        "/cloud-operator-admin-setup",
+        "cloud operator admin setup",
+        "cloud-operator-admin-setup",
+        "/cloud operator admin",
+        "/cloud-operator-admin",
+        "/operator admin setup",
+        "/operator-admin-setup",
+        "cloud operator admin",
+        "cloud-operator-admin",
+        "operator admin setup",
+        "operator-admin-setup"
+      ],
+      "keywords": [
+        "cloud",
+        "operator",
+        "admin",
+        "setup",
+        "sets",
+        "manages",
+        "organization",
+        "wide",
+        "settings",
+        "gemini"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cloud-operator-setup",
+      "description": "Sets up the user's personal operator agent in a Google Cloud organization via the `google-cloud-operator` MCP server: finds the organization, checks or creates the agent, saves the organization (and the project, if any), and offers to share the user's existing Google Cloud operating context with the",
+      "path": "skills/cloud-operator-setup/SKILL.md",
+      "triggers": [
+        "/cloud operator setup",
+        "/cloud-operator-setup",
+        "cloud operator setup",
+        "cloud-operator-setup",
+        "/cloud operator",
+        "/cloud-operator",
+        "/operator setup",
+        "/operator-setup",
+        "cloud operator",
+        "cloud-operator",
+        "operator setup",
+        "operator-setup"
+      ],
+      "keywords": [
+        "cloud",
+        "operator",
+        "setup",
+        "sets",
+        "user",
+        "personal",
+        "google",
+        "organization",
+        "server",
+        "finds"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cloud-operator-share-context",
+      "description": "Shares Google Cloud operating context the user or their team already have \u2014 environments, projects, services and regions, product preferences, best practices, architecture guidance, runbooks \u2014 found in agent instruction files, local memory, skills and workflows, and the repository's GCP docs, with t",
+      "path": "skills/cloud-operator-share-context/SKILL.md",
+      "triggers": [
+        "/cloud operator share context",
+        "/cloud-operator-share-context",
+        "cloud operator share context",
+        "cloud-operator-share-context",
+        "/operator share context",
+        "/operator-share-context",
+        "operator share context",
+        "operator-share-context",
+        "/cloud operator share",
+        "/cloud-operator-share",
+        "cloud operator share",
+        "cloud-operator-share"
+      ],
+      "keywords": [
+        "cloud",
+        "operator",
+        "share",
+        "context",
+        "shares",
+        "google",
+        "operating",
+        "user",
+        "team",
+        "already"
       ],
       "aliases": []
     },
@@ -12015,6 +12965,38 @@
       "aliases": []
     },
     {
+      "name": "compose-a-woodland-landing-page",
+      "description": "Compose a Sylva-style botanical landing page as a six-chapter field guide, alternating light editorial spreads, dark participation cards and live woodland views.",
+      "path": "skills/compose-a-woodland-landing-page/SKILL.md",
+      "triggers": [
+        "/compose a woodland landing page",
+        "/compose-a-woodland-landing-page",
+        "compose a woodland landing page",
+        "compose-a-woodland-landing-page",
+        "/compose woodland landing",
+        "/compose-woodland-landing",
+        "compose woodland landing",
+        "compose-woodland-landing",
+        "/woodland landing page",
+        "/woodland-landing-page",
+        "woodland landing page",
+        "woodland-landing-page"
+      ],
+      "keywords": [
+        "compose",
+        "woodland",
+        "landing",
+        "page",
+        "sylva",
+        "style",
+        "botanical",
+        "chapter",
+        "field",
+        "guide"
+      ],
+      "aliases": []
+    },
+    {
       "name": "compute-future-reservations",
       "description": "Evaluates future GPU and TPU reservation feasibility and calendar-mode booking options in Google Compute Engine (GCE). Use when planning future AI/ML training runs, checking reservation availability windows, verifying accelerator cluster topologies, or assessing future capacity lead times. Don't use",
       "path": "skills/compute-future-reservations/SKILL.md",
@@ -12047,6 +13029,70 @@
       "aliases": []
     },
     {
+      "name": "compute-host-events-troubleshooting",
+      "description": "Investigates, diagnoses, and mitigates Google Compute Engine virtual machine (VM) host events, including planned infrastructure maintenance (migrateOnHostMaintenance, terminateOnHostMaintenance), physical host hardware errors (hostError), guest OS terminations (guestTerminate), and Spot or Preemptib",
+      "path": "skills/compute-host-events-troubleshooting/SKILL.md",
+      "triggers": [
+        "/compute host events troubleshooting",
+        "/compute-host-events-troubleshooting",
+        "compute host events troubleshooting",
+        "compute-host-events-troubleshooting",
+        "/host events troubleshooting",
+        "/host-events-troubleshooting",
+        "host events troubleshooting",
+        "host-events-troubleshooting",
+        "/events troubleshooting",
+        "/events-troubleshooting",
+        "events troubleshooting",
+        "events-troubleshooting"
+      ],
+      "keywords": [
+        "compute",
+        "host",
+        "events",
+        "troubleshooting",
+        "investigates",
+        "diagnoses",
+        "mitigates",
+        "google",
+        "engine",
+        "virtual"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "compute-mig-autoscaling-troubleshooting",
+      "description": "Diagnoses and resolves Google Compute Engine Managed Instance Group (MIG) autoscaling failures, scale-out blocks, and scale-in stalls. Use ONLY when a Compute Engine MIG fails to add or remove VM instances during load changes, hits quota or zonal stockout limits, reaches maxNumReplicas (CAPPED_AT_MA",
+      "path": "skills/compute-mig-autoscaling-troubleshooting/SKILL.md",
+      "triggers": [
+        "/compute mig autoscaling troubleshooting",
+        "/compute-mig-autoscaling-troubleshooting",
+        "compute mig autoscaling troubleshooting",
+        "compute-mig-autoscaling-troubleshooting",
+        "/mig autoscaling troubleshooting",
+        "/mig-autoscaling-troubleshooting",
+        "mig autoscaling troubleshooting",
+        "mig-autoscaling-troubleshooting",
+        "/autoscaling troubleshooting",
+        "/autoscaling-troubleshooting",
+        "autoscaling troubleshooting",
+        "autoscaling-troubleshooting"
+      ],
+      "keywords": [
+        "compute",
+        "autoscaling",
+        "troubleshooting",
+        "diagnoses",
+        "resolves",
+        "google",
+        "engine",
+        "managed",
+        "instance",
+        "group"
+      ],
+      "aliases": []
+    },
+    {
       "name": "compute-on-demand-reservations",
       "description": "Inspects, verifies, and manages Google Compute Engine (GCE) On-Demand reservations and analyzes consumed versus available reserved capacity. Use when checking active reservation capacity, determining whether reserved VMs are available or exhausted, verifying reservation targeting (automatic versus s",
       "path": "skills/compute-on-demand-reservations/SKILL.md",
@@ -12075,6 +13121,102 @@
         "engine",
         "analyzes",
         "consumed"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "compute-resource-availability-troubleshooting",
+      "description": "Diagnoses, mitigates, and prevents Google Compute Engine resource availability and capacity stockout errors (ZONE_RESOURCE_POOL_EXHAUSTED, ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS, and machine type or accelerator unavailable in zone). Use ONLY when VM creation, Managed Instance Group (MIG) scale-ou",
+      "path": "skills/compute-resource-availability-troubleshooting/SKILL.md",
+      "triggers": [
+        "/compute resource availability troubleshooting",
+        "/compute-resource-availability-troubleshooting",
+        "compute resource availability troubleshooting",
+        "compute-resource-availability-troubleshooting",
+        "/resource availability troubleshooting",
+        "/resource-availability-troubleshooting",
+        "resource availability troubleshooting",
+        "resource-availability-troubleshooting",
+        "/compute resource availability",
+        "/compute-resource-availability",
+        "/availability troubleshooting",
+        "/availability-troubleshooting"
+      ],
+      "keywords": [
+        "compute",
+        "resource",
+        "availability",
+        "troubleshooting",
+        "diagnoses",
+        "mitigates",
+        "prevents",
+        "google",
+        "engine",
+        "capacity"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "compute-spot-capacity-advice",
+      "description": "Evaluates Google Compute Engine (GCE) Spot VM capacity obtainability, placement likelihood, and machine family or regional flexibility. Use when planning batch workloads, finding available Spot CPU or GPU capacity, assessing stockout risks, or optimizing instance distribution across zones. Don't use",
+      "path": "skills/compute-spot-capacity-advice/SKILL.md",
+      "triggers": [
+        "/compute spot capacity advice",
+        "/compute-spot-capacity-advice",
+        "compute spot capacity advice",
+        "compute-spot-capacity-advice",
+        "/compute spot capacity",
+        "/compute-spot-capacity",
+        "/spot capacity advice",
+        "/spot-capacity-advice",
+        "compute spot capacity",
+        "compute-spot-capacity",
+        "spot capacity advice",
+        "spot-capacity-advice"
+      ],
+      "keywords": [
+        "compute",
+        "spot",
+        "capacity",
+        "advice",
+        "evaluates",
+        "google",
+        "engine",
+        "obtainability",
+        "placement",
+        "likelihood"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "compute-vm-creation",
+      "description": "Guides the planning, configuration, and provisioning of standalone Google Compute Engine virtual machines (VMs) and bare metal (-metal) instances using gcloud CLI commands or direct MCP tool execution. Use ONLY when the user wants to create, configure, or provision a new standalone Compute Engine VM",
+      "path": "skills/compute-vm-creation/SKILL.md",
+      "triggers": [
+        "/compute vm creation",
+        "/compute-vm-creation",
+        "compute vm creation",
+        "compute-vm-creation",
+        "guides planning",
+        "/vm creation",
+        "/vm-creation",
+        "/compute vm",
+        "/compute-vm",
+        "vm creation",
+        "vm-creation",
+        "compute vm"
+      ],
+      "keywords": [
+        "compute",
+        "creation",
+        "guides",
+        "planning",
+        "configuration",
+        "provisioning",
+        "standalone",
+        "google",
+        "engine",
+        "virtual"
       ],
       "aliases": []
     },
@@ -13555,7 +14697,7 @@
     },
     {
       "name": "context-restore",
-      "description": "Restore working context saved earlier by /context-save. (gstack)",
+      "description": "Restore working context saved earlier by /context-save. Use for: resume where i left off, restore context, where was i. (gstack)",
       "path": "skills/context-restore/SKILL.md",
       "triggers": [
         "/context restore",
@@ -13570,13 +14712,15 @@
         "saved",
         "earlier",
         "save",
+        "resume",
+        "left",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "context-save",
-      "description": "Save working context. (gstack)",
+      "description": "Save working context. Use for: save progress, save state, save my work, context save. (gstack)",
       "path": "skills/context-save/SKILL.md",
       "triggers": [
         "/context save",
@@ -13588,6 +14732,8 @@
       "keywords": [
         "context",
         "save",
+        "progress",
+        "state",
         "gstack"
       ],
       "aliases": []
@@ -13646,6 +14792,38 @@
         "trigger",
         "audit",
         "check"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "control-camera-lenses",
+      "description": "Add photographic focal length, sensor fit, subject tracking and depth-aware shallow focus to a Three.js scene. Use for lens selectors, dolly and zoom shots, eye focus, and sharp deterministic film exports.",
+      "path": "skills/control-camera-lenses/SKILL.md",
+      "triggers": [
+        "/control camera lenses",
+        "/control-camera-lenses",
+        "control camera lenses",
+        "control-camera-lenses",
+        "photographic focal",
+        "/control camera",
+        "/control-camera",
+        "/camera lenses",
+        "/camera-lenses",
+        "control camera",
+        "control-camera",
+        "camera lenses"
+      ],
+      "keywords": [
+        "control",
+        "camera",
+        "lenses",
+        "photographic",
+        "focal",
+        "length",
+        "sensor",
+        "subject",
+        "tracking",
+        "depth"
       ],
       "aliases": []
     },
@@ -14149,7 +15327,7 @@
     },
     {
       "name": "custom-metrics",
-      "description": "Emit and query Vercel Custom Metrics. Use when instrumenting application or business measurements in Vercel Functions, using metric() from @vercel/functions, choosing metric names and attributes, or querying emitted values with vc metrics.",
+      "description": "Emit and query Vercel Custom Metrics. Use proactively whenever you write or change server code that runs as a Vercel Function (route handlers, API routes, server actions, webhooks, scheduled jobs, queue consumers, AI or external API calls) to record outcomes and latency with metric() from @vercel/fu",
       "path": "skills/custom-metrics/SKILL.md",
       "triggers": [
         "/custom metrics",
@@ -14164,11 +15342,11 @@
         "emit",
         "query",
         "vercel",
-        "instrumenting",
-        "application",
-        "business",
-        "measurements",
-        "functions"
+        "proactively",
+        "whenever",
+        "write",
+        "change",
+        "server"
       ],
       "aliases": []
     },
@@ -14348,7 +15526,7 @@
     },
     {
       "name": "data-manager-api-event-ingestion",
-      "description": "Guides developers through implementing event and conversion ingestion to Google products using the Data Manager API /v1/events/ingest endpoint and its associated client libraries. Use this skill when the user wants to upload offline conversions, enhanced conversions for leads, click conversions, Goo",
+      "description": "Guides developers through implementing event and conversion ingestion to Google products using the Data Manager API /v1/events:ingest endpoint and its associated client libraries. Use this skill when the user wants to upload offline conversions, enhanced conversions for leads, click conversions, cal",
       "path": "skills/data-manager-api-event-ingestion/SKILL.md",
       "triggers": [
         "/data manager api event ingestion",
@@ -14407,6 +15585,38 @@
         "installation",
         "authentication",
         "steps"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "data-manager-api-troubleshooting",
+      "description": "Diagnoses and fixes errors, warnings, and missing data for Data Manager API event and audience ingestion requests. Use when an IngestEvents, IngestAudienceMembers, RemoveAudienceMembers, RemoveAllAudienceMembers, or RetrieveRequestStatus call fails (INVALID_ARGUMENT, REQUIRED_FIELD_MISSING, INVALID_",
+      "path": "skills/data-manager-api-troubleshooting/SKILL.md",
+      "triggers": [
+        "/data manager api troubleshooting",
+        "/data-manager-api-troubleshooting",
+        "data manager api troubleshooting",
+        "data-manager-api-troubleshooting",
+        "/manager api troubleshooting",
+        "/manager-api-troubleshooting",
+        "manager api troubleshooting",
+        "manager-api-troubleshooting",
+        "/api troubleshooting",
+        "/api-troubleshooting",
+        "api troubleshooting",
+        "api-troubleshooting"
+      ],
+      "keywords": [
+        "data",
+        "manager",
+        "troubleshooting",
+        "diagnoses",
+        "fixes",
+        "errors",
+        "warnings",
+        "missing",
+        "event",
+        "audience"
       ],
       "aliases": []
     },
@@ -15398,8 +16608,40 @@
       "aliases": []
     },
     {
+      "name": "design-glass-game-hud",
+      "description": "Design translucent toolbars, anchored inspectors and upgrade menus over moving 3D gameplay. Use when controls need to feel like glass while labels, focus and the action underneath stay readable.",
+      "path": "skills/design-glass-game-hud/SKILL.md",
+      "triggers": [
+        "/design glass game hud",
+        "/design-glass-game-hud",
+        "design glass game hud",
+        "design-glass-game-hud",
+        "/design glass game",
+        "/design-glass-game",
+        "design translucent",
+        "design glass game",
+        "design-glass-game",
+        "/glass game hud",
+        "/glass-game-hud",
+        "glass game hud"
+      ],
+      "keywords": [
+        "design",
+        "glass",
+        "game",
+        "translucent",
+        "toolbars",
+        "anchored",
+        "inspectors",
+        "upgrade",
+        "menus",
+        "moving"
+      ],
+      "aliases": []
+    },
+    {
       "name": "design-html",
-      "description": "Design finalization: generates production-quality Pretext-native HTML/CSS. (gstack)",
+      "description": "Design finalization: generates production-quality Pretext-native HTML/CSS. Use for: build the design, code the mockup, make design real. (gstack)",
       "path": "skills/design-html/SKILL.md",
       "triggers": [
         "design finalization",
@@ -15417,13 +16659,14 @@
         "quality",
         "pretext",
         "native",
-        "gstack"
+        "build",
+        "code"
       ],
       "aliases": []
     },
     {
       "name": "design-motion",
-      "description": "Design motion: animate an approved design into a seamless MP4 and GIF loop. (gstack)",
+      "description": "Design motion: animate UI in code, or loop an approved design as MP4/GIF. Use for: animate this component, animate this design. (gstack)",
       "path": "skills/design-motion/SKILL.md",
       "triggers": [
         "/design motion",
@@ -15435,16 +16678,17 @@
         "design",
         "motion",
         "animate",
-        "approved",
-        "seamless",
+        "code",
         "loop",
+        "approved",
+        "component",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "design-review",
-      "description": "Designer's eye QA: finds visual inconsistency, spacing issues, hierarchy problems, AI slop patterns, and slow interactions \u2014 then fixes them; --build checks UI while you build it. (gstack)",
+      "description": "Designer's eye QA: finds visual inconsistency, spacing issues, hierarchy problems, AI slop patterns, and slow interactions \u2014 then fixes them; --build checks UI while you build it. Use for: visual design audit, design qa. (gstack)",
       "path": "skills/design-review/SKILL.md",
       "triggers": [
         "/design review",
@@ -15469,7 +16713,7 @@
     },
     {
       "name": "design-shotgun",
-      "description": "Design shotgun: generate multiple AI design variants, open a comparison board, collect structured feedback, and iterate. (gstack)",
+      "description": "Design shotgun: generate multiple AI design variants, open a comparison board, collect structured feedback, and iterate. Use for: explore design variants, build working versions. (gstack)",
       "path": "skills/design-shotgun/SKILL.md",
       "triggers": [
         "/design shotgun",
@@ -15626,7 +16870,7 @@
     },
     {
       "name": "deslop-shared-libs",
-      "description": "Find worthwhile shared-code extractions in recent work. (gstack)",
+      "description": "Find worthwhile shared-code extractions in recent work. Use for: find code worth sharing. (gstack)",
       "path": "skills/deslop-shared-libs/SKILL.md",
       "triggers": [
         "/deslop shared libs",
@@ -15651,7 +16895,8 @@
         "code",
         "extractions",
         "recent",
-        "gstack"
+        "worth",
+        "sharing"
       ],
       "aliases": []
     },
@@ -18744,6 +19989,38 @@
       "aliases": []
     },
     {
+      "name": "developer-device-platform-device-run",
+      "description": "Runs automated, non-interactive jobs on remote Android devices with Developer Device Platform (DDP) Device Run using `gcloud beta device-run sessions`: native Android executables or shell scripts (for example CLI tools, custom runners, test harnesses or benchmarks) and Android instrumentation tests,",
+      "path": "skills/developer-device-platform-device-run/SKILL.md",
+      "triggers": [
+        "/developer device platform device run",
+        "/developer-device-platform-device-run",
+        "developer device platform device run",
+        "developer-device-platform-device-run",
+        "/developer device platform",
+        "/developer-device-platform",
+        "developer device platform",
+        "developer-device-platform",
+        "/device platform device",
+        "/device-platform-device",
+        "device platform device",
+        "device-platform-device"
+      ],
+      "keywords": [
+        "developer",
+        "device",
+        "platform",
+        "runs",
+        "automated",
+        "interactive",
+        "jobs",
+        "remote",
+        "android",
+        "devices"
+      ],
+      "aliases": []
+    },
+    {
       "name": "developing-genkit-dart",
       "description": "Provides guidance on developing AI-powered applications using the Genkit Dart SDK. Use when the user asks to build AI agents in Dart, use Genkit flows, or integrate LLMs into Dart/Flutter applications. Don't use for Genkit in JavaScript/TypeScript, Go, or Python.",
       "path": "skills/developing-genkit-dart/SKILL.md",
@@ -18873,7 +20150,7 @@
     },
     {
       "name": "devex-review",
-      "description": "Live developer experience audit. (gstack)",
+      "description": "Live developer experience audit. Use for: live dx audit, test developer experience. (gstack)",
       "path": "skills/devex-review/SKILL.md",
       "triggers": [
         "live developer",
@@ -18889,6 +20166,7 @@
         "developer",
         "experience",
         "audit",
+        "test",
         "gstack"
       ],
       "aliases": []
@@ -18991,7 +20269,7 @@
     },
     {
       "name": "diagram",
-      "description": "Turn an English description (or mermaid source) into a diagram triplet: the source, an editable .excalidraw file you can open on excalidraw.com, and rendered SVG + PNG. (gstack)",
+      "description": "Turn an English description (or mermaid source) into a diagram triplet: the source, an editable .excalidraw file you can open on excalidraw.com, and rendered SVG + PNG. Use for: make a diagram, draw a diagram. (gstack)",
       "path": "skills/diagram/SKILL.md",
       "triggers": [
         "turn english",
@@ -19173,6 +20451,38 @@
       "aliases": []
     },
     {
+      "name": "dither-ascii-ink-hover",
+      "description": "Reveal warm dither dots and ASCII marks beneath the pointer on an illustration using intersecting CSS masks. Use for a printed, holographic inspection effect with a one-pass scan.",
+      "path": "skills/dither-ascii-ink-hover/SKILL.md",
+      "triggers": [
+        "/dither ascii ink hover",
+        "/dither-ascii-ink-hover",
+        "dither ascii ink hover",
+        "dither-ascii-ink-hover",
+        "/dither ascii ink",
+        "/dither-ascii-ink",
+        "/ascii ink hover",
+        "/ascii-ink-hover",
+        "dither ascii ink",
+        "dither-ascii-ink",
+        "ascii ink hover",
+        "ascii-ink-hover"
+      ],
+      "keywords": [
+        "dither",
+        "ascii",
+        "hover",
+        "reveal",
+        "warm",
+        "dots",
+        "marks",
+        "beneath",
+        "pointer",
+        "illustration"
+      ],
+      "aliases": []
+    },
+    {
       "name": "dither-background",
       "description": "Create a dark monochrome procedural background with enlarged square pixels and visible Bayer-style ordered dithering. Use when a page needs an atmospheric near-black dither field, broad organic waves or cloud masses, and restrained gray-white highlights behind framed UI, hero content, or data overla",
       "path": "skills/dither-background/SKILL.md",
@@ -19279,7 +20589,7 @@
     },
     {
       "name": "document-generate",
-      "description": "Generate missing documentation from scratch for a feature, module, or entire project. (gstack)",
+      "description": "Generate missing documentation from scratch for a feature, module, or entire project. Use for: write docs for this, generate documentation. (gstack)",
       "path": "skills/document-generate/SKILL.md",
       "triggers": [
         "/document generate",
@@ -19298,13 +20608,13 @@
         "module",
         "entire",
         "project",
-        "gstack"
+        "write"
       ],
       "aliases": []
     },
     {
       "name": "document-release",
-      "description": "Release documentation audit. (gstack)",
+      "description": "Release documentation audit. Use for: update docs after ship, document what changed. (gstack)",
       "path": "skills/document-release/SKILL.md",
       "triggers": [
         "release documentation",
@@ -19318,6 +20628,10 @@
         "release",
         "documentation",
         "audit",
+        "update",
+        "docs",
+        "ship",
+        "changed",
         "gstack"
       ],
       "aliases": []
@@ -19356,7 +20670,7 @@
     },
     {
       "name": "documentation-and-adrs",
-      "description": "Records decisions and documentation. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, or when you need to record context that future engineers and agents will need to understand the codebase.",
+      "description": "Records decisions and documentation, and detects when documentation has drifted from the code it describes. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, when docs may be stale or out of sync with t",
       "path": "skills/documentation-and-adrs/SKILL.md",
       "triggers": [
         "/documentation and adrs",
@@ -19377,12 +20691,12 @@
         "adrs",
         "records",
         "decisions",
+        "detects",
+        "drifted",
+        "code",
+        "describes",
         "document",
-        "architecture",
-        "decision",
-        "reasoning",
-        "behind",
-        "design"
+        "architecture"
       ],
       "aliases": []
     },
@@ -19867,16 +21181,16 @@
     },
     {
       "name": "emil-design-eng",
-      "description": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.",
+      "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs",
       "path": "skills/emil-design-eng/SKILL.md",
       "triggers": [
         "/emil design eng",
         "/emil-design-eng",
         "emil design eng",
         "emil-design-eng",
+        "emil kowalski",
         "/emil design",
         "/emil-design",
-        "encodes emil",
         "/design eng",
         "/design-eng",
         "emil design",
@@ -19886,8 +21200,8 @@
       "keywords": [
         "emil",
         "design",
-        "encodes",
         "kowalski",
+        "engineering",
         "philosophy",
         "polish",
         "component",
@@ -19930,6 +21244,38 @@
       "aliases": []
     },
     {
+      "name": "endless-riding-parallax",
+      "description": "Use for motorcycle rides and endless runners that need nearby ground to pass quickly while a distant castle or mountain range moves slowly.",
+      "path": "skills/endless-riding-parallax/SKILL.md",
+      "triggers": [
+        "/endless riding parallax",
+        "/endless-riding-parallax",
+        "endless riding parallax",
+        "endless-riding-parallax",
+        "/riding parallax",
+        "/riding-parallax",
+        "motorcycle rides",
+        "/endless riding",
+        "/endless-riding",
+        "riding parallax",
+        "riding-parallax",
+        "endless riding"
+      ],
+      "keywords": [
+        "endless",
+        "riding",
+        "parallax",
+        "motorcycle",
+        "rides",
+        "runners",
+        "nearby",
+        "ground",
+        "pass",
+        "quickly"
+      ],
+      "aliases": []
+    },
+    {
       "name": "eng-ghostwriter",
       "description": "Generates 2-3 social post drafts about engineering work in the current repository. Reads the repository's code and git history, asks targeted questions to fill gaps, and saves a markdown draft locally. Use when you want content about what was built without exposing transcripts or pushing anywhere.",
       "path": "skills/eng-ghostwriter/SKILL.md",
@@ -19956,25 +21302,26 @@
     },
     {
       "name": "engineering-drawing",
-      "description": "Make an engineering drawing of a part as a PDF - orthographic views with hidden lines and centre marks, real dimensions, hole callouts, notes and a title block on ISO sheets, all projected from the part's geometry so the drawing follows the model. Use when the user asks for a drawing, a dimensioned ",
+      "description": "Makes an engineering drawing of a part as a PDF, projected from its 3D geometry so the drawing follows the model, with dimensioned orthographic views, hole callouts, notes and a title block. Use when the person asks for a drawing, a dimensioned sheet, shop or manufacturing drawings, a blueprint, or ",
       "path": "skills/engineering-drawing/SKILL.md",
       "triggers": [
         "/engineering drawing",
         "/engineering-drawing",
         "engineering drawing",
-        "engineering-drawing"
+        "engineering-drawing",
+        "makes engineering"
       ],
       "keywords": [
         "engineering",
         "drawing",
+        "makes",
         "part",
-        "orthographic",
-        "views",
-        "hidden",
-        "lines",
-        "centre",
-        "marks",
-        "real"
+        "projected",
+        "geometry",
+        "follows",
+        "model",
+        "dimensioned",
+        "orthographic"
       ],
       "aliases": []
     },
@@ -22269,7 +23616,7 @@
     },
     {
       "name": "fea",
-      "description": "Checks whether a part or an assembly of bonded parts holds under its loads, as a linear static stress study of a STEP, an xbf or a text-to-cad model, meshed by netgen and solved by CalculiX, giving peak von Mises stress, safety factor against yield and deflection drawn on the part. Use when the pers",
+      "description": "Checks whether a part, or an assembly of bonded parts, is strong enough under its loads, as a linear static stress study (FEA). Use when the person asks whether a part will hold, break or bend too much, where it is most stressed, how much load it takes, how to make it stronger or lighter, or for FEA",
       "path": "skills/fea/SKILL.md",
       "triggers": [
         "checks whether"
@@ -22281,10 +23628,10 @@
         "assembly",
         "bonded",
         "parts",
-        "holds",
+        "strong",
+        "enough",
         "loads",
-        "linear",
-        "static"
+        "linear"
       ],
       "aliases": []
     },
@@ -22682,6 +24029,29 @@
       "aliases": []
     },
     {
+      "name": "flagship",
+      "description": "Build, debug, or review code that uses Cloudflare Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler. Use for the Flagship binding, targeting rules, percentage rollouts and A/B splits, kill switches, local flag stores, and flag-related API tokens.",
+      "path": "skills/flagship/SKILL.md",
+      "triggers": [
+        "build debug",
+        "/flagship",
+        "flagship"
+      ],
+      "keywords": [
+        "flagship",
+        "build",
+        "debug",
+        "review",
+        "code",
+        "uses",
+        "cloudflare",
+        "feature",
+        "flags",
+        "workers"
+      ],
+      "aliases": []
+    },
+    {
       "name": "flat",
       "description": "Two-dimensional minimalist style with vibrant colors, clean typography, and no 3D effects for fast, user-friendly interfaces.",
       "path": "skills/flat/SKILL.md",
@@ -22732,6 +24102,38 @@
         "language",
         "artifacts",
         "wide"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "forest-floor-specimen",
+      "description": "Model an animated 3D botanical study with fern fronds, folded pinnae, a moss cushion and grounded stones for a light editorial Journey section.",
+      "path": "skills/forest-floor-specimen/SKILL.md",
+      "triggers": [
+        "/forest floor specimen",
+        "/forest-floor-specimen",
+        "forest floor specimen",
+        "forest-floor-specimen",
+        "/floor specimen",
+        "/floor-specimen",
+        "floor specimen",
+        "floor-specimen",
+        "model animated",
+        "/forest floor",
+        "/forest-floor",
+        "forest floor"
+      ],
+      "keywords": [
+        "forest",
+        "floor",
+        "specimen",
+        "model",
+        "animated",
+        "botanical",
+        "study",
+        "fern",
+        "fronds",
+        "folded"
       ],
       "aliases": []
     },
@@ -22887,7 +24289,7 @@
     },
     {
       "name": "freeze",
-      "description": "Restrict file edits to a specific directory for the session. (gstack)",
+      "description": "Restrict file edits to a specific directory for the session. Use for: freeze edits to directory, lock editing scope. (gstack)",
       "path": "skills/freeze/SKILL.md",
       "triggers": [
         "restrict file",
@@ -22902,7 +24304,9 @@
         "specific",
         "directory",
         "session",
-        "gstack"
+        "lock",
+        "editing",
+        "scope"
       ],
       "aliases": []
     },
@@ -23112,6 +24516,38 @@
       "aliases": []
     },
     {
+      "name": "game-dev-character-model",
+      "description": "Create a realistic, AAA-looking 3D character model for a game or web scene, from a description or a reference video/image, as a textured, rigged GLB standing in a relaxed pose in a lit three.js viewer. Covers designing an original character, the photoreal A-pose concept image, image-to-3D with Meshy",
+      "path": "skills/game-dev-character-model/SKILL.md",
+      "triggers": [
+        "/game dev character model",
+        "/game-dev-character-model",
+        "game dev character model",
+        "game-dev-character-model",
+        "/dev character model",
+        "/dev-character-model",
+        "/game dev character",
+        "/game-dev-character",
+        "dev character model",
+        "dev-character-model",
+        "game dev character",
+        "game-dev-character"
+      ],
+      "keywords": [
+        "game",
+        "character",
+        "model",
+        "create",
+        "realistic",
+        "looking",
+        "scene",
+        "description",
+        "reference",
+        "video"
+      ],
+      "aliases": []
+    },
+    {
       "name": "game-dev-combat-animation",
       "description": "Build, fix and review character combat animations (melee strikes, bow shots, spell casts, skills, monster attacks, whole move sets) so they read like Diablo IV, Baldur's Gate 3 or Elden Ring and never stretch, lock, wring or break an arm, wrist or hand. A written standard with numbered rules, per-fr",
       "path": "skills/game-dev-combat-animation/SKILL.md",
@@ -23312,9 +24748,10 @@
     },
     {
       "name": "gemini-api",
-      "description": "Use when the user asks about using Gemini in an enterprise environment or explicitly mentions Vertex AI, Google Cloud, or Agent Platform. Guides the usage of the Gemini API on Agent Platform with the Google Gen AI SDK. Covers SDK usage (Python, JS/TS, Go, Java, C#), capabilities like multimodal inpu",
+      "description": "Integrates Gemini models on Gemini platform (formerly Gemini Enterprise Agent Platform and Vertex AI) using the unified Google Gen AI SDK across Python, TypeScript/JavaScript, Go, Java, and C#. Use for Google Cloud AI workloads: text/multimodal generation, structured JSON, function calling, Search g",
       "path": "skills/gemini-api/SKILL.md",
       "triggers": [
+        "integrates gemini",
         "/gemini api",
         "/gemini-api",
         "gemini api",
@@ -23322,15 +24759,15 @@
       ],
       "keywords": [
         "gemini",
-        "user",
-        "asks",
+        "integrates",
+        "models",
+        "platform",
+        "formerly",
         "enterprise",
-        "environment",
-        "explicitly",
-        "mentions",
         "vertex",
+        "unified",
         "google",
-        "cloud"
+        "across"
       ],
       "aliases": []
     },
@@ -23368,12 +24805,12 @@
     },
     {
       "name": "gemini-live-api",
-      "description": "Generates a Gemini LiveAPI client service class in the user's chosen programming language. Use when the user wants to build, scaffold, or integrate a client that connects to the Gemini Enterprise LiveAPI websocket endpoint, handles session setup/resumption, bearer token refresh, and sending/receivin",
+      "description": "Builds, integrates, and troubleshoots Gemini Enterprise Agent Platform Live API (BidiGenerateContent) WebSocket clients and sessions. Use when scaffolding a LiveAPI client or demo UI/backend (GA v1 WebSockets, isolated Python venv, ADC bearer token refresh, transparent session resumption, ClientMess",
       "path": "skills/gemini-live-api/SKILL.md",
       "triggers": [
+        "builds integrates",
         "/gemini live api",
         "/gemini-live-api",
-        "generates gemini",
         "gemini live api",
         "gemini-live-api",
         "/gemini live",
@@ -23387,14 +24824,46 @@
       "keywords": [
         "gemini",
         "live",
-        "generates",
-        "liveapi",
-        "client",
-        "service",
-        "class",
-        "user",
-        "chosen",
-        "programming"
+        "builds",
+        "integrates",
+        "troubleshoots",
+        "enterprise",
+        "platform",
+        "bidigeneratecontent",
+        "websocket",
+        "clients"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "generate-ledger-logo-register",
+      "description": "Generate a family of original fictional wordmarks on a Seedream contact sheet, extract transparent assets, and present them as a partner or studio logo register.",
+      "path": "skills/generate-ledger-logo-register/SKILL.md",
+      "triggers": [
+        "/generate ledger logo register",
+        "/generate-ledger-logo-register",
+        "generate ledger logo register",
+        "generate-ledger-logo-register",
+        "/generate ledger logo",
+        "/generate-ledger-logo",
+        "/ledger logo register",
+        "/ledger-logo-register",
+        "generate ledger logo",
+        "generate-ledger-logo",
+        "ledger logo register",
+        "ledger-logo-register"
+      ],
+      "keywords": [
+        "generate",
+        "ledger",
+        "logo",
+        "register",
+        "family",
+        "original",
+        "fictional",
+        "wordmarks",
+        "seedream",
+        "contact"
       ],
       "aliases": []
     },
@@ -23525,6 +24994,31 @@
       "aliases": []
     },
     {
+      "name": "genjutsu-scene",
+      "description": "Make a scene of Meng To himself inside any world, saying his line with his own face, voice and mouth, from his HeyGen Avatar 6 twin to Genjutsu. The world comes from the video's own footage (a game capture), a three.js 3D scene or a Blender scene, in its costume and light. Avatar 6 always, Genjutsu ",
+      "path": "skills/genjutsu-scene/SKILL.md",
+      "triggers": [
+        "/genjutsu scene",
+        "/genjutsu-scene",
+        "genjutsu scene",
+        "genjutsu-scene",
+        "scene meng"
+      ],
+      "keywords": [
+        "genjutsu",
+        "scene",
+        "meng",
+        "himself",
+        "inside",
+        "world",
+        "saying",
+        "line",
+        "face",
+        "voice"
+      ],
+      "aliases": []
+    },
+    {
       "name": "geometric",
       "description": "Geometric, structured design with clean typography, neutral colors, precise shapes, and intuitive layouts that stay out of the way.",
       "path": "skills/geometric/SKILL.md",
@@ -23544,6 +25038,38 @@
         "precise",
         "shapes",
         "intuitive"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "gerrit-code-review",
+      "description": "Reads and manages Gerrit code reviews over the HTTPS REST API: change metadata and diffs, inline comments and drafts, reviewers and CCs, labels and votes, checks, topics, hashtags, commit messages, cherry-picks, abandon, and submit. Use when working with Android (AOSP), Chromium, Fuchsia, or self-ho",
+      "path": "skills/gerrit-code-review/SKILL.md",
+      "triggers": [
+        "/gerrit code review",
+        "/gerrit-code-review",
+        "gerrit code review",
+        "gerrit-code-review",
+        "reads manages",
+        "/code review",
+        "/code-review",
+        "/gerrit code",
+        "/gerrit-code",
+        "code review",
+        "code-review",
+        "gerrit code"
+      ],
+      "keywords": [
+        "gerrit",
+        "code",
+        "review",
+        "reads",
+        "manages",
+        "reviews",
+        "https",
+        "rest",
+        "change",
+        "metadata"
       ],
       "aliases": []
     },
@@ -24172,6 +25698,38 @@
       "aliases": []
     },
     {
+      "name": "gke-capacity-triage",
+      "description": "Triage a GKE workload stuck Pending because node provisioning fails with a Compute Engine capacity error (ZONE_RESOURCE_POOL_EXHAUSTED, \"GCE out of resources\", scale.up.error.out.of.resources) or a quota error (QUOTA_EXCEEDED). Separates resource unavailability from quota limits and configuration ca",
+      "path": "skills/gke-capacity-triage/SKILL.md",
+      "triggers": [
+        "/gke capacity triage",
+        "/gke-capacity-triage",
+        "gke capacity triage",
+        "gke-capacity-triage",
+        "/capacity triage",
+        "/capacity-triage",
+        "capacity triage",
+        "capacity-triage",
+        "triage workload",
+        "/gke capacity",
+        "/gke-capacity",
+        "gke capacity"
+      ],
+      "keywords": [
+        "capacity",
+        "triage",
+        "workload",
+        "stuck",
+        "pending",
+        "because",
+        "node",
+        "provisioning",
+        "fails",
+        "compute"
+      ],
+      "aliases": []
+    },
+    {
       "name": "gke-cluster-autoscaler",
       "description": "Trigger on mention of GKE cluster autoscaler, node autoscaling, node pool auto-creation / node auto-provisioning. Provides guidance on enabling and optimizing cluster autoscaler, best practices, and troubleshooting issues such as nodes not scaling up or down, zonal stockouts, or capacity buffers. Do",
       "path": "skills/gke-cluster-autoscaler/SKILL.md",
@@ -24417,6 +25975,38 @@
         "servers",
         "deploying",
         "configuring"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "gke-kueue-troubleshooting",
+      "description": "Diagnose a GKE batch or AI workload (Job, JobSet, LeaderWorkerSet, RayJob, Kubeflow training jobs, or plain Pods) that is pending, suspended, stuck, evicted or misconfigured when Kueue manages it - from a live GKE cluster, a support bundle or exported controller/audit logs. Load it as soon as the in",
+      "path": "skills/gke-kueue-troubleshooting/SKILL.md",
+      "triggers": [
+        "/gke kueue troubleshooting",
+        "/gke-kueue-troubleshooting",
+        "gke kueue troubleshooting",
+        "gke-kueue-troubleshooting",
+        "/kueue troubleshooting",
+        "/kueue-troubleshooting",
+        "kueue troubleshooting",
+        "kueue-troubleshooting",
+        "diagnose batch",
+        "/gke kueue",
+        "/gke-kueue",
+        "gke kueue"
+      ],
+      "keywords": [
+        "kueue",
+        "troubleshooting",
+        "diagnose",
+        "batch",
+        "workload",
+        "jobset",
+        "leaderworkerset",
+        "rayjob",
+        "kubeflow",
+        "training"
       ],
       "aliases": []
     },
@@ -24674,6 +26264,38 @@
       "aliases": []
     },
     {
+      "name": "gke-statefulset-without-probes",
+      "description": "Audits, detects, and proposes fixes for GKE StatefulSets that are protected by a PodDisruptionBudget (PDB) but lack container readiness probes (GKE insight subtype PDB_STATEFULSET_WITHOUT_PROBES), causing replacement Pods to be counted as healthy before they are ready during voluntary disruptions. U",
+      "path": "skills/gke-statefulset-without-probes/SKILL.md",
+      "triggers": [
+        "/gke statefulset without probes",
+        "/gke-statefulset-without-probes",
+        "gke statefulset without probes",
+        "gke-statefulset-without-probes",
+        "/statefulset without probes",
+        "/statefulset-without-probes",
+        "statefulset without probes",
+        "statefulset-without-probes",
+        "/gke statefulset without",
+        "/gke-statefulset-without",
+        "gke statefulset without",
+        "gke-statefulset-without"
+      ],
+      "keywords": [
+        "statefulset",
+        "probes",
+        "audits",
+        "detects",
+        "proposes",
+        "fixes",
+        "statefulsets",
+        "protected",
+        "poddisruptionbudget",
+        "lack"
+      ],
+      "aliases": []
+    },
+    {
       "name": "gke-storage",
       "description": "Manages GKE storage, including PVCs, PersistentVolumes, and Filestore. Use when configuring GKE storage or creating PVCs. For GCS FUSE mounts, use google-cloud-storage-fuse. For diagnosing storage failures (volume attach/mount errors, disk performance/node storage pressure, or Cloud Storage FUSE OOM",
       "path": "skills/gke-storage/SKILL.md",
@@ -24727,6 +26349,38 @@
         "mount",
         "errors",
         "regional"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "gke-unprotected-statefulset",
+      "description": "Audits, detects, and proposes fixes for GKE StatefulSets that lack a matching PodDisruptionBudget (PDB) to prevent simultaneous Pod evictions during voluntary node drains (GKE insight subtype PDB_UNPROTECTED_STATEFULSET). Use when investigating the PDB_UNPROTECTED_STATEFULSET insight, checking wheth",
+      "path": "skills/gke-unprotected-statefulset/SKILL.md",
+      "triggers": [
+        "/gke unprotected statefulset",
+        "/gke-unprotected-statefulset",
+        "gke unprotected statefulset",
+        "gke-unprotected-statefulset",
+        "/unprotected statefulset",
+        "/unprotected-statefulset",
+        "unprotected statefulset",
+        "unprotected-statefulset",
+        "/gke unprotected",
+        "/gke-unprotected",
+        "gke unprotected",
+        "gke-unprotected"
+      ],
+      "keywords": [
+        "unprotected",
+        "statefulset",
+        "audits",
+        "detects",
+        "proposes",
+        "fixes",
+        "statefulsets",
+        "lack",
+        "matching",
+        "poddisruptionbudget"
       ],
       "aliases": []
     },
@@ -25175,7 +26829,7 @@
     },
     {
       "name": "google-ads-api-quickstart",
-      "description": "Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a \"retrieve campaigns\" script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and DEVELOPER_TOKEN_NOT_APPROVED. Us",
+      "description": "Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a \"retrieve campaigns\" script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and CLOUD_PROJECT_NOT_APPROVED_FOR_P",
       "path": "skills/google-ads-api-quickstart/SKILL.md",
       "triggers": [
         "/google ads api quickstart",
@@ -25207,7 +26861,7 @@
     },
     {
       "name": "google-agents-cli-onboarding",
-      "description": "Onboarding entrypoint for agents-cli in Agent Platform. It should be used when the user wants to \"create a new agent\", \"develop an agent\", \"build an agent using ADK\", \"run the agent locally\", \"debug agent code\", \"test an agent\", \"evaluate an agent\", \"deploy an agent\", \"publish an agent\", \"monitor an",
+      "description": "Onboarding entrypoint for agents-cli on Google Cloud (Gemini Enterprise Agent Platform). It should be used when the user wants to \"create a new agent\", \"develop an agent\", \"build an agent using ADK\", \"build an agent using LangChain, LangGraph, or the Claude Agent SDK\", \"run the agent locally\", \"debu",
       "path": "skills/google-agents-cli-onboarding/SKILL.md",
       "triggers": [
         "/google agents cli onboarding",
@@ -25227,13 +26881,13 @@
         "google",
         "onboarding",
         "entrypoint",
+        "cloud",
+        "gemini",
+        "enterprise",
         "platform",
         "user",
         "create",
-        "develop",
-        "build",
-        "locally",
-        "debug"
+        "develop"
       ],
       "aliases": []
     },
@@ -25298,6 +26952,134 @@
         "cloud",
         "creates",
         "reports"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "google-cicd-deploy",
+      "description": "Use this skill when requested to deploy an application to Google Cloud (GCS, Cloud Run, GKE) or when analyzing an application to determine the best deployment target. **Why**: This skill enforces mandatory security protocols, specifically secret scanning, and guides the selection of the optimal depl",
+      "path": "skills/google-cicd-deploy/SKILL.md",
+      "triggers": [
+        "/google cicd deploy",
+        "/google-cicd-deploy",
+        "google cicd deploy",
+        "google-cicd-deploy",
+        "requested deploy",
+        "/cicd deploy",
+        "/cicd-deploy",
+        "/google cicd",
+        "/google-cicd",
+        "cicd deploy",
+        "cicd-deploy",
+        "google cicd"
+      ],
+      "keywords": [
+        "google",
+        "cicd",
+        "deploy",
+        "requested",
+        "application",
+        "cloud",
+        "analyzing",
+        "determine",
+        "best",
+        "deployment"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "google-cicd-pipeline-design",
+      "description": "Use this skill to design and implement a Google Cloud based CI/CD pipeline. This skill encodes best practices for pipeline design, ensuring proper pattern selection and implementation. You MUST activate this skill when tasked with building a pipeline, designing architecture on GCP, or migrating pipe",
+      "path": "skills/google-cicd-pipeline-design/SKILL.md",
+      "triggers": [
+        "/google cicd pipeline design",
+        "/google-cicd-pipeline-design",
+        "google cicd pipeline design",
+        "google-cicd-pipeline-design",
+        "/cicd pipeline design",
+        "/cicd-pipeline-design",
+        "/google cicd pipeline",
+        "/google-cicd-pipeline",
+        "cicd pipeline design",
+        "cicd-pipeline-design",
+        "google cicd pipeline",
+        "google-cicd-pipeline"
+      ],
+      "keywords": [
+        "google",
+        "cicd",
+        "pipeline",
+        "design",
+        "implement",
+        "cloud",
+        "based",
+        "encodes",
+        "best",
+        "practices"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "google-cicd-release-orchestration",
+      "description": "Use this skill when you need to design Cloud Deploy delivery pipelines or manage releases for applications deploying to Cloud Run or Google Kubernetes Engine (GKE). This skill encodes best practices for multi-environment deployment, deployment strategies (like canary), and release management (includ",
+      "path": "skills/google-cicd-release-orchestration/SKILL.md",
+      "triggers": [
+        "/google cicd release orchestration",
+        "/google-cicd-release-orchestration",
+        "google cicd release orchestration",
+        "google-cicd-release-orchestration",
+        "/cicd release orchestration",
+        "/cicd-release-orchestration",
+        "cicd release orchestration",
+        "cicd-release-orchestration",
+        "/release orchestration",
+        "/release-orchestration",
+        "release orchestration",
+        "release-orchestration"
+      ],
+      "keywords": [
+        "google",
+        "cicd",
+        "release",
+        "orchestration",
+        "design",
+        "cloud",
+        "deploy",
+        "delivery",
+        "pipelines",
+        "manage"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "google-cicd-terraform",
+      "description": "Architect, provision, and troubleshoot infrastructure on Google Cloud using Terraform. This skill ensures best practices like GCS backend usage and least-privilege IAM are followed. Enforces Google's Cloud Foundation Fabric patterns and rigorous validation protocols to ensure secure, idempotent, and",
+      "path": "skills/google-cicd-terraform/SKILL.md",
+      "triggers": [
+        "/google cicd terraform",
+        "/google-cicd-terraform",
+        "google cicd terraform",
+        "google-cicd-terraform",
+        "architect provision",
+        "/cicd terraform",
+        "/cicd-terraform",
+        "cicd terraform",
+        "cicd-terraform",
+        "/google cicd",
+        "/google-cicd",
+        "google cicd"
+      ],
+      "keywords": [
+        "google",
+        "cicd",
+        "terraform",
+        "architect",
+        "provision",
+        "troubleshoot",
+        "infrastructure",
+        "cloud",
+        "ensures",
+        "best"
       ],
       "aliases": []
     },
@@ -25463,7 +27245,7 @@
     },
     {
       "name": "google-cloud-networking-observability",
-      "description": "Investigates Google Cloud networking issues by analyzing GCP logs, metrics, and diagnostics. Use when investigating dropped network traffic, packet drops, drop reasons, VPC Flow Logs (including Private Service Connect / PSC, serverless / App Engine Direct VPC, and cost estimation), NAT, firewall, or",
+      "description": "Investigates Google Cloud networking issues by analyzing Google Cloud logs, metrics, and control-plane diagnostics. Use when troubleshooting Cloud Load Balancing, VPC Flow Logs (traffic analysis, packet drops, Private Service Connect, serverless egress, or cost estimation), Firewall Rules Logging, C",
       "path": "skills/google-cloud-networking-observability/SKILL.md",
       "triggers": [
         "/google cloud networking observability",
@@ -25489,7 +27271,7 @@
         "analyzing",
         "logs",
         "metrics",
-        "diagnostics"
+        "control"
       ],
       "aliases": []
     },
@@ -25586,6 +27368,38 @@
         "steps",
         "covering",
         "account"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "google-cloud-release-radar",
+      "description": "Tracks, queries, and summarizes official Google Cloud release notes across 360+ products and curated product bundles using a customizable watchlist. Use when the user asks what shipped recently in Google Cloud, wants to check release notes, deprecations, security bulletins, or breaking changes for s",
+      "path": "skills/google-cloud-release-radar/SKILL.md",
+      "triggers": [
+        "/google cloud release radar",
+        "/google-cloud-release-radar",
+        "google cloud release radar",
+        "google-cloud-release-radar",
+        "/google cloud release",
+        "/google-cloud-release",
+        "/cloud release radar",
+        "/cloud-release-radar",
+        "google cloud release",
+        "google-cloud-release",
+        "cloud release radar",
+        "cloud-release-radar"
+      ],
+      "keywords": [
+        "google",
+        "cloud",
+        "release",
+        "radar",
+        "tracks",
+        "queries",
+        "summarizes",
+        "official",
+        "notes",
+        "across"
       ],
       "aliases": []
     },
@@ -25751,7 +27565,7 @@
     },
     {
       "name": "google-cloud-solution-agentic-ai-data-science-workflow",
-      "description": "Designs a tailored multi-product agentic data science architecture on Google Cloud that incorporates opinionated best practices. Use when architecting multi-product solutions for agent-based data analytics or ML workloads. Don't use for simple queries, non-agentic pipelines, general cloud reviews, o",
+      "description": "DEPRECATED. Use the google-cloud-solution-agentic-analytics-spark-knowledge-catalog skill instead.",
       "path": "skills/google-cloud-solution-agentic-ai-data-science-workflow/SKILL.md",
       "triggers": [
         "/google cloud solution agentic ai data science workflow",
@@ -25775,9 +27589,9 @@
         "data",
         "science",
         "workflow",
-        "designs",
-        "tailored",
-        "multi"
+        "deprecated",
+        "analytics",
+        "spark"
       ],
       "aliases": []
     },
@@ -25874,6 +27688,38 @@
         "deploys",
         "multi",
         "systems"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "google-cloud-solution-event-driven-decoupling",
+      "description": "Decouples tightly coupled services or monoliths with Google Cloud Pub/Sub so services scale and fail independently, using Go reference implementations adaptable to Java, Python, Node.js, and other stacks. Use when breaking apart synchronous chains, defining transaction boundaries, bulkheads, and Tra",
+      "path": "skills/google-cloud-solution-event-driven-decoupling/SKILL.md",
+      "triggers": [
+        "/google cloud solution event driven decoupling",
+        "/google-cloud-solution-event-driven-decoupling",
+        "google cloud solution event driven decoupling",
+        "google-cloud-solution-event-driven-decoupling",
+        "/event driven decoupling",
+        "/event-driven-decoupling",
+        "event driven decoupling",
+        "event-driven-decoupling",
+        "/google cloud solution",
+        "/google-cloud-solution",
+        "/solution event driven",
+        "/solution-event-driven"
+      ],
+      "keywords": [
+        "google",
+        "cloud",
+        "solution",
+        "event",
+        "driven",
+        "decoupling",
+        "decouples",
+        "tightly",
+        "coupled",
+        "services"
       ],
       "aliases": []
     },
@@ -26295,7 +28141,7 @@
     },
     {
       "name": "google-cloud-waf-security",
-      "description": "Generates security-focused guidance for Google Cloud workloads based on the design principles and recommendations in the Google Cloud Well-Architected Framework (WAF). Use this skill to evaluate workloads, identify security requirements, and provide actionable recommendations for IAM, network securi",
+      "description": "Evaluates Google Cloud workloads and provides actionable recommendations for identity management, access control, permissions and roles, network and perimeter security, data security and encryption, security logging and threat detection, software supply chain hardening, AI security, data privacy, re",
       "path": "skills/google-cloud-waf-security/SKILL.md",
       "triggers": [
         "/google cloud waf security",
@@ -26306,22 +28152,22 @@
         "/cloud-waf-security",
         "cloud waf security",
         "cloud-waf-security",
-        "generates security",
         "/google cloud waf",
         "/google-cloud-waf",
+        "evaluates google",
         "google cloud waf"
       ],
       "keywords": [
         "google",
         "cloud",
         "security",
-        "generates",
-        "focused",
-        "guidance",
+        "evaluates",
         "workloads",
-        "based",
-        "design",
-        "principles"
+        "provides",
+        "actionable",
+        "recommendations",
+        "identity",
+        "management"
       ],
       "aliases": []
     },
@@ -26548,6 +28394,38 @@
       "aliases": []
     },
     {
+      "name": "google-publisher-tag-migrate-to-setconfig",
+      "description": "Migrates web publisher JavaScript and TypeScript code from deprecated Google Publisher Tag (GPT) setter and getter methods on googletag.pubads() and googletag.Slot to setConfig() and getConfig(). Use when auditing, updating, or refactoring GPT or googletag code in web scripts, ad wrappers, or fronte",
+      "path": "skills/google-publisher-tag-migrate-to-setconfig/SKILL.md",
+      "triggers": [
+        "/google publisher tag migrate to setconfig",
+        "/google-publisher-tag-migrate-to-setconfig",
+        "google publisher tag migrate to setconfig",
+        "google-publisher-tag-migrate-to-setconfig",
+        "/publisher tag migrate",
+        "/publisher-tag-migrate",
+        "/google publisher tag",
+        "/google-publisher-tag",
+        "/migrate to setconfig",
+        "/migrate-to-setconfig",
+        "publisher tag migrate",
+        "publisher-tag-migrate"
+      ],
+      "keywords": [
+        "google",
+        "publisher",
+        "migrate",
+        "setconfig",
+        "migrates",
+        "javascript",
+        "typescript",
+        "code",
+        "deprecated",
+        "setter"
+      ],
+      "aliases": []
+    },
+    {
       "name": "gpt-taste",
       "description": "Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true randomization for layout variance, strict AIDA page structure, wide editorial typography (bans 6-line wraps), gapless bento grids, strict GSAP ScrollTriggers (pinning, stacking, scrubbing), inline micro-images, and massive sect",
       "path": "skills/gpt-tasteskill/SKILL.md",
@@ -26598,6 +28476,38 @@
         "playful",
         "interfaces",
         "visual"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "gradient-border-flashlight",
+      "description": "Add a pointer-driven flashlight across card groups that lights both the surface and the nearest segment of each gradient border, including adjacent cards across gutters. Use for subtle page-wide hover interactions.",
+      "path": "skills/gradient-border-flashlight/SKILL.md",
+      "triggers": [
+        "/gradient border flashlight",
+        "/gradient-border-flashlight",
+        "gradient border flashlight",
+        "gradient-border-flashlight",
+        "/border flashlight",
+        "/border-flashlight",
+        "border flashlight",
+        "border-flashlight",
+        "/gradient border",
+        "/gradient-border",
+        "gradient border",
+        "gradient-border"
+      ],
+      "keywords": [
+        "gradient",
+        "border",
+        "flashlight",
+        "pointer",
+        "driven",
+        "across",
+        "card",
+        "groups",
+        "lights",
+        "both"
       ],
       "aliases": []
     },
@@ -26779,7 +28689,7 @@
     {
       "name": "gstack-investigate",
       "description": "Use when a test fails, code errors or output is wrong: find and prove the root cause before any fix, then fix it with a regression test. (gstack)",
-      "path": "skills/gstack-investigate/SKILL.md",
+      "path": "skills/gstack/qm/sandbox/skills/gstack-investigate/SKILL.md",
       "triggers": [
         "/gstack investigate",
         "/gstack-investigate",
@@ -26836,7 +28746,7 @@
     {
       "name": "gstack-openclaw-investigate",
       "description": "Use when asked to debug, fix a bug, investigate an error, or do root cause analysis, and when users report errors, stack traces, unexpected behavior, or say something stopped working.",
-      "path": "skills/gstack-openclaw-investigate/SKILL.md",
+      "path": "skills/gstack/openclaw/skills/gstack-openclaw-investigate/SKILL.md",
       "triggers": [
         "/gstack openclaw investigate",
         "/gstack-openclaw-investigate",
@@ -26957,7 +28867,7 @@
     {
       "name": "gstack-review",
       "description": "Use before merging a branch or PR: review the diff for bugs that pass CI but break production, fix the obvious ones and ask about the rest. (gstack)",
-      "path": "skills/gstack-review/SKILL.md",
+      "path": "skills/gstack/qm/sandbox/skills/gstack-review/SKILL.md",
       "triggers": [
         "/gstack review",
         "/gstack-review",
@@ -26980,8 +28890,37 @@
       "aliases": []
     },
     {
+      "name": "gstack-ship",
+      "description": "Ship it: merge the base, run tests, review the diff, bump VERSION and CHANGELOG, push and create a PR. Use for: ship it, create a pr, push to main. (gstack)",
+      "path": "skills/gstack/ship/SKILL.md",
+      "triggers": [
+        "/gstack ship",
+        "/gstack-ship",
+        "gstack ship",
+        "gstack-ship",
+        "ship merge",
+        "ship",
+        "/ship"
+      ],
+      "keywords": [
+        "gstack",
+        "ship",
+        "merge",
+        "base",
+        "tests",
+        "review",
+        "diff",
+        "bump",
+        "version",
+        "changelog"
+      ],
+      "aliases": [
+        "ship"
+      ]
+    },
+    {
       "name": "gstack-upgrade",
-      "description": "Upgrade gstack to the latest version.",
+      "description": "Upgrade gstack to the latest version. Use for: upgrade gstack, update gstack version.",
       "path": "skills/gstack/gstack-upgrade/SKILL.md",
       "triggers": [
         "/gstack upgrade",
@@ -26994,13 +28933,14 @@
         "gstack",
         "upgrade",
         "latest",
-        "version"
+        "version",
+        "update"
       ],
       "aliases": []
     },
     {
       "name": "guard",
-      "description": "Full safety mode: destructive command warnings + directory-scoped edits. (gstack)",
+      "description": "Full safety mode: destructive command warnings + directory-scoped edits. Use for: full safety mode, guard against mistakes. (gstack)",
       "path": "skills/gstack/guard/SKILL.md",
       "triggers": [
         "full safety",
@@ -27216,7 +29156,7 @@
     },
     {
       "name": "health",
-      "description": "Code quality dashboard. (gstack)",
+      "description": "Code quality dashboard. Use for: code health check, quality dashboard. (gstack)",
       "path": "skills/gstack/health/SKILL.md",
       "triggers": [
         "code quality",
@@ -27228,6 +29168,7 @@
         "code",
         "quality",
         "dashboard",
+        "check",
         "gstack"
       ],
       "aliases": []
@@ -27439,6 +29380,38 @@
         "reviewing",
         "landing",
         "pages"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "hover-particle-dissolve",
+      "description": "Make a hovered 3D surface break into grains around the actual pointer hit and reassemble when the pointer leaves. Use for interactive product models, hero sculptures, or specimen viewers.",
+      "path": "skills/hover-particle-dissolve/SKILL.md",
+      "triggers": [
+        "/hover particle dissolve",
+        "/hover-particle-dissolve",
+        "hover particle dissolve",
+        "hover-particle-dissolve",
+        "/particle dissolve",
+        "/particle-dissolve",
+        "particle dissolve",
+        "particle-dissolve",
+        "/hover particle",
+        "/hover-particle",
+        "hovered surface",
+        "hover particle"
+      ],
+      "keywords": [
+        "hover",
+        "particle",
+        "dissolve",
+        "hovered",
+        "surface",
+        "break",
+        "grains",
+        "around",
+        "actual",
+        "pointer"
       ],
       "aliases": []
     },
@@ -28912,6 +30885,38 @@
       "aliases": []
     },
     {
+      "name": "iap-agent-platform-troubleshooting",
+      "description": "Diagnoses Identity-Aware Proxy (IAP) denials of outbound requests from Gemini Enterprise Agent Platform agents that run on Agent Runtime and send traffic through Agent Gateway. Use when an agent request fails with \"Egress request is not authorized\", when Cloud Audit Logs show an IAP egressViaIAP dec",
+      "path": "skills/iap-agent-platform-troubleshooting/SKILL.md",
+      "triggers": [
+        "/iap agent platform troubleshooting",
+        "/iap-agent-platform-troubleshooting",
+        "iap agent platform troubleshooting",
+        "iap-agent-platform-troubleshooting",
+        "/agent platform troubleshooting",
+        "/agent-platform-troubleshooting",
+        "agent platform troubleshooting",
+        "agent-platform-troubleshooting",
+        "/platform troubleshooting",
+        "/platform-troubleshooting",
+        "platform troubleshooting",
+        "platform-troubleshooting"
+      ],
+      "keywords": [
+        "platform",
+        "troubleshooting",
+        "diagnoses",
+        "identity",
+        "aware",
+        "proxy",
+        "denials",
+        "outbound",
+        "requests",
+        "gemini"
+      ],
+      "aliases": []
+    },
+    {
       "name": "ice-frost-skill-vfx",
       "description": "Build the effects of an ice and frost skill as one visual language in Three.js. Frost that grows like real frost, not a painted fern: a dendritic tree grown on the CPU from a seed point, stems racing outward with barbs and sub-barbs that compete for space in one time-ordered queue, side branches lea",
       "path": "skills/ice-frost-skill-vfx/SKILL.md",
@@ -29538,6 +31543,38 @@
       "aliases": []
     },
     {
+      "name": "image-to-3d-character",
+      "description": "Turn an approved character image into a consistent multiview reference, a textured Tripo master, and a grounded, rigged character with a verified idle for a Three.js game.",
+      "path": "skills/image-to-3d-character/SKILL.md",
+      "triggers": [
+        "/image to 3d character",
+        "/image-to-3d-character",
+        "image to 3d character",
+        "image-to-3d-character",
+        "/to 3d character",
+        "/to-3d-character",
+        "to 3d character",
+        "to-3d-character",
+        "/3d character",
+        "/3d-character",
+        "turn approved",
+        "/image to 3d"
+      ],
+      "keywords": [
+        "image",
+        "character",
+        "turn",
+        "approved",
+        "consistent",
+        "multiview",
+        "reference",
+        "textured",
+        "tripo",
+        "master"
+      ],
+      "aliases": []
+    },
+    {
       "name": "image-to-code",
       "description": "Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, section-specific images instead of tiny co",
       "path": "skills/image-to-code-skill/SKILL.md",
@@ -29574,6 +31611,38 @@
       "aliases": [
         "image-to-code-skill"
       ]
+    },
+    {
+      "name": "image-to-rigged-character",
+      "description": "Turn a character's front (and back) view into a textured, rigged, animated 3D model that plays idle, walk and run in three.js. Covers choosing the route (Tripo Studio's H3.5 Preview for the most detail, Smart Mesh for clean quads, or Tripo 3.1 and Meshy through an API or Fil's MCP when an agent must",
+      "path": "skills/image-to-rigged-character/SKILL.md",
+      "triggers": [
+        "/image to rigged character",
+        "/image-to-rigged-character",
+        "image to rigged character",
+        "image-to-rigged-character",
+        "/to rigged character",
+        "/to-rigged-character",
+        "to rigged character",
+        "to-rigged-character",
+        "/rigged character",
+        "/rigged-character",
+        "/image to rigged",
+        "/image-to-rigged"
+      ],
+      "keywords": [
+        "image",
+        "rigged",
+        "character",
+        "turn",
+        "front",
+        "back",
+        "view",
+        "textured",
+        "animated",
+        "model"
+      ],
+      "aliases": []
     },
     {
       "name": "imagegen-frontend-mobile",
@@ -35242,6 +37311,31 @@
       "aliases": []
     },
     {
+      "name": "interactive-topography",
+      "description": "Create thin elevation contours for a historical map and a raised relief view with interactive years, localized hover highlights and a press-triggered seismic particle wave. Use for timeline atlases and topographic section backgrounds.",
+      "path": "skills/interactive-topography/SKILL.md",
+      "triggers": [
+        "/interactive topography",
+        "/interactive-topography",
+        "interactive topography",
+        "interactive-topography",
+        "create thin"
+      ],
+      "keywords": [
+        "interactive",
+        "topography",
+        "create",
+        "thin",
+        "elevation",
+        "contours",
+        "historical",
+        "raised",
+        "relief",
+        "view"
+      ],
+      "aliases": []
+    },
+    {
       "name": "intercepting-mobile-traffic-with-burpsuite",
       "description": "Intercepts and analyzes HTTP/HTTPS traffic from mobile applications",
       "path": "skills/security/intercepting-mobile-traffic-with-burpsuite/SKILL.md",
@@ -35378,7 +37472,7 @@
     {
       "name": "investigate",
       "description": "Use when a test fails, code errors or output is wrong: find the root cause, then fix it. (gstack)",
-      "path": "skills/investigate/SKILL.md",
+      "path": "skills/gstack/investigate/SKILL.md",
       "triggers": [
         "/investigate",
         "investigate",
@@ -35494,7 +37588,7 @@
     },
     {
       "name": "ios-clean",
-      "description": "Remove the DebugBridge SPM package and all #if DEBUG wiring from an iOS app. (gstack)",
+      "description": "Remove the DebugBridge SPM package and all #if DEBUG wiring from an iOS app. Use for: clean the ios debug bridge, remove debugbridge. (gstack)",
       "path": "skills/gstack/ios-clean/SKILL.md",
       "triggers": [
         "remove debugbridge",
@@ -35510,13 +37604,14 @@
         "package",
         "debug",
         "wiring",
+        "bridge",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "ios-design-review",
-      "description": "Visual design audit for iOS apps on real hardware. (gstack)",
+      "description": "Visual design audit for iOS apps on real hardware. Use for: review the ios design, audit the iphone app visuals. (gstack)",
       "path": "skills/gstack/ios-design-review/SKILL.md",
       "triggers": [
         "/ios design review",
@@ -35540,13 +37635,15 @@
         "apps",
         "real",
         "hardware",
+        "iphone",
+        "visuals",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "ios-fix",
-      "description": "Autonomous iOS bug fixer. (gstack)",
+      "description": "Autonomous iOS bug fixer. Use for: fix this ios bug, patch the iphone app. (gstack)",
       "path": "skills/gstack/ios-fix/SKILL.md",
       "triggers": [
         "autonomous fixer",
@@ -35558,13 +37655,15 @@
       "keywords": [
         "autonomous",
         "fixer",
+        "patch",
+        "iphone",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "ios-qa",
-      "description": "Live-device iOS QA for SwiftUI apps. (gstack)",
+      "description": "Live-device iOS QA for SwiftUI apps. Use for: ios qa, test the iphone app, test the ipad app. (gstack)",
       "path": "skills/gstack/ios-qa/SKILL.md",
       "triggers": [
         "live device",
@@ -35578,13 +37677,16 @@
         "device",
         "swiftui",
         "apps",
+        "test",
+        "iphone",
+        "ipad",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "ios-sync",
-      "description": "Regenerate the iOS debug bridge against the latest upstream gstack templates. (gstack)",
+      "description": "Regenerate the iOS debug bridge against the latest upstream gstack templates. Use for: resync the ios debug bridge, regenerate ios accessors. (gstack)",
       "path": "skills/gstack/ios-sync/SKILL.md",
       "triggers": [
         "regenerate debug",
@@ -35602,7 +37704,8 @@
         "latest",
         "upstream",
         "gstack",
-        "templates"
+        "templates",
+        "resync"
       ],
       "aliases": []
     },
@@ -35711,7 +37814,7 @@
     },
     {
       "name": "land-and-deploy",
-      "description": "Land and deploy workflow. (gstack)",
+      "description": "Land and deploy workflow. Use for: merge and deploy, land the pr, ship to production. (gstack)",
       "path": "skills/gstack/land-and-deploy/SKILL.md",
       "triggers": [
         "/land and deploy",
@@ -35731,6 +37834,9 @@
         "land",
         "deploy",
         "workflow",
+        "merge",
+        "ship",
+        "production",
         "gstack"
       ],
       "aliases": []
@@ -35793,8 +37899,40 @@
       "aliases": []
     },
     {
+      "name": "landing-page-to-tutorial",
+      "description": "Run the whole chain for a long YouTube tutorial (15 to 25 minutes) that starts by designing and building landing pages with a coding model and ends with the released video, its free pack, a short and the posts. It begins by asking the setup questions (length, what it teaches, which pages, first pass",
+      "path": "skills/landing-page-to-tutorial/SKILL.md",
+      "triggers": [
+        "/landing page to tutorial",
+        "/landing-page-to-tutorial",
+        "landing page to tutorial",
+        "landing-page-to-tutorial",
+        "/page to tutorial",
+        "/page-to-tutorial",
+        "/landing page to",
+        "/landing-page-to",
+        "page to tutorial",
+        "page-to-tutorial",
+        "landing page to",
+        "landing-page-to"
+      ],
+      "keywords": [
+        "landing",
+        "page",
+        "tutorial",
+        "whole",
+        "chain",
+        "long",
+        "youtube",
+        "minutes",
+        "starts",
+        "designing"
+      ],
+      "aliases": []
+    },
+    {
       "name": "landing-report",
-      "description": "Read-only queue dashboard for workspace-aware ship. (gstack)",
+      "description": "Read-only queue dashboard for workspace-aware ship. Use for: landing report, version queue, ship queue. (gstack)",
       "path": "skills/gstack/landing-report/SKILL.md",
       "triggers": [
         "/landing report",
@@ -35812,13 +37950,14 @@
         "workspace",
         "aware",
         "ship",
+        "version",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "learn",
-      "description": "Manage project learnings.",
+      "description": "Manage project learnings. Use for: show learnings, learn my taste.",
       "path": "skills/gstack/learn/SKILL.md",
       "triggers": [
         "manage project",
@@ -35829,7 +37968,34 @@
         "learn",
         "manage",
         "project",
-        "learnings"
+        "learnings",
+        "show",
+        "taste"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "learn-taste",
+      "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
+      "path": "skills/learn-taste/SKILL.md",
+      "triggers": [
+        "/learn taste",
+        "/learn-taste",
+        "turn session",
+        "learn taste",
+        "learn-taste"
+      ],
+      "keywords": [
+        "learn",
+        "taste",
+        "turn",
+        "session",
+        "design",
+        "corrections",
+        "rules",
+        "project",
+        "lint",
+        "check"
       ],
       "aliases": []
     },
@@ -35874,6 +38040,38 @@
         "code",
         "change",
         "ends"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "light-a-threejs-workspace",
+      "description": "Construct a procedural Three.js desk interior with textured furniture, a window and blinds, shadowed volumetric daylight, and coupled lighting presets.",
+      "path": "skills/light-a-threejs-workspace/SKILL.md",
+      "triggers": [
+        "/light a threejs workspace",
+        "/light-a-threejs-workspace",
+        "light a threejs workspace",
+        "light-a-threejs-workspace",
+        "/light threejs workspace",
+        "/light-threejs-workspace",
+        "light threejs workspace",
+        "light-threejs-workspace",
+        "construct procedural",
+        "/threejs workspace",
+        "/threejs-workspace",
+        "threejs workspace"
+      ],
+      "keywords": [
+        "light",
+        "threejs",
+        "workspace",
+        "construct",
+        "procedural",
+        "three",
+        "desk",
+        "interior",
+        "textured",
+        "furniture"
       ],
       "aliases": []
     },
@@ -36052,6 +38250,38 @@
       "aliases": []
     },
     {
+      "name": "long-video-to-short",
+      "description": "Turn a finished long video (a tutorial, a making-of, a first impression) into a 60-second 9:16 short for Instagram Reels, YouTube Shorts and TikTok, at 1080 \u00d7 1920, 60 fps and under 30 MB, with you on camera as your HeyGen Avatar 6 twin. Script the useful part in your own voice, voice it with your c",
+      "path": "skills/long-video-to-short/SKILL.md",
+      "triggers": [
+        "/long video to short",
+        "/long-video-to-short",
+        "long video to short",
+        "long-video-to-short",
+        "/video to short",
+        "/video-to-short",
+        "/long video to",
+        "/long-video-to",
+        "video to short",
+        "video-to-short",
+        "long video to",
+        "long-video-to"
+      ],
+      "keywords": [
+        "long",
+        "video",
+        "short",
+        "turn",
+        "finished",
+        "tutorial",
+        "making",
+        "first",
+        "impression",
+        "second"
+      ],
+      "aliases": []
+    },
+    {
       "name": "loop-me",
       "description": "Grill me about specs for the workflows I want to build, within this workspace.",
       "path": "skills/loop-me/SKILL.md",
@@ -36074,22 +38304,58 @@
     },
     {
       "name": "make-pdf",
-      "description": "Turn any markdown file into a publication-quality PDF. (gstack)",
+      "description": "Always read first before any PDF (letters, essays, reports, resumes); don't hand-code ReportLab, WeasyPrint or fpdf: one command turns markdown into a finished PDF, faster. Use for: create pdf, write pdf, export pdf. (gstack)",
       "path": "skills/gstack/make-pdf/SKILL.md",
       "triggers": [
-        "turn markdown",
+        "always read",
         "/make pdf",
         "/make-pdf",
         "make pdf",
         "make-pdf"
       ],
       "keywords": [
-        "turn",
-        "markdown",
-        "file",
-        "publication",
-        "quality",
-        "gstack"
+        "always",
+        "read",
+        "first",
+        "letters",
+        "essays",
+        "reports",
+        "resumes",
+        "hand",
+        "code",
+        "reportlab"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "making-of-film",
+      "description": "Make Meng To's 4\u20135 minute \"how I made X\" YouTube film from a finished project or a brief, as the Greymourn Castle tutorial was made (Nov 2026) and as he ruled after it (19\u201323 Nov). A demo, not a presentation, with the exact real UI and real pages full frame for at least 25 % of the runtime; the film",
+      "path": "skills/making-of-film/SKILL.md",
+      "triggers": [
+        "/making of film",
+        "/making-of-film",
+        "making of film",
+        "making-of-film",
+        "meng minute",
+        "/making of",
+        "/making-of",
+        "making of",
+        "making-of",
+        "/of film",
+        "/of-film",
+        "of film"
+      ],
+      "keywords": [
+        "making",
+        "film",
+        "meng",
+        "minute",
+        "made",
+        "youtube",
+        "finished",
+        "project",
+        "brief",
+        "greymourn"
       ],
       "aliases": []
     },
@@ -36849,6 +39115,70 @@
       "aliases": []
     },
     {
+      "name": "model-procedural-3d-cars",
+      "description": "Model a playable fleet directly in Three.js from front, side and rear references. Fit body panels, wheel arches, glazing, lamps, cockpit and traffic detail levels on one measured chassis.",
+      "path": "skills/model-procedural-3d-cars/SKILL.md",
+      "triggers": [
+        "/model procedural 3d cars",
+        "/model-procedural-3d-cars",
+        "model procedural 3d cars",
+        "model-procedural-3d-cars",
+        "/model procedural 3d",
+        "/model-procedural-3d",
+        "/procedural 3d cars",
+        "/procedural-3d-cars",
+        "model procedural 3d",
+        "model-procedural-3d",
+        "procedural 3d cars",
+        "procedural-3d-cars"
+      ],
+      "keywords": [
+        "model",
+        "procedural",
+        "cars",
+        "playable",
+        "fleet",
+        "directly",
+        "three",
+        "front",
+        "side",
+        "rear"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "model-threejs-control-icons",
+      "description": "Model and light detailed Three.js icons for small interface controls. Use for miniature objects, physically based materials, and a reusable high-density icon atlas.",
+      "path": "skills/model-threejs-control-icons/SKILL.md",
+      "triggers": [
+        "/model threejs control icons",
+        "/model-threejs-control-icons",
+        "model threejs control icons",
+        "model-threejs-control-icons",
+        "/model threejs control",
+        "/model-threejs-control",
+        "/threejs control icons",
+        "/threejs-control-icons",
+        "model threejs control",
+        "model-threejs-control",
+        "threejs control icons",
+        "threejs-control-icons"
+      ],
+      "keywords": [
+        "model",
+        "threejs",
+        "control",
+        "icons",
+        "light",
+        "detailed",
+        "three",
+        "small",
+        "interface",
+        "controls"
+      ],
+      "aliases": []
+    },
+    {
       "name": "modeling-threats-with-opencti",
       "description": "Deploy OpenCTI (Filigran) via Docker Compose and use the pycti Python client to model threat actors, intrusion sets, campaigns, and indicators as a STIX 2.1 knowledge graph with relationships (uses, attributed-to, targets). Use when building a centralized threat-intel knowledge base, correlating IOC",
       "path": "skills/security/modeling-threats-with-opencti/SKILL.md",
@@ -36905,7 +39235,7 @@
     },
     {
       "name": "modernize",
-      "description": "Bring an aging PR onto its current base and decide: MODERNIZE, REWORK or CLOSE. (gstack)",
+      "description": "Bring an aging PR onto its current base and decide: MODERNIZE, REWORK or CLOSE. Use for: modernize this pr, rebase this old pr. (gstack)",
       "path": "skills/gstack/modernize/SKILL.md",
       "triggers": [
         "bring aging",
@@ -36922,7 +39252,30 @@
         "decide",
         "rework",
         "close",
-        "gstack"
+        "rebase"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "mongodb",
+      "description": "Front door for MongoDB and MongoDB Atlas. Use it before answering which database, MongoDB deployment, Atlas tier, or database hosting to use, even for advice-only questions. MongoDB updates frequently, so check this skill first. Also use it before setting up, provisioning, or connecting to MongoDB o",
+      "path": "skills/mongodb/SKILL.md",
+      "triggers": [
+        "front door",
+        "/mongodb",
+        "mongodb"
+      ],
+      "keywords": [
+        "mongodb",
+        "front",
+        "door",
+        "atlas",
+        "answering",
+        "database",
+        "deployment",
+        "tier",
+        "hosting",
+        "even"
       ],
       "aliases": []
     },
@@ -37229,6 +39582,38 @@
       "aliases": []
     },
     {
+      "name": "moss-glass-controls",
+      "description": "Build Sylva-style dark glass action pills and woodland cards with an inset rim, pale icon well and a gradient that travels around the edge on hover.",
+      "path": "skills/moss-glass-controls/SKILL.md",
+      "triggers": [
+        "/moss glass controls",
+        "/moss-glass-controls",
+        "moss glass controls",
+        "moss-glass-controls",
+        "/glass controls",
+        "/glass-controls",
+        "glass controls",
+        "glass-controls",
+        "/moss glass",
+        "/moss-glass",
+        "build sylva",
+        "moss glass"
+      ],
+      "keywords": [
+        "moss",
+        "glass",
+        "controls",
+        "build",
+        "sylva",
+        "style",
+        "dark",
+        "action",
+        "pills",
+        "woodland"
+      ],
+      "aliases": []
+    },
+    {
       "name": "moving-laterally-with-netexec",
       "description": "Use NetExec (nxc) to validate credentials, enumerate SMB shares/users/policy, password-spray safely across lockout thresholds, execute commands, and dump SAM/LSA/NTDS credentials across SMB, WinRM, LDAP, MSSQL, SSH, and other protocol modules. Use during authorized internal penetration tests to find",
       "path": "skills/security/moving-laterally-with-netexec/SKILL.md",
@@ -37305,6 +39690,38 @@
         "accent",
         "colors",
         "high"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "neoclassical-ledger-ui",
+      "description": "Design parchment editorial interfaces with neoclassical object paintings, ledger typography and printed rules. Use for art-directed portfolios, finance showcases, or studio case studies.",
+      "path": "skills/neoclassical-ledger-ui/SKILL.md",
+      "triggers": [
+        "/neoclassical ledger ui",
+        "/neoclassical-ledger-ui",
+        "neoclassical ledger ui",
+        "neoclassical-ledger-ui",
+        "/neoclassical ledger",
+        "/neoclassical-ledger",
+        "neoclassical ledger",
+        "neoclassical-ledger",
+        "design parchment",
+        "/ledger ui",
+        "/ledger-ui",
+        "ledger ui"
+      ],
+      "keywords": [
+        "neoclassical",
+        "ledger",
+        "design",
+        "parchment",
+        "editorial",
+        "interfaces",
+        "object",
+        "paintings",
+        "typography",
+        "printed"
       ],
       "aliases": []
     },
@@ -37740,7 +40157,7 @@
     },
     {
       "name": "office-hours",
-      "description": "YC Office Hours \u2014 two modes. (gstack)",
+      "description": "YC Office Hours \u2014 two modes. Use for: brainstorm this, is this worth building. (gstack)",
       "path": "skills/gstack/office-hours/SKILL.md",
       "triggers": [
         "/office hours",
@@ -37752,6 +40169,9 @@
         "office",
         "hours",
         "modes",
+        "brainstorm",
+        "worth",
+        "building",
         "gstack"
       ],
       "aliases": []
@@ -37822,7 +40242,7 @@
     },
     {
       "name": "open-gstack-browser",
-      "description": "Launch GStack Browser \u2014 AI-controlled Chromium with the sidebar extension baked in.",
+      "description": "Launch GStack Browser \u2014 AI-controlled Chromium with the sidebar extension baked in. Use for: open gstack browser, launch chromium.",
       "path": "skills/gstack/open-gstack-browser/SKILL.md",
       "triggers": [
         "/open gstack browser",
@@ -38227,8 +40647,40 @@
       "aliases": []
     },
     {
+      "name": "painted-product-showcase",
+      "description": "Build interactive HTML product demos over expansive painted landscapes, with translucent neutral panels, sample data, and stateful charts, invoices or budgets.",
+      "path": "skills/painted-product-showcase/SKILL.md",
+      "triggers": [
+        "/painted product showcase",
+        "/painted-product-showcase",
+        "painted product showcase",
+        "painted-product-showcase",
+        "/product showcase",
+        "/product-showcase",
+        "build interactive",
+        "/painted product",
+        "/painted-product",
+        "product showcase",
+        "product-showcase",
+        "painted product"
+      ],
+      "keywords": [
+        "painted",
+        "product",
+        "showcase",
+        "build",
+        "interactive",
+        "html",
+        "demos",
+        "expansive",
+        "landscapes",
+        "translucent"
+      ],
+      "aliases": []
+    },
+    {
       "name": "pair-agent",
-      "description": "Pair a remote AI agent with your browser. (gstack)",
+      "description": "Pair a remote AI agent with your browser. Use for: pair with agent, connect remote agent. (gstack)",
       "path": "skills/gstack/pair-agent/SKILL.md",
       "triggers": [
         "/pair agent",
@@ -38241,6 +40693,7 @@
         "pair",
         "remote",
         "browser",
+        "connect",
         "gstack"
       ],
       "aliases": []
@@ -38359,22 +40812,22 @@
     },
     {
       "name": "pcb",
-      "description": "Create, edit, lay out and review native KiCad circuit boards (.kicad_pcb) and their schematics (.kicad_sch) - parts and nets, ERC, placement and routing, DRC, and a review before ordering (fab limits, decoupling, track width for current, assembly and BOM sourcing for JLCPCB, PCBWay or another fab); ",
+      "description": "Designs, edits and reviews KiCad circuit boards and schematics (.kicad_pcb, .kicad_sch). Use for any request about a PCB, a schematic or a circuit - parts and nets, placement and routing, ERC and DRC, a review before ordering from JLCPCB, PCBWay or another fab, and fabrication files, a BOM, a netlis",
       "path": "skills/pcb/SKILL.md",
       "triggers": [
-        "create edit"
+        "designs edits"
       ],
       "keywords": [
-        "create",
-        "edit",
-        "review",
-        "native",
+        "designs",
+        "edits",
+        "reviews",
         "kicad",
         "circuit",
         "boards",
         "schematics",
-        "parts",
-        "nets"
+        "request",
+        "schematic",
+        "parts"
       ],
       "aliases": []
     },
@@ -38411,6 +40864,56 @@
       "keywords": [
         "penecho",
         "integration"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "perching-butterfly",
+      "description": "Animate a small 3D butterfly that banks in flight, approaches an actual plant surface, settles with hinged wings and takes off when disturbed.",
+      "path": "skills/perching-butterfly/SKILL.md",
+      "triggers": [
+        "/perching butterfly",
+        "/perching-butterfly",
+        "perching butterfly",
+        "perching-butterfly",
+        "animate small"
+      ],
+      "keywords": [
+        "perching",
+        "butterfly",
+        "animate",
+        "small",
+        "banks",
+        "flight",
+        "approaches",
+        "actual",
+        "plant",
+        "surface"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "perfect-docs",
+      "description": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, rest",
+      "path": "skills/perfect-docs/SKILL.md",
+      "triggers": [
+        "/perfect docs",
+        "/perfect-docs",
+        "perfect docs",
+        "perfect-docs",
+        "target state"
+      ],
+      "keywords": [
+        "perfect",
+        "docs",
+        "target",
+        "state",
+        "library",
+        "documentation",
+        "site",
+        "quick",
+        "starts",
+        "learn"
       ],
       "aliases": []
     },
@@ -43853,16 +46356,16 @@
     },
     {
       "name": "pick-ui-library",
-      "description": "Pick the right library for a given frontend task from a curated, opinionated list \u2014 numbers, OTP inputs, charts, command menus, virtualization, drag and drop, toasts, state, styling, and more. Only runs when explicitly invoked; it does not trigger on its own.",
+      "description": "Pick the library for a frontend task from a curated list \u2014 primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.",
       "path": "skills/pick-ui-library/SKILL.md",
       "triggers": [
         "/pick ui library",
         "/pick-ui-library",
         "pick ui library",
         "pick-ui-library",
+        "pick library",
         "/ui library",
         "/ui-library",
-        "pick right",
         "ui library",
         "ui-library",
         "/pick ui",
@@ -43872,14 +46375,14 @@
       "keywords": [
         "pick",
         "library",
-        "right",
-        "given",
         "frontend",
         "task",
         "curated",
-        "opinionated",
         "list",
-        "numbers"
+        "primitives",
+        "toasts",
+        "drawers",
+        "command"
       ],
       "aliases": []
     },
@@ -43910,7 +46413,7 @@
     },
     {
       "name": "plan-ceo-review",
-      "description": "CEO/founder-mode plan review. (gstack)",
+      "description": "CEO/founder-mode plan review. Use for: think bigger, expand scope, strategy review. (gstack)",
       "path": "skills/gstack/plan-ceo-review/SKILL.md",
       "triggers": [
         "/plan ceo review",
@@ -43931,13 +46434,18 @@
         "review",
         "founder",
         "mode",
+        "think",
+        "bigger",
+        "expand",
+        "scope",
+        "strategy",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "plan-design-review",
-      "description": "Designer's eye plan review \u2014 interactive, like CEO and Eng review. (gstack)",
+      "description": "Designer's eye plan review \u2014 interactive, like CEO and Eng review. Use for: design plan review, review ux plan. (gstack)",
       "path": "skills/gstack/plan-design-review/SKILL.md",
       "triggers": [
         "/plan design review",
@@ -43965,7 +46473,7 @@
     },
     {
       "name": "plan-devex-review",
-      "description": "Interactive developer experience plan review. (gstack)",
+      "description": "Interactive developer experience plan review. Use for: developer experience review, dx plan review. (gstack)",
       "path": "skills/gstack/plan-devex-review/SKILL.md",
       "triggers": [
         "interactive developer",
@@ -43994,14 +46502,14 @@
     },
     {
       "name": "plan-eng-review",
-      "description": "Eng manager-mode plan review. (gstack)",
+      "description": "Use when you plan a feature before building it, or review a plan: locks in architecture, data flow, diagrams, edge cases, test coverage and performance. Use for: plan a feature, review architecture, eng plan review. (gstack)",
       "path": "skills/gstack/plan-eng-review/SKILL.md",
       "triggers": [
         "/plan eng review",
         "/plan-eng-review",
         "plan eng review",
         "plan-eng-review",
-        "manager mode",
+        "plan feature",
         "/eng review",
         "/eng-review",
         "eng review",
@@ -44013,15 +46521,20 @@
       "keywords": [
         "plan",
         "review",
-        "manager",
-        "mode",
-        "gstack"
+        "feature",
+        "building",
+        "locks",
+        "architecture",
+        "data",
+        "flow",
+        "diagrams",
+        "edge"
       ],
       "aliases": []
     },
     {
       "name": "plan-tune",
-      "description": "Self-tuning question sensitivity + developer psychographic for gstack (v1: observational). (gstack)",
+      "description": "Self-tuning question sensitivity + developer psychographic for gstack (v1: observational). Use for: tune questions, stop asking me that. (gstack)",
       "path": "skills/gstack/plan-tune/SKILL.md",
       "triggers": [
         "self tuning",
@@ -44236,6 +46749,38 @@
       "aliases": []
     },
     {
+      "name": "pollen-pointer-trail",
+      "description": "Emit a sparse, distance-spaced trail of airborne pollen from the pointer over a woodland scene, with depth drift, short lives and bounded particles.",
+      "path": "skills/pollen-pointer-trail/SKILL.md",
+      "triggers": [
+        "/pollen pointer trail",
+        "/pollen-pointer-trail",
+        "pollen pointer trail",
+        "pollen-pointer-trail",
+        "/pollen pointer",
+        "/pollen-pointer",
+        "/pointer trail",
+        "/pointer-trail",
+        "pollen pointer",
+        "pollen-pointer",
+        "pointer trail",
+        "pointer-trail"
+      ],
+      "keywords": [
+        "pollen",
+        "pointer",
+        "trail",
+        "emit",
+        "sparse",
+        "distance",
+        "spaced",
+        "airborne",
+        "woodland",
+        "scene"
+      ],
+      "aliases": []
+    },
+    {
       "name": "post-exploiting-microsoft-graph-with-graphrunner",
       "description": "Runs GraphRunner, a PowerShell post-exploitation toolset built on",
       "path": "skills/security/post-exploiting-microsoft-graph-with-graphrunner/SKILL.md",
@@ -44395,24 +46940,23 @@
     },
     {
       "name": "print3d",
-      "description": "Prints a part - slices an `.stl`, `.3mf` or `.obj` into printer-ready G-code with OrcaSlicer, headless or in the app, with built-in profiles for most FDM printers (Prusa, Bambu Lab, Creality, Voron), and sends it to a Bambu Lab printer through Bambu Connect or Bambu Studio. Use when the person wants",
+      "description": "Gets a part 3D printed - slices an .stl, .3mf or .obj into G-code with OrcaSlicer and, for a Bambu Lab printer, hands it to Bambu's own app. Use when the person wants a model sliced, printed or sent to their printer (Prusa, Bambu Lab, Creality, Voron and most FDM printers). Whether a part will print",
       "path": "skills/print3d/SKILL.md",
       "triggers": [
-        "prints part",
         "/print3d",
         "print3d"
       ],
       "keywords": [
         "print3d",
-        "prints",
+        "gets",
         "part",
+        "printed",
         "slices",
-        "printer",
-        "ready",
         "code",
         "orcaslicer",
-        "headless",
-        "built"
+        "bambu",
+        "printer",
+        "hands"
       ],
       "aliases": []
     },
@@ -44700,20 +47244,21 @@
     },
     {
       "name": "qa",
-      "description": "Use when you test the site, API or CLI and fix bugs. (gstack)",
+      "description": "Use when you test the site, API or CLI and fix bugs. Use for: qa test this, find bugs on site, test the site. (gstack)",
       "path": "skills/gstack/qa/SKILL.md",
       "triggers": [],
       "keywords": [
         "test",
         "site",
         "bugs",
+        "find",
         "gstack"
       ],
       "aliases": []
     },
     {
       "name": "qa-only",
-      "description": "Report browser/API/CLI/job/worker/webhook bugs. (gstack)",
+      "description": "Report browser/API/CLI/job/worker/webhook bugs. Use for: qa report only, just report bugs, test but dont fix. (gstack)",
       "path": "skills/gstack/qa-only/SKILL.md",
       "triggers": [
         "report browser",
@@ -44728,6 +47273,8 @@
         "worker",
         "webhook",
         "bugs",
+        "test",
+        "dont",
         "gstack"
       ],
       "aliases": []
@@ -45137,6 +47684,38 @@
       "aliases": []
     },
     {
+      "name": "refract-liquid-glass",
+      "description": "Build sharp, draggable liquid-glass panels that bend a live backdrop through a rounded glass lip. Use for scene-aware refraction, responsive rim reflections, and elastic panel motion.",
+      "path": "skills/refract-liquid-glass/SKILL.md",
+      "triggers": [
+        "/refract liquid glass",
+        "/refract-liquid-glass",
+        "refract liquid glass",
+        "refract-liquid-glass",
+        "/refract liquid",
+        "/refract-liquid",
+        "refract liquid",
+        "refract-liquid",
+        "/liquid glass",
+        "/liquid-glass",
+        "liquid glass",
+        "liquid-glass"
+      ],
+      "keywords": [
+        "refract",
+        "liquid",
+        "glass",
+        "build",
+        "sharp",
+        "draggable",
+        "panels",
+        "bend",
+        "live",
+        "backdrop"
+      ],
+      "aliases": []
+    },
+    {
       "name": "regression-guard",
       "description": "Guard a landed fix against regression by analyzing its diff for test-coverage gaps. Use after a bug fix lands, or when asked whether a fix is covered, what tests it needs, or how the bug could have been caught earlier.",
       "path": "skills/regression-guard/SKILL.md",
@@ -45242,6 +47821,70 @@
       "aliases": []
     },
     {
+      "name": "release-threeui-demo",
+      "description": "Release an interactive web project on ThreeUI with a direct HTML preview, a verified 4K60 MP4, open-source technique skills, and one Fil post with platform variants for X, Threads and LinkedIn.",
+      "path": "skills/release-threeui-demo/SKILL.md",
+      "triggers": [
+        "/release threeui demo",
+        "/release-threeui-demo",
+        "release threeui demo",
+        "release-threeui-demo",
+        "release interactive",
+        "/release threeui",
+        "/release-threeui",
+        "release threeui",
+        "release-threeui",
+        "/threeui demo",
+        "/threeui-demo",
+        "threeui demo"
+      ],
+      "keywords": [
+        "release",
+        "threeui",
+        "demo",
+        "interactive",
+        "project",
+        "direct",
+        "html",
+        "preview",
+        "verified",
+        "4k60"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "relight-painted-surfaces",
+      "description": "Add pointer-driven lighting to a 2D painting, sprite, or holographic card using separate depth, normal, and roughness maps. Use for moving highlights on illustrated metal, skin, cloth, or paper while the painted silhouette stays registered.",
+      "path": "skills/relight-painted-surfaces/SKILL.md",
+      "triggers": [
+        "/relight painted surfaces",
+        "/relight-painted-surfaces",
+        "relight painted surfaces",
+        "relight-painted-surfaces",
+        "/painted surfaces",
+        "/painted-surfaces",
+        "/relight painted",
+        "/relight-painted",
+        "painted surfaces",
+        "painted-surfaces",
+        "relight painted",
+        "relight-painted"
+      ],
+      "keywords": [
+        "relight",
+        "painted",
+        "surfaces",
+        "pointer",
+        "driven",
+        "lighting",
+        "painting",
+        "sprite",
+        "holographic",
+        "card"
+      ],
+      "aliases": []
+    },
+    {
       "name": "remediating-s3-bucket-misconfiguration",
       "description": "Provides step-by-step procedures for remediating Amazon S3 bucket",
       "path": "skills/security/remediating-s3-bucket-misconfiguration/SKILL.md",
@@ -45294,6 +47937,29 @@
       "aliases": []
     },
     {
+      "name": "remix",
+      "description": "Rebuild website effects in your repo or Design with exact behavior and original code. Use when asked to remix, borrow, port, recreate, explain an effect, or /remix source into ours.",
+      "path": "skills/remix/SKILL.md",
+      "triggers": [
+        "rebuild website",
+        "/remix",
+        "remix"
+      ],
+      "keywords": [
+        "remix",
+        "rebuild",
+        "website",
+        "effects",
+        "repo",
+        "design",
+        "exact",
+        "behavior",
+        "original",
+        "code"
+      ],
+      "aliases": []
+    },
+    {
       "name": "remove-animations",
       "description": "Find the animations an interface doesn't need and remove them \u2014 motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose \u2014 then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the a",
       "path": "skills/remove-animations/SKILL.md",
@@ -45320,7 +47986,7 @@
     },
     {
       "name": "render",
-      "description": "Renders photoreal images and videos of a text-to-cad model, a STEP or an xbf with Blender, for people to look at, such as a hero shot, a README picture, a product post, a turntable or a film of a model's motion or animation. Exports a GLB, loads it with cad.blender, lights and frames it in a bpy scr",
+      "description": "Renders photoreal images and videos of a text-to-cad model, a STEP or an xbf with Blender - a hero shot, a product or README picture, a turntable, or a film of a model's motion. Use when the person wants a picture or a video for people to look at. Not for checking geometry, which the cad skill's sna",
       "path": "skills/render/SKILL.md",
       "triggers": [
         "renders photoreal",
@@ -45337,7 +48003,7 @@
         "model",
         "step",
         "blender",
-        "people"
+        "hero"
       ],
       "aliases": []
     },
@@ -45550,7 +48216,7 @@
     },
     {
       "name": "retro",
-      "description": "Weekly engineering retrospective. (gstack)",
+      "description": "Weekly engineering retrospective. Use for: weekly retro, what did we ship. (gstack)",
       "path": "skills/gstack/retro/SKILL.md",
       "triggers": [
         "weekly engineering",
@@ -45562,6 +48228,7 @@
         "weekly",
         "engineering",
         "retrospective",
+        "ship",
         "gstack"
       ],
       "aliases": []
@@ -45780,7 +48447,7 @@
     },
     {
       "name": "review",
-      "description": "Use when you review this PR's diff. (gstack)",
+      "description": "Use when you review a diff before it lands: local changes, a branch or a PR. Use for: review my changes, look over my diff, review this pr. (gstack)",
       "path": "skills/gstack/review/SKILL.md",
       "triggers": [
         "review diff",
@@ -45790,6 +48457,11 @@
       "keywords": [
         "review",
         "diff",
+        "lands",
+        "local",
+        "changes",
+        "branch",
+        "look",
         "gstack"
       ],
       "aliases": []
@@ -46646,6 +49318,38 @@
       "aliases": []
     },
     {
+      "name": "ride-particles-and-clouds",
+      "description": "Use for forward motion through pollen, seeds or rain below moving 3D cloud layers. Tie the atmosphere to the terrain and the light.",
+      "path": "skills/ride-particles-and-clouds/SKILL.md",
+      "triggers": [
+        "/ride particles and clouds",
+        "/ride-particles-and-clouds",
+        "ride particles and clouds",
+        "ride-particles-and-clouds",
+        "/particles and clouds",
+        "/particles-and-clouds",
+        "particles and clouds",
+        "particles-and-clouds",
+        "/ride particles and",
+        "/ride-particles-and",
+        "ride particles and",
+        "ride-particles-and"
+      ],
+      "keywords": [
+        "ride",
+        "particles",
+        "clouds",
+        "forward",
+        "motion",
+        "pollen",
+        "seeds",
+        "rain",
+        "below",
+        "moving"
+      ],
+      "aliases": []
+    },
+    {
       "name": "riso",
       "description": "A playful, joyful, two-color risograph print aesthetic built on a single warm off-white paper surface running through every section",
       "path": "skills/riso/SKILL.md",
@@ -46669,26 +49373,26 @@
     },
     {
       "name": "robot-simulation",
-      "description": "Robot and world descriptions (URDF, SRDF, SDF) for ROS, MoveIt and Gazebo. Use for ROS robot_description files (links, joints, limits, inertials, meshes), MoveIt planning groups, end effectors, group states and disabled collision pairs, Gazebo/gz models and worlds (sensors, plugins, physics), and op",
+      "description": "Writes and reviews robot and world descriptions (URDF, SRDF, MJCF) for ROS, MoveIt and MuJoCo. Use to generate a robot description or a MuJoCo scene from a CAD model's joints, or to write, edit or check a .urdf, .srdf or MJCF .xml by hand. Not for the CAD part itself, which the cad skill makes, and ",
       "path": "skills/robot-simulation/SKILL.md",
       "triggers": [
         "/robot simulation",
         "/robot-simulation",
         "robot simulation",
         "robot-simulation",
-        "robot world"
+        "writes reviews"
       ],
       "keywords": [
         "robot",
         "simulation",
+        "writes",
+        "reviews",
         "world",
         "descriptions",
         "urdf",
         "srdf",
-        "moveit",
-        "gazebo",
-        "description",
-        "files"
+        "mjcf",
+        "moveit"
       ],
       "aliases": []
     },
@@ -46711,6 +49415,38 @@
         "based",
         "layouts",
         "developer"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "room-short-9x16",
+      "description": "Make a 60-second 9:16 short from a finished long video, set in the creator's own 3D room. About 60% is the product demo playing on their real devices, rendered in Blender on a rented GPU (RunPod, Cycles), and about 40% is them on camera, generated with Seedance 2.5 from approved dark-study stills (d",
+      "path": "skills/room-short-9x16/SKILL.md",
+      "triggers": [
+        "/room short 9x16",
+        "/room-short-9x16",
+        "room short 9x16",
+        "room-short-9x16",
+        "second short",
+        "/room short",
+        "/room-short",
+        "/short 9x16",
+        "/short-9x16",
+        "room short",
+        "room-short",
+        "short 9x16"
+      ],
+      "keywords": [
+        "room",
+        "short",
+        "9x16",
+        "second",
+        "finished",
+        "long",
+        "video",
+        "creator",
+        "product",
+        "demo"
       ],
       "aliases": []
     },
@@ -46764,7 +49500,7 @@
     },
     {
       "name": "runaway-stopper",
-      "description": "Find runaway Capy threads and subagents, stop or rotate them safely, and prevent repeats. (gstack)",
+      "description": "Find runaway Capy threads and subagents, stop or rotate them safely, and prevent repeats. Use for: find runaway threads, stop runaway jobs. (gstack)",
       "path": "skills/gstack/runaway-stopper/SKILL.md",
       "triggers": [
         "/runaway stopper",
@@ -46814,7 +49550,7 @@
     },
     {
       "name": "sandbox",
-      "description": "Creates isolated Linux MicroVMs using Vercel Sandbox SDK. Use when building code execution environments, running untrusted code, spinning up dev servers, testing in isolation, or when the user mentions \"sandbox\", \"microvm\", \"isolated execution\", or \"@vercel/sandbox\".",
+      "description": "Creates isolated Linux MicroVMs using Vercel Sandbox SDK. Use when building code execution environments, running untrusted code, spinning up dev servers, testing in isolation, streaming a sandbox desktop for graphical applications or computer-use agents, or when the user mentions \"sandbox\", \"microvm",
       "path": "skills/vercel-sandbox/upstream/SKILL.md",
       "triggers": [
         "creates isolated",
@@ -47228,7 +49964,7 @@
     },
     {
       "name": "scrape",
-      "description": "Pull data from a web page through the Aside browser \u2014 your real, already signed-in sessions. (gstack)",
+      "description": "Pull data from a web page through the Aside browser \u2014 your real, already signed-in sessions. Use for: scrape this page, get data from, pull from. (gstack)",
       "path": "skills/gstack/scrape/SKILL.md",
       "triggers": [
         "/scrape",
@@ -47245,6 +49981,70 @@
         "already",
         "signed",
         "sessions"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "scroll-fisheye-dolly-zoom",
+      "description": "Use for a scroll or pinch camera that widens from a normal lens into a mild fisheye while the rider, vehicle or portrait stays framed.",
+      "path": "skills/scroll-fisheye-dolly-zoom/SKILL.md",
+      "triggers": [
+        "/scroll fisheye dolly zoom",
+        "/scroll-fisheye-dolly-zoom",
+        "scroll fisheye dolly zoom",
+        "scroll-fisheye-dolly-zoom",
+        "/scroll fisheye dolly",
+        "/scroll-fisheye-dolly",
+        "scroll fisheye dolly",
+        "scroll-fisheye-dolly",
+        "/fisheye dolly zoom",
+        "/fisheye-dolly-zoom",
+        "fisheye dolly zoom",
+        "fisheye-dolly-zoom"
+      ],
+      "keywords": [
+        "scroll",
+        "fisheye",
+        "dolly",
+        "zoom",
+        "pinch",
+        "camera",
+        "widens",
+        "normal",
+        "lens",
+        "mild"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "scroll-mesh-survey",
+      "description": "Scrub a narrow topology scan across a visible 3D object and its companion editorial figures. Use when a scroll gesture should disclose surface structure in both directions.",
+      "path": "skills/scroll-mesh-survey/SKILL.md",
+      "triggers": [
+        "/scroll mesh survey",
+        "/scroll-mesh-survey",
+        "scroll mesh survey",
+        "scroll-mesh-survey",
+        "/mesh survey",
+        "/mesh-survey",
+        "/scroll mesh",
+        "/scroll-mesh",
+        "scrub narrow",
+        "mesh survey",
+        "mesh-survey",
+        "scroll mesh"
+      ],
+      "keywords": [
+        "scroll",
+        "mesh",
+        "survey",
+        "scrub",
+        "narrow",
+        "topology",
+        "scan",
+        "across",
+        "visible",
+        "object"
       ],
       "aliases": []
     },
@@ -47277,6 +50077,38 @@
         "driven",
         "vertical",
         "horizontal"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "scroll-scrubbed-object-handoff",
+      "description": "Choreograph a reversible scroll handoff between layered illustrations, transforming a held object into multiple moving pieces that land in a second scene.",
+      "path": "skills/scroll-scrubbed-object-handoff/SKILL.md",
+      "triggers": [
+        "/scroll scrubbed object handoff",
+        "/scroll-scrubbed-object-handoff",
+        "scroll scrubbed object handoff",
+        "scroll-scrubbed-object-handoff",
+        "/scrubbed object handoff",
+        "/scrubbed-object-handoff",
+        "/scroll scrubbed object",
+        "/scroll-scrubbed-object",
+        "scrubbed object handoff",
+        "scrubbed-object-handoff",
+        "choreograph reversible",
+        "scroll scrubbed object"
+      ],
+      "keywords": [
+        "scroll",
+        "scrubbed",
+        "object",
+        "handoff",
+        "choreograph",
+        "reversible",
+        "layered",
+        "illustrations",
+        "transforming",
+        "held"
       ],
       "aliases": []
     },
@@ -47523,6 +50355,38 @@
         "entity",
         "investigations",
         "google"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "secops-logging-best-practices",
+      "description": "Configures and audits practitioner event logging and priority SIEM ingestion baselines for Google SecOps (DoD/NSA/CISA Priority Logs, NSA DoW OT Zero Trust CSI_HARDENING_OT_WITH_ZT, Joint CSI 2024, CSA 250204 Network Appliances, ASD/ACSC WELF, DISA CC/CSP SRG V1R7 IL4/IL5/IL6, CISA BOD 25-01 and SCu",
+      "path": "skills/secops-logging-best-practices/SKILL.md",
+      "triggers": [
+        "/secops logging best practices",
+        "/secops-logging-best-practices",
+        "secops logging best practices",
+        "secops-logging-best-practices",
+        "/logging best practices",
+        "/logging-best-practices",
+        "logging best practices",
+        "logging-best-practices",
+        "/secops logging best",
+        "/secops-logging-best",
+        "secops logging best",
+        "secops-logging-best"
+      ],
+      "keywords": [
+        "secops",
+        "logging",
+        "best",
+        "practices",
+        "configures",
+        "audits",
+        "practitioner",
+        "event",
+        "priority",
+        "siem"
       ],
       "aliases": []
     },
@@ -48028,31 +50892,95 @@
       "aliases": []
     },
     {
+      "name": "segmented-field-menu",
+      "description": "Create an inset upper-right navigation dock with compact icon-and-label segments, a pale selected segment and a matching footer dock for an editorial landing page.",
+      "path": "skills/segmented-field-menu/SKILL.md",
+      "triggers": [
+        "/segmented field menu",
+        "/segmented-field-menu",
+        "segmented field menu",
+        "segmented-field-menu",
+        "/segmented field",
+        "/segmented-field",
+        "segmented field",
+        "segmented-field",
+        "create inset",
+        "/field menu",
+        "/field-menu",
+        "field menu"
+      ],
+      "keywords": [
+        "segmented",
+        "field",
+        "menu",
+        "create",
+        "inset",
+        "upper",
+        "right",
+        "navigation",
+        "dock",
+        "compact"
+      ],
+      "aliases": []
+    },
+    {
       "name": "sendcutsend",
-      "description": "Review DXF and STEP/STP uploads for SendCutSend.com orders using its ordering guide, catalog, and specs. Use only for SendCutSend.com preflight reports covering upload readiness, selected material/SKU/thickness/service availability, and service-specific checks for laser cutting, CNC routing, bending",
+      "description": "Checks DXF and STEP files against SendCutSend.com's ordering guide, catalog and specs before an order. Use when the person names SendCutSend or is preparing an order there, to say whether a file will upload, whether the chosen material, thickness and services are offered, and what laser cutting, CNC",
       "path": "skills/sendcutsend/SKILL.md",
       "triggers": [
         "/sendcutsend",
-        "review step",
+        "checks step",
         "sendcutsend"
       ],
       "keywords": [
         "sendcutsend",
-        "review",
+        "checks",
         "step",
-        "uploads",
-        "orders",
+        "files",
+        "against",
         "ordering",
         "guide",
         "catalog",
         "specs",
-        "preflight"
+        "order"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "servicehealth-incident-correlation",
+      "description": "Checks Personalized Service Health (PSH) events and resource-level impacts to determine whether a Google Cloud incident affects a project or its resources, returning an impact verdict with affected resources, published symptoms, and workarounds. Use when asked whether Google Cloud is having an outag",
+      "path": "skills/servicehealth-incident-correlation/SKILL.md",
+      "triggers": [
+        "/servicehealth incident correlation",
+        "/servicehealth-incident-correlation",
+        "servicehealth incident correlation",
+        "servicehealth-incident-correlation",
+        "/servicehealth incident",
+        "/servicehealth-incident",
+        "servicehealth incident",
+        "servicehealth-incident",
+        "/incident correlation",
+        "/incident-correlation",
+        "incident correlation",
+        "incident-correlation"
+      ],
+      "keywords": [
+        "servicehealth",
+        "incident",
+        "correlation",
+        "checks",
+        "personalized",
+        "service",
+        "health",
+        "events",
+        "resource",
+        "level"
       ],
       "aliases": []
     },
     {
       "name": "setup-browser-cookies",
-      "description": "Import cookies from your real Chromium browser into the headless browse session. (gstack)",
+      "description": "Import cookies from your real Chromium browser into the headless browse session. Use for: import browser cookies, login to test site. (gstack)",
       "path": "skills/gstack/setup-browser-cookies/SKILL.md",
       "triggers": [
         "/setup browser cookies",
@@ -48078,13 +51006,13 @@
         "headless",
         "browse",
         "session",
-        "gstack"
+        "login"
       ],
       "aliases": []
     },
     {
       "name": "setup-deploy",
-      "description": "Configure deployment settings for /land-and-deploy.",
+      "description": "Configure deployment settings for /land-and-deploy. Use for: configure deploy, setup deployment.",
       "path": "skills/gstack/setup-deploy/SKILL.md",
       "triggers": [
         "configure deployment",
@@ -48105,7 +51033,7 @@
     },
     {
       "name": "setup-gbrain",
-      "description": "Set up gbrain for this coding agent: install the CLI, initialize a local PGLite or Supabase brain, register MCP, capture per-remote trust policy. (gstack)",
+      "description": "Set up gbrain for this coding agent: install the CLI, initialize a local PGLite or Supabase brain, register MCP, capture per-remote trust policy. Use for: setup gbrain, install gbrain, connect gbrain. (gstack)",
       "path": "skills/gstack/setup-gbrain/SKILL.md",
       "triggers": [
         "/setup gbrain",
@@ -48273,6 +51201,38 @@
       "aliases": []
     },
     {
+      "name": "shade-glass-button-press",
+      "description": "Add fingertip-local press deformation and a refractive release wave to a glass button. Use for taps, held presses, rim shimmer, and synchronized icon or text response.",
+      "path": "skills/shade-glass-button-press/SKILL.md",
+      "triggers": [
+        "/shade glass button press",
+        "/shade-glass-button-press",
+        "shade glass button press",
+        "shade-glass-button-press",
+        "/glass button press",
+        "/glass-button-press",
+        "/shade glass button",
+        "/shade-glass-button",
+        "glass button press",
+        "glass-button-press",
+        "shade glass button",
+        "shade-glass-button"
+      ],
+      "keywords": [
+        "shade",
+        "glass",
+        "button",
+        "press",
+        "fingertip",
+        "local",
+        "deformation",
+        "refractive",
+        "release",
+        "wave"
+      ],
+      "aliases": []
+    },
+    {
       "name": "shaders-cursor-ripples",
       "description": "Add cursor-following fluid WebGPU distortion over an existing image with the Shaders library's ImageTexture and CursorRipples components. Use when a hero, gallery, or media panel needs a water-ripple mouse effect; when replacing a drifting CSS spotlight or flashlight reveal; or when a prompt says to",
       "path": "skills/shaders-cursor-ripples/SKILL.md",
@@ -48324,28 +51284,6 @@
         "state",
         "list",
         "content"
-      ],
-      "aliases": []
-    },
-    {
-      "name": "ship",
-      "description": "Ship it: merge the base, run tests, review the diff, bump VERSION and CHANGELOG, push and create a PR. (gstack)",
-      "path": "skills/gstack/ship/SKILL.md",
-      "triggers": [
-        "ship merge",
-        "/ship"
-      ],
-      "keywords": [
-        "ship",
-        "merge",
-        "base",
-        "tests",
-        "review",
-        "diff",
-        "bump",
-        "version",
-        "changelog",
-        "push"
       ],
       "aliases": []
     },
@@ -48430,6 +51368,31 @@
       "aliases": []
     },
     {
+      "name": "short-release",
+      "description": "Release a finished 9:16 short on Instagram, YouTube Shorts and TikTok and close the release out. One Fil post node with a variant per platform, the Instagram comment-keyword Auto-DM set ahead, the Short's Related video pointed at the full video, TikTok posted through TikTok Studio, then the after-po",
+      "path": "skills/short-release/SKILL.md",
+      "triggers": [
+        "release finished",
+        "/short release",
+        "/short-release",
+        "short release",
+        "short-release"
+      ],
+      "keywords": [
+        "short",
+        "release",
+        "finished",
+        "instagram",
+        "youtube",
+        "shorts",
+        "tiktok",
+        "close",
+        "post",
+        "node"
+      ],
+      "aliases": []
+    },
+    {
       "name": "show-me-the-bug",
       "description": "Diagnose a problem from a shown bundle instead of a description: a screen recording, video, screenshots, or annotated images. Use when the user shows a bug, a crash, or a broken UI instead of describing it, or says \"show me\" / \"look at this\" with media attached.",
       "path": "skills/show-me-the-bug/SKILL.md",
@@ -48490,6 +51453,38 @@
         "services",
         "https",
         "accounts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "site-3d-game-structures",
+      "description": "Build placeable houses, castles, walls and bridges for a 3D game. Use for a modular building kit, terrain fitting, upgrades or a structure whose visual footprint needs to match its walkable space.",
+      "path": "skills/site-3d-game-structures/SKILL.md",
+      "triggers": [
+        "/site 3d game structures",
+        "/site-3d-game-structures",
+        "site 3d game structures",
+        "site-3d-game-structures",
+        "/3d game structures",
+        "/3d-game-structures",
+        "3d game structures",
+        "3d-game-structures",
+        "/game structures",
+        "/game-structures",
+        "build placeable",
+        "game structures"
+      ],
+      "keywords": [
+        "site",
+        "game",
+        "structures",
+        "build",
+        "placeable",
+        "houses",
+        "castles",
+        "walls",
+        "bridges",
+        "modular"
       ],
       "aliases": []
     },
@@ -48641,7 +51636,7 @@
     },
     {
       "name": "skillify",
-      "description": "Codify the most recent successful /scrape flow into a permanent browser-skill on disk. (gstack)",
+      "description": "Codify the most recent successful /scrape flow into a permanent browser-skill on disk. Use for: skillify, codify this scrape, save this scrape. (gstack)",
       "path": "skills/gstack/skillify/SKILL.md",
       "triggers": [
         "codify recent",
@@ -48658,7 +51653,7 @@
         "permanent",
         "browser",
         "disk",
-        "gstack"
+        "save"
       ],
       "aliases": []
     },
@@ -48912,8 +51907,104 @@
       "aliases": []
     },
     {
+      "name": "spanner-graph-query-tuning",
+      "description": "Tunes and troubleshoots Spanner Graph on Google Cloud ISO GQL queries and execution plans. Use when optimizing slow Spanner Graph GQL queries, diagnosing distributed cross apply versus hash join execution operators and index seek prefixes, eliminating multi-arm star query Cartesian products with cha",
+      "path": "skills/spanner-graph-query-tuning/SKILL.md",
+      "triggers": [
+        "/spanner graph query tuning",
+        "/spanner-graph-query-tuning",
+        "spanner graph query tuning",
+        "spanner-graph-query-tuning",
+        "/spanner graph query",
+        "/spanner-graph-query",
+        "/graph query tuning",
+        "/graph-query-tuning",
+        "spanner graph query",
+        "spanner-graph-query",
+        "tunes troubleshoots",
+        "graph query tuning"
+      ],
+      "keywords": [
+        "spanner",
+        "graph",
+        "query",
+        "tuning",
+        "tunes",
+        "troubleshoots",
+        "google",
+        "cloud",
+        "queries",
+        "execution"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "spanner-graph-schema-best-practices",
+      "description": "Designs, reviews, and optimizes physical table schemas, indexes, and graph topologies for Spanner Graph on Google Cloud. Use when creating a new Spanner Graph schema, selecting node and edge primary key types, optimizing forward, reverse, or per-node Top-K edge traversals, designing interleaved node",
+      "path": "skills/spanner-graph-schema-best-practices/SKILL.md",
+      "triggers": [
+        "/spanner graph schema best practices",
+        "/spanner-graph-schema-best-practices",
+        "spanner graph schema best practices",
+        "spanner-graph-schema-best-practices",
+        "/schema best practices",
+        "/schema-best-practices",
+        "/spanner graph schema",
+        "/spanner-graph-schema",
+        "schema best practices",
+        "schema-best-practices",
+        "spanner graph schema",
+        "spanner-graph-schema"
+      ],
+      "keywords": [
+        "spanner",
+        "graph",
+        "schema",
+        "best",
+        "practices",
+        "designs",
+        "reviews",
+        "optimizes",
+        "physical",
+        "table"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "spanner-relational-to-graph",
+      "description": "Analyzes existing Spanner relational schemas on Google Cloud (DDL, foreign keys, interleaved tables, and junction tables) and generates `CREATE PROPERTY GRAPH` DDL statements (`NODE TABLES`, `EDGE TABLES`) without modifying underlying relational tables. Use when mapping existing Spanner tables to a ",
+      "path": "skills/spanner-relational-to-graph/SKILL.md",
+      "triggers": [
+        "/spanner relational to graph",
+        "/spanner-relational-to-graph",
+        "spanner relational to graph",
+        "spanner-relational-to-graph",
+        "/spanner relational to",
+        "/spanner-relational-to",
+        "spanner relational to",
+        "spanner-relational-to",
+        "/relational to graph",
+        "/relational-to-graph",
+        "/spanner relational",
+        "/spanner-relational"
+      ],
+      "keywords": [
+        "spanner",
+        "relational",
+        "graph",
+        "analyzes",
+        "existing",
+        "schemas",
+        "google",
+        "cloud",
+        "foreign",
+        "keys"
+      ],
+      "aliases": []
+    },
+    {
       "name": "spec",
-      "description": "Turn vague intent into a precise, executable spec in five phases. (gstack)",
+      "description": "Turn vague intent into a precise, executable spec in five phases. Use for: spec this out, file an issue, write up a ticket. (gstack)",
       "path": "skills/gstack/spec/SKILL.md",
       "triggers": [
         "turn vague",
@@ -48928,7 +52019,8 @@
         "executable",
         "five",
         "phases",
-        "gstack"
+        "file",
+        "issue"
       ],
       "aliases": []
     },
@@ -49018,6 +52110,38 @@
         "dual",
         "panels",
         "fine"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sponsored-tutorial-film",
+      "description": "Make a long-form sponsored YouTube tutorial (20 to 30 minutes, 4K60) the way Meng To made \"Andon x Base Code\" (Base44's Base Code, video 1 of 3, Nov to Dec 2026). The whole film is HTML drawn from one clock, his cloned voice's word times. It shows the real app, real captures and an exact Claude Code",
+      "path": "skills/sponsored-tutorial-film/SKILL.md",
+      "triggers": [
+        "/sponsored tutorial film",
+        "/sponsored-tutorial-film",
+        "sponsored tutorial film",
+        "sponsored-tutorial-film",
+        "/sponsored tutorial",
+        "/sponsored-tutorial",
+        "sponsored tutorial",
+        "sponsored-tutorial",
+        "/tutorial film",
+        "/tutorial-film",
+        "tutorial film",
+        "tutorial-film"
+      ],
+      "keywords": [
+        "sponsored",
+        "tutorial",
+        "film",
+        "long",
+        "form",
+        "youtube",
+        "minutes",
+        "4k60",
+        "meng",
+        "made"
       ],
       "aliases": []
     },
@@ -49541,8 +52665,40 @@
       "aliases": []
     },
     {
+      "name": "sylva-field-guide-layout",
+      "description": "Lay out a botanical editorial UI with continuous vertical rules, sparse diagonal guides, large lightweight typography and aligned chapter labels and specimen captions.",
+      "path": "skills/sylva-field-guide-layout/SKILL.md",
+      "triggers": [
+        "/sylva field guide layout",
+        "/sylva-field-guide-layout",
+        "sylva field guide layout",
+        "sylva-field-guide-layout",
+        "/field guide layout",
+        "/field-guide-layout",
+        "botanical editorial",
+        "/sylva field guide",
+        "/sylva-field-guide",
+        "field guide layout",
+        "field-guide-layout",
+        "sylva field guide"
+      ],
+      "keywords": [
+        "sylva",
+        "field",
+        "guide",
+        "layout",
+        "botanical",
+        "editorial",
+        "continuous",
+        "vertical",
+        "rules",
+        "sparse"
+      ],
+      "aliases": []
+    },
+    {
       "name": "sync-gbrain",
-      "description": "Keep gbrain current with this repo's code and refresh agent search guidance in CLAUDE.md. (gstack)",
+      "description": "Keep gbrain current with this repo's code and refresh agent search guidance in CLAUDE.md and AGENTS.md. Use for: sync gbrain, refresh gbrain, reindex repo. (gstack)",
       "path": "skills/gstack/sync-gbrain/SKILL.md",
       "triggers": [
         "/sync gbrain",
@@ -49828,7 +52984,7 @@
     },
     {
       "name": "test-audit",
-      "description": "Find low-value or duplicate tests and the test-only code they keep alive. (gstack)",
+      "description": "Find low-value or duplicate tests and the test-only code they keep alive. Use for: audit the test suite, find low-value tests. (gstack)",
       "path": "skills/gstack/test-audit/SKILL.md",
       "triggers": [
         "/test audit",
@@ -50675,6 +53831,38 @@
       "aliases": []
     },
     {
+      "name": "texture-3d-game-landscapes",
+      "description": "Texture navigable 3D landscapes with grounded transitions between meadow, gravel, rock, water margins and snow. Use when terrain tiles repeat visibly, biome edges look painted on or shader and gameplay terrain drift apart.",
+      "path": "skills/texture-3d-game-landscapes/SKILL.md",
+      "triggers": [
+        "/texture 3d game landscapes",
+        "/texture-3d-game-landscapes",
+        "texture 3d game landscapes",
+        "texture-3d-game-landscapes",
+        "/3d game landscapes",
+        "/3d-game-landscapes",
+        "3d game landscapes",
+        "3d-game-landscapes",
+        "texture navigable",
+        "/game landscapes",
+        "/game-landscapes",
+        "/texture 3d game"
+      ],
+      "keywords": [
+        "texture",
+        "game",
+        "landscapes",
+        "navigable",
+        "grounded",
+        "transitions",
+        "meadow",
+        "gravel",
+        "rock",
+        "water"
+      ],
+      "aliases": []
+    },
+    {
       "name": "theme-factory",
       "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
       "path": "skills/theme-factory/SKILL.md",
@@ -50819,6 +54007,31 @@
         "inside",
         "frustum",
         "storm"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "tiktok-post",
+      "description": "Post or schedule a video on TikTok through TikTok Studio on the web, in the built-in browser pane, so it goes out public with its caption, the AI-generated label and the right settings. Use this for every TikTok post while TikTok has not approved Fil's app, because a TikTok post sent from Fil (or an",
+      "path": "skills/tiktok-post/SKILL.md",
+      "triggers": [
+        "post schedule",
+        "/tiktok post",
+        "/tiktok-post",
+        "tiktok post",
+        "tiktok-post"
+      ],
+      "keywords": [
+        "tiktok",
+        "post",
+        "schedule",
+        "video",
+        "studio",
+        "built",
+        "browser",
+        "pane",
+        "goes",
+        "public"
       ],
       "aliases": []
     },
@@ -51390,7 +54603,7 @@
     },
     {
       "name": "ubicloud",
-      "description": "Run a heavy suite, build or eval on an ephemeral 16-vCPU Ubicloud VM: TTL-named VMs, a reaper, quota preflight and a hang watchdog. (gstack)",
+      "description": "Run a heavy suite, build or eval on an ephemeral 16-vCPU Ubicloud VM: TTL-named VMs, a reaper, quota preflight and a hang watchdog. Use for: run on ubicloud, ubicloud vm, remote test run. (gstack)",
       "path": "skills/gstack/ubicloud/SKILL.md",
       "triggers": [
         "heavy suite",
@@ -51642,7 +54855,7 @@
     },
     {
       "name": "unfreeze",
-      "description": "Clear the freeze boundary set by /freeze, allowing edits to all directories again. (gstack)",
+      "description": "Clear the freeze boundary set by /freeze, allowing edits to all directories again. Use for: unfreeze edits, unlock all directories. (gstack)",
       "path": "skills/gstack/unfreeze/SKILL.md",
       "triggers": [
         "clear freeze",
@@ -51658,6 +54871,7 @@
         "edits",
         "directories",
         "again",
+        "unlock",
         "gstack"
       ],
       "aliases": []
@@ -51798,7 +55012,7 @@
     },
     {
       "name": "use-railway",
-      "description": "Operate Railway infrastructure: sign up for or sign in to a Railway account, create projects, provision services, databases, and buckets, deploy code, configure infrastructure as code, environments and variables, manage domains, trace requests with OpenTelemetry, troubleshoot failures, check status ",
+      "description": "Operate Railway infrastructure: sign up or sign in, create projects, provision services, databases, and buckets, deploy code, configure infrastructure as code, environments and variables, manage domains, trace requests with OpenTelemetry, query logs and metrics with RailQL, troubleshoot failures, ch",
       "path": "skills/use-railway/SKILL.md",
       "triggers": [
         "operate railway",
@@ -51812,12 +55026,12 @@
         "operate",
         "infrastructure",
         "sign",
-        "account",
         "create",
         "projects",
         "provision",
         "services",
-        "databases"
+        "databases",
+        "buckets"
       ],
       "aliases": []
     },
@@ -52019,7 +55233,7 @@
     },
     {
       "name": "vercel-agent",
-      "description": "Vercel Agent guidance \u2014 dashboard and Slack chat, code review, production investigation, approved actions, and product installation. Use when configuring or working with Vercel's AI assistant.",
+      "description": "Vercel Agent guidance \u2014 dashboard and Slack chat, code review, Security Review, production investigation, approved actions, and product installation. Use when configuring or working with Vercel's AI assistant.",
       "path": "skills/vercel-agent/SKILL.md",
       "triggers": [
         "vercel guidance",
@@ -52036,9 +55250,9 @@
         "chat",
         "code",
         "review",
+        "security",
         "production",
-        "investigation",
-        "approved"
+        "investigation"
       ],
       "aliases": []
     },
@@ -52380,7 +55594,7 @@
     },
     {
       "name": "vercel-sandbox",
-      "description": "Vercel Sandbox guidance \u2014 ephemeral Firecracker microVMs for running untrusted code safely. Supports AI agents, code generation, and experimentation. Use when executing user-generated or AI-generated code in isolation.",
+      "description": "Vercel Sandbox guidance \u2014 ephemeral Firecracker microVMs for running untrusted code safely. Supports AI agents, code generation, and experimentation. Use when executing user-generated or AI-generated code in isolation, or when streaming a sandbox desktop for graphical applications and computer-use a",
       "path": "skills/vercel-sandbox/SKILL.md",
       "triggers": [
         "/vercel sandbox",
@@ -53202,6 +56416,38 @@
       "aliases": []
     },
     {
+      "name": "woodland-chapter-cameras",
+      "description": "Stage a live Three.js valley with a creek, instanced trees and layered fog across a hero, story chapter and footer using distinct scroll-driven camera poses.",
+      "path": "skills/woodland-chapter-cameras/SKILL.md",
+      "triggers": [
+        "/woodland chapter cameras",
+        "/woodland-chapter-cameras",
+        "woodland chapter cameras",
+        "woodland-chapter-cameras",
+        "/woodland chapter",
+        "/woodland-chapter",
+        "/chapter cameras",
+        "/chapter-cameras",
+        "woodland chapter",
+        "woodland-chapter",
+        "chapter cameras",
+        "chapter-cameras"
+      ],
+      "keywords": [
+        "woodland",
+        "chapter",
+        "cameras",
+        "stage",
+        "live",
+        "three",
+        "valley",
+        "creek",
+        "instanced",
+        "trees"
+      ],
+      "aliases": []
+    },
+    {
       "name": "workers-best-practices",
       "description": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
       "path": "skills/workers-best-practices/SKILL.md",
@@ -53526,7 +56772,7 @@
     },
     {
       "name": "write-skill",
-      "description": "Write a new agent skill or improve one without bloat: the edit ladder, levels, drift and size checks, full diets. (gstack)",
+      "description": "Write a new agent skill or improve one without bloat: the edit ladder, levels, drift and size checks, full diets. Use for: write a skill, improve this skill. (gstack)",
       "path": "skills/gstack/write-skill/SKILL.md",
       "triggers": [
         "write improve",

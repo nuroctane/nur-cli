@@ -505,9 +505,9 @@ mod tests {
     fn cloud_code_body_uses_caller_normalized_bare_model_id() {
         // Client normalizes via normalize_antigravity_model_id before build_body;
         // document that the wire model must be bare (no models/ prefix).
-        let bare = crate::providers::normalize_antigravity_model_id("models/gemini-3.8-flash-low");
+        let bare = crate::providers::normalize_antigravity_model_id("models/gemini-4-hydrogen");
         let body = build_body(&sample_request(), "proj-x", &bare);
-        assert_eq!(body["model"], "gemini-3.8-flash-low");
+        assert_eq!(body["model"], "gemini-4-hydrogen");
         assert!(!body["model"].as_str().unwrap_or("").starts_with("models/"));
         assert_eq!(body["project"], "proj-x");
         assert!(body["request"]["contents"].is_array());

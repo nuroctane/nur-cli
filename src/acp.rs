@@ -129,13 +129,17 @@ fn session_options(
         runner.config.provider.clone(),
         providers,
     );
-    let current_effort = crate::providers::canonical_effort(&runner.config.reasoning_effort);
-    let mut efforts = crate::providers::EFFORT_MENU
+    // Offer only what this route accepts, and mark the rung it receives, so
+    // the client's dropdown never shows a level that would not be sent.
+    let cfg = &runner.config;
+    let levels = runner.client.effort_levels(&cfg.model);
+    let current_effort = crate::providers::effort_display(levels, &cfg.reasoning_effort);
+    let mut efforts = crate::providers::effort_menu(levels)
         .iter()
         .map(|level| (*level).to_string())
         .collect::<Vec<_>>();
     if !efforts.contains(&current_effort) {
-        efforts.push(current_effort.clone());
+        efforts.insert(0, current_effort.clone());
     }
     let effort = schema::SessionConfigOption::select(
         "effort",
@@ -154,6 +158,11 @@ fn set_effort(entry: &Entry, requested: &str) -> agent_client_protocol::Result<(
     let effort = crate::providers::canonical_effort(requested);
     if effort.is_empty() {
         return Err(invalid("effort cannot be empty"));
+    }
+    // `default` is the dropdown's label for a route that takes no effort
+    // field; picking it keeps the saved level for routes that do.
+    if effort == "default" {
+        return Ok(());
     }
     let mut runner = entry
         .runner
@@ -617,8 +626,9 @@ fn local_command(
         };
         let cfg = &runner.config;
         let effort = crate::providers::canonical_effort(&cfg.reasoning_effort);
-        let sent = if runner.client.sends_effort(&cfg.model) {
-            crate::providers::nearest_effort(&cfg.provider, &cfg.model, &effort)
+        let levels = runner.client.effort_levels(&cfg.model);
+        let sent = if !levels.is_empty() {
+            crate::providers::nearest_in(levels, &effort)
                 .map(|value| format!("this route receives {value}"))
                 .unwrap_or_else(|| "this route has no effort control".to_string())
         } else {
@@ -626,7 +636,7 @@ fn local_command(
         };
         return Some(format!(
             "reasoning effort: {effort} · {sent}\n/effort {}",
-            crate::providers::EFFORT_MENU.join(" | ")
+            crate::providers::effort_menu(levels).join(" | ")
         ));
     }
     if matches!(command, "/help" | "/commands") {

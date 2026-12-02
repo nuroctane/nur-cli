@@ -231,8 +231,11 @@ midnight with a pink spine. `/theme` switching keeps the override.
 Providers do not share one ladder, so nur keeps the level you chose and sends
 each route the nearest rung it accepts, on that route's native field: Responses
 `reasoning.effort`, Anthropic `output_config.effort`, the Chat Completions
-vendor's own field, or Gemini's `thinkingLevel`. Bare `/effort` shows what the
-active route receives:
+vendor's own field, or agy's thinking level. Every place effort is shown (the
+status line, `/effort`, `/status`, `/config`, `nur doctor`, and an ACP client's
+effort menu) shows the rung the active route receives, not the saved level, and
+offers only that route's rungs; a route with no effort field shows `default`.
+Bare `/effort` also names the saved level when the route clamps it:
 
 | Route | Receives |
 |-------|----------|
@@ -251,7 +254,8 @@ active route receives:
 | Kimi / Moonshot | K3 family: `reasoning_effort` `low`, `high`, `max`; K2-era ids keep the `thinking` toggle |
 | DeepSeek, zhipu | `reasoning_effort` `low`, `high`, `max` |
 | Qwen | A `none`/`high` toggle |
-| Gemini (Cloud Code) | `thinkingLevel`: `minimal`→MINIMAL, `low`→LOW, `medium`→MEDIUM, `high` and above →HIGH |
+| Gemini API (`google`) | `reasoning_effort` `low`, `medium`, `high`; `xhigh` on Gemini 4 Neon and Hydrogen; `none` is not sent. Through Vertex AI (a gcloud sign-in), `low` to `high` |
+| Antigravity (`agy acp`) | agy's thinking level: `low`, `medium`, `high`, `xhigh` |
 | vLLM and other OpenAI-compatible routes | `reasoning_effort` `minimal` … `xhigh` |
 | MiniMax, Meta, Ollama, llama.cpp, LM Studio | No effort control, so nothing is sent |
 

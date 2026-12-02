@@ -462,6 +462,7 @@ impl AgentRunner {
             let rule_hit: std::sync::Arc<std::sync::Mutex<Option<String>>> = Default::default();
             let (watch_text, watch_hit, stop) =
                 (streamed_text.clone(), rule_hit.clone(), turn_cancel.clone());
+            let (mode, grants) = (self.permission_mode.clone(), self.approved_tools.clone());
             let request = client.create_response_stream(
                 req,
                 move |ev| match ev {
@@ -484,6 +485,57 @@ impl AgentRunner {
                         let _ = tx.send(AgentEvent::ReasoningDelta(d));
                     }
                     StreamEvent::Completed(_) => {}
+                    // An agent CLI running its own tools (Antigravity) asks
+                    // before a write or command: the session's mode decides,
+                    // and manual mode asks the user like any nur tool.
+                    StreamEvent::ApprovalRequest {
+                        name,
+                        args,
+                        respond,
+                    } => {
+                        let key = format!("{name}:always");
+                        match mode.get() {
+                            PermissionMode::Auto => {
+                                let _ = respond.send(true);
+                            }
+                            PermissionMode::Plan => {
+                                let _ = respond.send(false);
+                            }
+                            PermissionMode::Manual => {
+                                if grants.lock().is_ok_and(|set| set.contains(&key)) {
+                                    let _ = respond.send(true);
+                                    return;
+                                }
+                                let (otx, orx) = oneshot::channel();
+                                if tx
+                                    .send(AgentEvent::ApprovalRequest {
+                                        name,
+                                        args,
+                                        respond: otx,
+                                        parent_session: None,
+                                    })
+                                    .is_err()
+                                {
+                                    let _ = respond.send(false);
+                                    return;
+                                }
+                                let grants = grants.clone();
+                                tokio::spawn(async move {
+                                    let allow = match orx.await {
+                                        Ok(ApprovalDecision::Approve) => true,
+                                        Ok(ApprovalDecision::ApproveAlways) => {
+                                            if let Ok(mut set) = grants.lock() {
+                                                set.insert(key);
+                                            }
+                                            true
+                                        }
+                                        Ok(ApprovalDecision::Deny) | Err(_) => false,
+                                    };
+                                    let _ = respond.send(allow);
+                                });
+                            }
+                        }
+                    }
                 },
                 &turn_cancel,
             );
@@ -4837,75 +4889,45 @@ mod tests {
         }
     }
 
-    /// "gemini" resolves to catalog id `google` (see `natural_language_provider_names_resolve`),
-    /// a *different* id from an active `antigravity` session — but both share the
-    /// same Google OAuth login. A subagent saying "gemini" while the parent is
-    /// already on `antigravity` (or vice versa) must be treated as the provider
-    /// the user is *already using*: reuse the parent client verbatim, never
-    /// rebuild one or touch credential resolution. Regression test for the hang
-    /// where this fell through to the cross-provider branch instead.
+    /// A subagent naming the provider the parent is already on ("gemini" on
+    /// `google`, "agy" on `antigravity`) must reuse the parent client verbatim
+    /// and never rebuild one or touch credential resolution. Regression test
+    /// for the hang where such a request fell through to the cross-provider
+    /// branch. `google` and `antigravity` are separate accounts now (agy keeps
+    /// its own sign-in), so neither stands in for the other.
     #[test]
-    fn subagent_target_short_circuits_within_the_google_family() {
+    fn subagent_target_short_circuits_on_the_parents_provider() {
         let (tx, _rx) = mpsc::unbounded_channel();
         let parent_client = ApiClient::new("https://example.invalid", "parent-key").unwrap();
-        let parent_config = Config {
-            provider: "antigravity".into(),
-            model: "gemini-2.5-pro".into(),
-            ..Default::default()
-        };
-
-        let target = resolve_subagent_target(
-            &parent_client,
-            &parent_config,
-            Some("gemini"),
-            None,
-            None,
-            None,
-            None,
-            &tx,
-        );
-        match target {
-            SubagentTarget::Ready { config, .. } => {
-                assert_eq!(
-                    config.provider, "antigravity",
-                    "same-family request must keep the parent's actual provider id, \
-                     not rebuild against the unrelated `google` catalog entry"
-                );
-                assert_eq!(
-                    config.model, "gemini-2.5-pro",
-                    "no explicit model override was given, so it must inherit the parent's"
-                );
+        for (provider, asked) in [("google", "gemini"), ("antigravity", "agy")] {
+            let parent_config = Config {
+                provider: provider.into(),
+                model: "gemini-4-hydrogen".into(),
+                ..Default::default()
+            };
+            let target = resolve_subagent_target(
+                &parent_client,
+                &parent_config,
+                Some(asked),
+                None,
+                None,
+                None,
+                None,
+                &tx,
+            );
+            match target {
+                SubagentTarget::Ready { config, .. } => {
+                    assert_eq!(config.provider, provider, "{asked} on {provider}");
+                    assert_eq!(
+                        config.model, "gemini-4-hydrogen",
+                        "no explicit model override was given, so it must inherit the parent's"
+                    );
+                }
+                SubagentTarget::AwaitingLogin { .. } => {
+                    panic!("{asked} on {provider} must never require login");
+                }
+                SubagentTarget::Unavailable { message } => panic!("{message}"),
             }
-            SubagentTarget::AwaitingLogin { .. } => {
-                panic!("same-provider-family request must never require login");
-            }
-            SubagentTarget::Unavailable { message } => panic!("{message}"),
-        }
-
-        // The reverse direction (parent already on `google`, request "antigravity")
-        // must also short-circuit.
-        let parent_config_google = Config {
-            provider: "google".into(),
-            ..Default::default()
-        };
-        let target2 = resolve_subagent_target(
-            &parent_client,
-            &parent_config_google,
-            Some("antigravity"),
-            None,
-            None,
-            None,
-            None,
-            &tx,
-        );
-        match target2 {
-            SubagentTarget::Ready { config, .. } => {
-                assert_eq!(config.provider, "google");
-            }
-            SubagentTarget::AwaitingLogin { .. } => {
-                panic!("same-provider-family request must never require login");
-            }
-            SubagentTarget::Unavailable { message } => panic!("{message}"),
         }
     }
 
@@ -7342,15 +7364,12 @@ fn resolve_subagent_target(
         let _ = tx.send(AgentEvent::Status(message.clone()));
         return SubagentTarget::Unavailable { message };
     }
-    // Same provider as parent — or same account family (google / antigravity /
-    // google-oauth all share one Google OAuth session) — means the model is
+    // Same provider as parent - or the same account (google and its
+    // google-oauth alias share one sign-in) - means the model is
     // calling a provider the user is *already using*. Skip every bit of the
     // cross-provider machinery below (credential re-resolution, vendor-CLI
     // probing, client rebuild) and just reuse the parent client verbatim, the
-    // same way subagents worked before cross-provider routing existed. A bare
-    // `prov.id == parent_config.provider` check missed this: "gemini" resolves
-    // to catalog id `google`, a different id from an active `antigravity`
-    // session, even though it's the same provider/account.
+    // same way subagents worked before cross-provider routing existed.
     let same_provider = prov.id == parent_config.provider
         || (crate::providers::is_google_family(prov.id)
             && crate::providers::is_google_family(&parent_config.provider));

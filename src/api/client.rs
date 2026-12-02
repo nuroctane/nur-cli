@@ -373,6 +373,9 @@ pub struct ApiClient {
     /// scopes correctly. `/model` or `/provider` rebuilds the client, which
     /// resets the chain, and the next round full-flattens fresh.
     cursor_chat: std::sync::Arc<std::sync::Mutex<super::cursor_cli::CursorChatState>>,
+    /// The `agy acp` process and ACP session behind this conversation, for
+    /// Antigravity (see [`super::agy_acp`]). Same lifetime as `cursor_chat`.
+    agy: std::sync::Arc<std::sync::Mutex<super::agy_acp::AgyState>>,
     /// Stable per-conversation id, sent as whichever affinity header the route
     /// understands (`x-opencode-session`, Codex `session_id`, Fireworks
     /// `x-session-affinity`). Backends shard prompt caches per session, so an
@@ -396,6 +399,14 @@ pub enum StreamEvent {
     ReasoningDelta(String),
     /// Terminal event carrying the full final response object.
     Completed(ApiResponse),
+    /// An agent CLI that runs its own tools (Antigravity) asks before one
+    /// that writes or runs. The handler answers through `respond`; dropping
+    /// it unanswered means no.
+    ApprovalRequest {
+        name: String,
+        args: String,
+        respond: std::sync::mpsc::Sender<bool>,
+    },
 }
 
 /// The id every affinity header carries. Prefer the nur session id so the id
@@ -498,6 +509,7 @@ impl ApiClient {
             key_pool: None,
             style: ApiStyle::Responses,
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
             session_affinity: std::sync::Arc::new(session_affinity_id()),
         })
     }
@@ -540,17 +552,16 @@ impl ApiClient {
             self.style = ApiStyle::Responses;
             return self;
         }
-        // Antigravity / google-family OAuth (`ya29.`) tokens are Google access
-        // tokens, not Gemini API keys: the generativelanguage OpenAI-compat host
-        // rejects them 401, so route those sessions through the native Cloud Code
-        // Gemini protocol instead. A bare Gemini API key on `google` keeps the
-        // catalog's Chat Completions style + generativelanguage host untouched.
-        if self.wants_gemini_cloud_code() {
-            self.style = ApiStyle::GeminiCloudCode;
-            self.base_url = crate::providers::ANTIGRAVITY_CLOUD_CODE_BASE_URL
-                .trim_end_matches('/')
-                .to_string();
-            return self;
+        // A gcloud sign-in on `google` is a Google access token, which the
+        // Gemini API's OpenAI-compatible host refuses. Vertex's
+        // OpenAI-compatible endpoint takes it, billed to the user's project.
+        // An explicit `[protocols]` Cloud Code choice is left alone.
+        if style != ApiStyle::GeminiCloudCode {
+            if let Some(project) = self.vertex_project() {
+                self.style = ApiStyle::ChatCompletions;
+                self.base_url = crate::providers::vertex_openai_base(&project);
+                return self;
+            }
         }
         // A zhipu OAuth session carries the route its credential was minted
         // for (z.ai Coding Plan vs China bigmodel). The catalog default is the
@@ -570,17 +581,54 @@ impl ApiClient {
         self
     }
 
-    /// Should this client speak the Cloud Code Gemini protocol?
-    ///
-    /// True for `antigravity` (its catalog style is already `GeminiCloudCode`),
-    /// and for any google-family provider carrying an OAuth session (the
-    /// credential is a Google access token, not an API key). Google with a bare
-    /// API key stays on the OpenAI-compat generativelanguage endpoint.
-    fn wants_gemini_cloud_code(&self) -> bool {
-        if !crate::providers::is_google_family(&self.provider_id) {
-            return false;
+    /// The effort rungs this route accepts for `model`, as sent: empty when it
+    /// takes no effort field. Every effort display reads this.
+    pub fn effort_levels(&self, model: &str) -> &'static [&'static str] {
+        if !self.sends_effort(model) {
+            return &[];
         }
-        self.provider_id == "antigravity" || self.oauth.is_some()
+        // Vertex documents `reasoning_effort` only up to `high`.
+        if crate::providers::is_vertex_openai(&self.base_url) {
+            return crate::providers::EFFORT_GEMINI;
+        }
+        crate::providers::effort_levels(&self.provider_id, model)
+    }
+
+    /// The Cloud project a gcloud sign-in on `google` bills to, which picks
+    /// the Vertex route: the one saved with the sign-in, else
+    /// `GOOGLE_CLOUD_PROJECT`.
+    fn vertex_project(&self) -> Option<String> {
+        if !matches!(self.provider_id.as_str(), "google" | "google-oauth") {
+            return None;
+        }
+        self.oauth
+            .as_ref()?
+            .project_id
+            .clone()
+            .filter(|p| !p.trim().is_empty())
+            .or_else(crate::providers::explicit_google_cloud_project_from_env)
+    }
+
+    /// A gcloud sign-in on `google` with no Cloud project to bill. Older
+    /// builds sent it to Cloud Code's internal API, which Google does not
+    /// allow third-party tools to call, and the Gemini API host refuses the
+    /// token, so stop with what does work.
+    fn gemini_oauth_unsupported(&self) -> Option<NurError> {
+        let google = matches!(self.provider_id.as_str(), "google" | "google-oauth");
+        let unrouted = google
+            && self.oauth.is_some()
+            && self.style != ApiStyle::GeminiCloudCode
+            && !crate::providers::is_vertex_openai(&self.base_url);
+        unrouted.then(|| {
+            NurError::Config(
+                "a gcloud sign-in reaches Gemini through Vertex AI, which needs a Cloud \
+                 project: run `gcloud config set project PROJECT_ID` (or set \
+                 GOOGLE_CLOUD_PROJECT) and sign in again. Or use an API key from \
+                 https://aistudio.google.com/apikey, or your Google AI plan through the \
+                 antigravity provider (Google's agy CLI)."
+                    .into(),
+            )
+        })
     }
 
     /// Should the Anthropic Messages body present first-party Claude Code
@@ -769,6 +817,12 @@ impl ApiClient {
                 .map_err(|error| format!("model discovery task failed: {error}"))?
                 .map_err(|e| e.to_string());
         }
+        if self.uses_agy_acp() {
+            return tokio::task::spawn_blocking(super::agy_acp::list_models)
+                .await
+                .map_err(|error| format!("model discovery task failed: {error}"))?
+                .map_err(|e| e.to_string());
+        }
         if self.uses_droid_cli() {
             return tokio::task::spawn_blocking(super::droid_cli::list_models)
                 .await
@@ -800,7 +854,13 @@ impl ApiClient {
     /// Any provider served by a local agent CLI rather than HTTP. These must
     /// always take the streaming path so the cancel token reaches the child.
     pub(crate) fn uses_agent_cli(&self) -> bool {
-        self.uses_cursor_cli() || self.uses_droid_cli()
+        self.uses_cursor_cli() || self.uses_droid_cli() || self.uses_agy_acp()
+    }
+
+    /// Antigravity runs through Google's `agy acp`, never Cloud Code directly
+    /// (see [`super::agy_acp`]).
+    pub(crate) fn uses_agy_acp(&self) -> bool {
+        self.provider_id == "antigravity"
     }
 
     /// Whether this request should persist/resume the Cursor CLI chat chain.
@@ -1083,10 +1143,12 @@ impl ApiClient {
             ApiStyle::AnthropicMessages => {
                 req = req.header("anthropic-version", "2023-06-01");
                 if self.provider_id == "opencode" && oauth.is_some() {
-                    // A Console sign-in is a bearer token on every route,
-                    // `/messages` included (OpenCode's CLI sends it as the
-                    // Anthropic `authToken`).
-                    req = req.bearer_auth(&api_key);
+                    // A Console sign-in is a bearer token on the OpenAI routes,
+                    // but Zen's `/messages` reads `x-api-key` only: bearer alone
+                    // answers "Missing API key" there (observed 2026-12-01,
+                    // while the same token reached billing on `/responses`).
+                    // Send both so either reader finds it.
+                    req = req.bearer_auth(&api_key).header("x-api-key", &api_key);
                 } else if self.provider_id == "opencode" {
                     // Zen's Claude endpoint (`/messages`) reads an API key from
                     // `x-api-key` only, Anthropic style; a Bearer key there is
@@ -1238,6 +1300,53 @@ impl ApiClient {
                 .header("X-Request-Id", uuid_simple());
         }
         req
+    }
+
+    async fn create_agy(&self, req: &ResponseRequest) -> Result<ApiResponse> {
+        let input_estimate = super::types::estimate_request_input_tokens(req);
+        let req = req.clone();
+        let cancel = tokio_util::sync::CancellationToken::new();
+        let response = tokio::task::spawn_blocking(move || super::agy_acp::complete(&req, &cancel))
+            .await
+            .map_err(|e| NurError::Other(format!("agy acp task failed: {e}")))?;
+        Ok(response?.with_local_input_estimate(input_estimate))
+    }
+
+    async fn create_agy_stream(
+        &self,
+        req: &ResponseRequest,
+        mut on_event: impl FnMut(StreamEvent),
+        cancel: &tokio_util::sync::CancellationToken,
+    ) -> Result<ApiResponse> {
+        let input_estimate = super::types::estimate_request_input_tokens(req);
+        let req = req.clone();
+        let cancel = cancel.clone();
+        let state = self.agy.clone();
+        let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<StreamEvent>();
+        let handle = tokio::task::spawn_blocking(move || {
+            super::agy_acp::complete_stream(
+                &req,
+                |ev| {
+                    let _ = tx.send(ev);
+                },
+                &cancel,
+                &state,
+            )
+        });
+        let mut final_resp: Option<ApiResponse> = None;
+        while let Some(ev) = rx.recv().await {
+            if let StreamEvent::Completed(r) = &ev {
+                final_resp = Some(r.clone());
+            }
+            on_event(ev);
+        }
+        match handle.await {
+            Ok(Ok(resp)) => Ok(final_resp
+                .unwrap_or(resp)
+                .with_local_input_estimate(input_estimate)),
+            Ok(Err(e)) => Err(e),
+            Err(e) => Err(NurError::Other(format!("agy acp task failed: {e}"))),
+        }
     }
 
     async fn create_cursor_cli(&self, req: &ResponseRequest) -> Result<ApiResponse> {
@@ -1446,6 +1555,12 @@ OpenCode Go takes an API key, not the OpenCode Console sign-in                  
     }
 
     async fn create_response_inner(&self, req: &ResponseRequest) -> Result<ApiResponse> {
+        if let Some(error) = self.gemini_oauth_unsupported() {
+            return Err(error);
+        }
+        if self.uses_agy_acp() {
+            return self.create_agy(req).await;
+        }
         if self.uses_cursor_cli() {
             return self.create_cursor_cli(req).await;
         }
@@ -1662,6 +1777,12 @@ OpenCode Go takes an API key, not the OpenCode Console sign-in                  
         mut on_event: impl FnMut(StreamEvent),
         cancel: &tokio_util::sync::CancellationToken,
     ) -> Result<ApiResponse> {
+        if let Some(error) = self.gemini_oauth_unsupported() {
+            return Err(error);
+        }
+        if self.uses_agy_acp() {
+            return self.create_agy_stream(req, on_event, cancel).await;
+        }
         if self.uses_cursor_cli() {
             return self.create_cursor_cli_stream(req, on_event, cancel).await;
         }
@@ -4676,6 +4797,7 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
             style: ApiStyle::Responses,
             session_affinity: std::sync::Arc::new("test-session".into()),
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
         };
         let request = client
             .auth_headers(client.http.get("https://example.test"))
@@ -4726,6 +4848,7 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
             style: ApiStyle::ChatCompletions,
             session_affinity: std::sync::Arc::new("test-session".into()),
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
         };
         let request = client
             .auth_headers(client.http.get("https://example.test"))
@@ -4759,6 +4882,7 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
             style: ApiStyle::GeminiCloudCode,
             session_affinity: std::sync::Arc::new("test-session".into()),
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
         };
         let request = client
             .auth_headers(
@@ -4843,6 +4967,7 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
             style: ApiStyle::GeminiCloudCode,
             session_affinity: std::sync::Arc::new("test-session".into()),
             cursor_chat: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
+            agy: std::sync::Arc::new(std::sync::Mutex::new(Default::default())),
         };
         let request = client
             .auth_headers(
@@ -4902,23 +5027,36 @@ data: {"type":"response.completed","response":{"id":"resp_tools","status":"compl
     }
 
     #[test]
-    fn google_oauth_routes_to_cloud_code_while_api_key_keeps_chat_completions() {
-        // A google-family session carrying an OAuth token is a Google access
-        // token, not a Gemini API key: it must speak the Cloud Code protocol on
-        // the cloudcode-pa host. A bare API key stays on generativelanguage CC.
-        let mut oauth_client = ApiClient::new(
-            "https://generativelanguage.googleapis.com/v1beta/openai",
-            "ya29.tok",
-        )
-        .unwrap();
-        oauth_client.provider_id = "google".to_string();
-        oauth_client.oauth = Some(crate::auth::OAuthRequestContext::default());
-        let routed = oauth_client.with_style(ApiStyle::ChatCompletions);
-        assert_eq!(routed.style, ApiStyle::GeminiCloudCode);
-        assert_eq!(
-            routed.base_url,
-            crate::providers::ANTIGRAVITY_CLOUD_CODE_BASE_URL
-        );
+    fn google_oauth_goes_to_vertex_never_cloud_code() {
+        // A gcloud sign-in on `google` must never reach Cloud Code's internal
+        // API (Google does not allow third-party tools to call it). With a
+        // Cloud project it goes to Vertex's OpenAI-compatible endpoint; with
+        // none it is refused with what to do. A bare API key keeps the Gemini
+        // API host.
+        let oauth_client = |project: Option<&str>| {
+            let mut client = ApiClient::new(
+                "https://generativelanguage.googleapis.com/v1beta/openai",
+                "ya29.tok",
+            )
+            .unwrap();
+            client.provider_id = "google".to_string();
+            client.oauth = Some(crate::auth::OAuthRequestContext {
+                project_id: project.map(str::to_string),
+                ..Default::default()
+            });
+            client.with_style(ApiStyle::ChatCompletions)
+        };
+        let vertex = oauth_client(Some("my-proj"));
+        assert_eq!(vertex.style, ApiStyle::ChatCompletions);
+        assert!(vertex
+            .base_url
+            .contains("/projects/my-proj/locations/global/endpoints/openapi"));
+        assert!(vertex.gemini_oauth_unsupported().is_none());
+        if crate::providers::explicit_google_cloud_project_from_env().is_none() {
+            let unrouted = oauth_client(None);
+            assert!(!unrouted.base_url.contains("cloudcode-pa"));
+            assert!(unrouted.gemini_oauth_unsupported().is_some());
+        }
 
         let mut key_client = ApiClient::new(
             "https://generativelanguage.googleapis.com/v1beta/openai",

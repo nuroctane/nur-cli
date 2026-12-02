@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$NUR_E2E_PYTHON" "$(dirname "$0")/fake_agy.py" "$@"

@@ -3644,21 +3644,37 @@ impl App {
         if name != "/effort" {
             return base.to_string();
         }
-        let current = crate::providers::canonical_effort(&self.cfg.reasoning_effort);
+        let current = self.effort_tag();
         let who = crate::providers::by_id(&self.cfg.provider)
             .map(|p| p.name)
             .unwrap_or(self.cfg.provider.as_str());
-        if !self.client.sends_effort(&self.cfg.model) {
-            return format!(
-                "reasoning effort ({current}) - {who} takes no effort field on this route"
-            );
-        }
-        if !crate::providers::supports_effort(&self.cfg.provider, &self.cfg.model) {
+        let levels = self.client.effort_levels(&self.cfg.model);
+        if levels.is_empty() {
             return format!("reasoning effort ({current}) - {who} has no effort control here");
         }
         format!(
             "reasoning effort ({current}): {}",
-            crate::providers::EFFORT_MENU.join("|")
+            crate::providers::effort_menu(levels).join("|")
+        )
+    }
+
+    /// The effort sent, plus the saved level when the route clamps it, so
+    /// `/config` shows both what is configured and what applies.
+    pub fn effort_with_saved(&self) -> String {
+        let tag = self.effort_tag();
+        let saved = crate::providers::canonical_effort(&self.cfg.reasoning_effort);
+        if saved.is_empty() || saved == tag {
+            tag
+        } else {
+            format!("{tag} (saved {saved})")
+        }
+    }
+
+    /// The effort this session's route actually receives, for display.
+    pub fn effort_tag(&self) -> String {
+        crate::providers::effort_display(
+            self.client.effort_levels(&self.cfg.model),
+            &self.cfg.reasoning_effort,
         )
     }
 
